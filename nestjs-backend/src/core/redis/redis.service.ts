@@ -135,6 +135,33 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
     });
   }
 
+  /** Waits (bounded) for the queue connection so producers/workers fail fast instead of hanging in ioredis's offline queue. */
+  async waitForQueueReady(timeoutMs = 3_000): Promise<void> {
+    if (
+      !this.queue ||
+      typeof this.queue.status !== "string" ||
+      this.queue.status === "ready"
+    ) {
+      return;
+    }
+    await new Promise<void>((resolve, reject) => {
+      const onReady = () => {
+        clearTimeout(timer);
+        resolve();
+      };
+      const timer = setTimeout(() => {
+        this.queue.off("ready", onReady);
+        reject(new Error("Queue Redis is unavailable"));
+      }, timeoutMs);
+      timer.unref?.();
+      this.queue.once("ready", onReady);
+      if (this.queue.status === "ready") {
+        this.queue.off("ready", onReady);
+        onReady();
+      }
+    });
+  }
+
   async publish(channel: string, payload: unknown): Promise<void> {
     await this.pub.publish(channel, JSON.stringify(payload));
   }

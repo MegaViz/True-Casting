@@ -89,6 +89,7 @@ export class IdempotencyInterceptor implements NestInterceptor {
       stableJson({ body: req.body ?? null, params: req.params ?? null }),
     );
 
+    await this.redis.waitForQueueReady?.();
     const replay = await this.lookup(redisKey, scope, hash);
     if (replay) {
       reply.header("Idempotent-Replayed", "true");

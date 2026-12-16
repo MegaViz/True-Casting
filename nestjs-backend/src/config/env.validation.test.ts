@@ -84,43 +84,51 @@ describe("production configuration safety", () => {
   });
 
   test("staging falls back to REDIS_URL when REDIS_CACHE_URL and REDIS_QUEUE_URL are unset", () => {
-    const res = spawnSync(
-      process.execPath,
-      [
-        "-r",
-        "ts-node/register/transpile-only",
-        "-e",
-        "const { envConfig } = require('./src/config/env.validation'); console.log(JSON.stringify({ c: envConfig.REDIS_CACHE_URL, q: envConfig.REDIS_QUEUE_URL }));",
-      ],
+    const res = boot(
       {
-        cwd: root,
-        env: {
-          PATH: process.env.PATH ?? "",
-          SystemRoot: process.env.SystemRoot ?? "",
-          NODE_ENV: "production",
-          DEPLOY_ENV: "staging",
-          DATABASE_URL: SAFE_PRODUCTION.DATABASE_URL,
-          REDIS_URL: "redis://default:pw@redis-svc:6379/0",
-          FRONTEND_URL: SAFE_PRODUCTION.FRONTEND_URL,
-          BACKEND_URL: SAFE_PRODUCTION.BACKEND_URL,
-          CORS_ALLOWED_ORIGINS: SAFE_PRODUCTION.CORS_ALLOWED_ORIGINS,
-          JWT_ACCESS_SECRET: SAFE_PRODUCTION.JWT_ACCESS_SECRET,
-          ENCRYPTION_KEYS: SAFE_PRODUCTION.ENCRYPTION_KEYS,
-          HMAC_PEPPER: SAFE_PRODUCTION.HMAC_PEPPER,
-          PAYMENTS_WEBHOOK_SECRET: SAFE_PRODUCTION.PAYMENTS_WEBHOOK_SECRET,
-          BFF_SHARED_SECRET: SAFE_PRODUCTION.BFF_SHARED_SECRET,
-          METRICS_TOKEN: SAFE_PRODUCTION.METRICS_TOKEN,
-          RESEND_API_KEY: "re_test",
-        },
-        encoding: "utf8",
-        timeout: 60_000,
+        DEPLOY_ENV: "staging",
+        REDIS_CACHE_URL: undefined,
+        REDIS_QUEUE_URL: undefined,
+        REDIS_URL: "redis://default:pw@redis-svc:6379/0",
       },
+      "const { envConfig } = require('./src/config/env.validation'); console.log(JSON.stringify({ c: envConfig.REDIS_CACHE_URL, q: envConfig.REDIS_QUEUE_URL }));",
     );
     expect(res.status).toBe(0);
     expect(JSON.parse(res.stdout.trim())).toEqual({
       c: "redis://default:pw@redis-svc:6379/0",
       q: "redis://default:pw@redis-svc:6379/0",
     });
+  });
+
+  test("staging shares REDIS_CACHE_URL for queue when REDIS_QUEUE_URL and REDIS_URL are unset", () => {
+    const res = boot(
+      {
+        DEPLOY_ENV: "staging",
+        REDIS_CACHE_URL: "redis://default:pw@redis-svc:6379/0",
+        REDIS_QUEUE_URL: undefined,
+        REDIS_URL: undefined,
+      },
+      "const { envConfig } = require('./src/config/env.validation'); console.log(JSON.stringify({ c: envConfig.REDIS_CACHE_URL, q: envConfig.REDIS_QUEUE_URL }));",
+    );
+    expect(res.status).toBe(0);
+    expect(res.stderr).toMatch(
+      /REDIS_QUEUE_URL is not set; sharing REDIS_CACHE_URL/,
+    );
+    expect(JSON.parse(res.stdout.trim())).toEqual({
+      c: "redis://default:pw@redis-svc:6379/0",
+      q: "redis://default:pw@redis-svc:6379/0",
+    });
+  });
+
+  test("staging refuses to boot when no Redis URL is configured", () => {
+    const res = boot({
+      DEPLOY_ENV: "staging",
+      REDIS_CACHE_URL: undefined,
+      REDIS_QUEUE_URL: undefined,
+      REDIS_URL: undefined,
+    });
+    expect(res.status).not.toBe(0);
+    expect(res.stderr).toMatch(/'REDIS_CACHE_URL' \(or 'REDIS_URL'\)/);
   });
 
   test.each([

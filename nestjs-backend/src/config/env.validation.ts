@@ -209,6 +209,29 @@ const PROCESS_ROLE =
 // Read directly by the logger, which loads without envConfig.
 process.env.PROCESS_ROLE = PROCESS_ROLE;
 
+function resolveStagingRedis(
+  primaryName: "REDIS_CACHE_URL" | "REDIS_QUEUE_URL",
+  fallbackName: "REDIS_CACHE_URL" | "REDIS_QUEUE_URL",
+  localFallback: string,
+): string {
+  const direct = optional(primaryName) || optional("REDIS_URL");
+  if (direct) return direct;
+  if (isProduction) {
+    const peer = optional(fallbackName);
+    if (peer) {
+      // biome-ignore lint/suspicious/noConsole: boot-time diagnostics run before the logger is available
+      console.warn(
+        `[redis] ${primaryName} is not set; sharing ${fallbackName} in ${DEPLOY_ENV}. Set a dedicated ${primaryName} before enabling production traffic.`,
+      );
+      return peer;
+    }
+    throw new Error(
+      `Environment variable '${primaryName}' (or 'REDIS_URL') is required when NODE_ENV=production`,
+    );
+  }
+  return localFallback;
+}
+
 const OTP_PROVIDERS = ["console"] as const;
 const PAYMENTS_PROVIDERS = ["disabled", "fake", "razorpay"] as const;
 const STORAGE_PROVIDERS = ["b2", "memory"] as const;
@@ -236,14 +259,18 @@ export const envConfig = {
 
   REDIS_CACHE_URL: isLiveProduction
     ? required("REDIS_CACHE_URL")
-    : optional("REDIS_CACHE_URL") ||
-      optional("REDIS_URL") ||
-      "redis://127.0.0.1:6379/0",
+    : resolveStagingRedis(
+        "REDIS_CACHE_URL",
+        "REDIS_QUEUE_URL",
+        "redis://127.0.0.1:6379/0",
+      ),
   REDIS_QUEUE_URL: isLiveProduction
     ? required("REDIS_QUEUE_URL")
-    : optional("REDIS_QUEUE_URL") ||
-      optional("REDIS_URL") ||
-      "redis://127.0.0.1:6379/1",
+    : resolveStagingRedis(
+        "REDIS_QUEUE_URL",
+        "REDIS_CACHE_URL",
+        "redis://127.0.0.1:6379/1",
+      ),
 
   FRONTEND_URL: url("FRONTEND_URL"),
   BACKEND_URL: url("BACKEND_URL"),

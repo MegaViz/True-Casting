@@ -75,6 +75,12 @@ export class WorkerRuntime
           concurrency: QUEUES[name].concurrency,
         },
       );
+      worker.on("error", (error: Error) => {
+        Logger.warn("BullMQ worker error", {
+          queue: name,
+          message: error.message,
+        });
+      });
       worker.on("failed", (job, error) => {
         Logger.warn("Job failed", {
           queue: name,
@@ -91,6 +97,8 @@ export class WorkerRuntime
       });
       this.workers.push(worker);
     }
+
+    await this.redis.waitForQueueReady(10_000);
 
     for (const schedule of SCHEDULES) {
       await this.queues

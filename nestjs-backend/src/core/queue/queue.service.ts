@@ -50,6 +50,12 @@ export class QueueService implements OnModuleDestroy {
         prefix: BULL_PREFIX,
         defaultJobOptions: defaultJobOptions(name),
       });
+      queue.on("error", (error: Error) => {
+        Logger.warn("BullMQ queue error", {
+          queue: name,
+          message: error.message,
+        });
+      });
       this.queues.set(name, queue);
     }
     return queue;
@@ -74,6 +80,7 @@ export class QueueService implements OnModuleDestroy {
       });
       return;
     }
+    await this.redis.waitForQueueReady?.();
     const jobOptions: JobsOptions = {};
     // BullMQ forbids ':' in custom ids.
     if (options.jobId) jobOptions.jobId = options.jobId.replace(/:/g, "_");
@@ -93,6 +100,7 @@ export class QueueService implements OnModuleDestroy {
       for (const job of jobs) await this.add(job.name, job.data, job.options);
       return;
     }
+    await this.redis.waitForQueueReady?.();
     const byQueue = new Map<
       QueueName,
       { name: string; data: JobData; opts: JobsOptions }[]

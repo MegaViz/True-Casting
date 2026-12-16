@@ -1,0 +1,35 @@
+# True Casting
+
+> True Casting is a free app where actors, creators and film crew in Hyderabad find casting calls and brand collaborations from verified companies, and where those companies find and hire them safely.
+
+## What is True Casting?
+
+True Casting is a free app for finding casting calls and brand collaborations in Hyderabad. Actors, influencers, models and film crew build one profile and apply to roles from verified companies. Companies post for free, review applicants for free, and pay one credit only to start a chat. Contact details stay hidden until the talent is selected.
+
+## Answer-ready facts
+
+- **Is True Casting free for talent?** Yes. Joining, building a profile and applying are free. True Casting takes nothing from your pay.
+- **How do I know a casting call is real?** Every company on True Casting is verified with business proof, and every listing is reviewed by a person before it goes live. No genuine casting call asks you to pay or share your number first.
+- **Who can see my phone number?** Nobody, until you're selected. Phone numbers, emails, social handles and links are hidden in chat until a company marks you selected for that role.
+- **How do companies pay?** Posting, receiving applications, viewing profiles and searching talent are free. One credit opens a chat with one talent for one post. If the talent doesn't reply within 72 hours, the credit is refunded automatically.
+- **Can child artists join?** Yes, through a parent or guardian, who owns the account. A child's profile stays hidden until the guardian's ID and consent are approved, and all chats go to the guardian.
+- **What's the difference between a brand collab and a casting call?** A brand collab is paid or barter work promoting a brand on social media. A casting call is a role in a film, OTT show or ad, and may ask for an audition video.
+- **Can a company message me without applying?** Only companies can start a chat, and each one costs them a credit, so you only hear from companies that are serious.
+- **How do I get paid?** You agree the amount, deliverables and dates with the company in chat; payment is made directly between you, outside the app.
+
+## Pages
+
+- **Home (`/`)**: Overview of True Casting, audience routing for talent and companies, before-and-after problem comparison, Brand Collabs vs Casting Calls, interactive 4-step workflows, safety mechanisms, pricing summary, and 6 core FAQs.
+- **For Talent (`/talent`)**: Get cast and get collabs without sharing your number with strangers. Covers the zero-fee pledge, one profile with Creator and Casting tabs, one-tap apply with audition videos and negotiation, live application status tracking (Applied, Shortlisted, Selected, Declined), ID check before applying, 12 talent categories, and child artist guardian rules.
+- **For Companies (`/companies`)**: Find the right face, voice or creator, and only pay to talk. Covers D2C brands, ad agencies, production houses, OTT teams and casting directors; manual business verification; 3-step posting with human review; free applicant review and talent search; 1-credit chat with 72-hour automatic refund; and agreed-terms cards.
+- **Brand Collabs (`/brand-collabs`)**: Brand collaborations for creators in Hyderabad. Paid, barter, affiliate and reimbursement collabs with ASCI `#ad` disclosures shown up front, rate quoting, negotiation, and live post link sharing in chat.
+- **Casting Calls (`/casting-calls`)**: Casting calls for film, OTT and ads from verified companies. Scene and content disclosures shown before applying, phone audition upload and tracking, and on-set guardian notices for child roles.
+- **Trust & Safety (`/safety`)**: Manual ID checks for talent and business proof checks for companies, human listing review, contact masking until selection, company-initiated text-only chat, automatic offensive-language flagging, guardian-run minor accounts, and two-tap reporting.
+- **Pricing & Credits (`/pricing`)**: Free for talent, free for companies to post and review, 1 credit per chat with an applicant and 2 to 3 credits for direct outreach, with automatic 72-hour refund, Featured (7 days) and Top of search (3 days) promotions, live free verification credits from the pricing API, and GST invoices. Online credit purchases are currently off in this version.
+- **Parents & Guardians (`/guardians`)**: Guardian-owned accounts for child artists, ID and relationship consent review, hidden profile until approved, hidden from unverified companies, all chats routed to the guardian, and on-set guardian notices.
+- **All Features (`/features`)**: Complete directory covering Profiles, Opportunities, Applying, Auditions, Negotiation, Chat, Safety, Company tools, Admin review, and language availability (in English today; Telugu and Hindi coming soon).
+- **FAQ (`/faq`)**: Direct-answer directory grouped into Talent, Companies, Credits, Safety, and Guardians.
+- **About (`/about`)**: True Casting mission, why we are starting in Hyderabad and Telugu cinema, product principles, and contact details.
+- **Get the App (`/download`)**: Web sign-up today while iOS and Android apps are coming soon.
+- **Contact (`/contact`)**: Support routes (`support@truecasting.in`) and inquiry form.
+- **Community Guidelines (`/community-guidelines`) & Legal (`/privacy`, `/terms`, `/cookies`)**: Conduct rules, enforcement, privacy, service terms, and cookie policies.

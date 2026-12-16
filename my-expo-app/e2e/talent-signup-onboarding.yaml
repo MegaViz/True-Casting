@@ -1,0 +1,41 @@
+# Talent sign-up and onboarding (PRD §4.1) against staging test numbers.
+# maestro test -e PHONE=9000000001 -e OTP=123456 e2e/talent-signup-onboarding.yaml
+appId: in.truecasting.app.staging
+---
+- launchApp:
+    clearState: true
+- tapOn: 'Get Started'
+- tapOn: 'Enter your phone number'
+- inputText: ${PHONE}
+- tapOn:
+    id: 'consent-checkbox'
+- tapOn: 'Send OTP'
+- assertVisible: 'Verify your number'
+- inputText: ${OTP}
+- tapOn: 'Cast or influencer'
+# Basic details
+- assertVisible: 'Basic details'
+- tapOn: 'Full name'
+- inputText: 'Maestro Talent'
+- tapOn: 'Select'
+- tapOn: 'Female'
+- tapOn: 'DD/MM/YYYY'
+- inputText: '14051999'
+- tapOn: 'Select your state'
+- tapOn: 'Telangana'
+- tapOn: 'Select your city or district'
+- tapOn: 'Hyderabad'
+- tapOn: 'Telugu, Hindi, English'
+- tapOn: 'Telugu'
+- tapOn: 'Done'
+- tapOn: 'Continue'
+# What do you do? → casting track
+- assertVisible: 'What do you do?'
+- tapOn: 'Casting Talent'
+- tapOn: 'Actor'
+- tapOn: 'Continue'
+# What are you open to?
+- assertVisible: 'What are you open to?'
+- tapOn: 'Fashion'
+- tapOn: 'Continue'
+- assertVisible: 'Casting details'

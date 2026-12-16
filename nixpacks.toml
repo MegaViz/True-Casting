@@ -1,0 +1,20 @@
+# Nixpacks configuration for Coolify deployment
+# Uses the supported Node.js runtime and the default Next.js bundler
+
+[phases.setup]
+nixPkgs = ["nodejs_24"]
+aptPkgs = ["curl", "wget"]
+
+[phases.install]
+cmds = ["npm ci"]
+
+[phases.build]
+cmds = ["npm run build"]
+
+[start]
+cmd = "npm run start"
+
+[variables]
+NIXPACKS_NODE_VERSION = "24"
+NODE_ENV = "production"
+NPM_CONFIG_PRODUCTION = "false"

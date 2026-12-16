@@ -1,0 +1,17 @@
+# Sign in to an account that has two-factor on (EMAIL or authenticator).
+# The staging member must already have 2FA enrolled; CODE is the current code (a staging email inbox or TOTP).
+# maestro test -e PHONE=9000000003 -e OTP=123456 -e CODE=000000 e2e/sign-in-two-factor.yaml
+appId: in.truecasting.app.staging
+---
+- launchApp:
+    clearState: true
+- tapOn: 'Get Started'
+- tapOn: 'Enter your phone number'
+- inputText: ${PHONE}
+- tapOn: 'Send OTP'
+- assertVisible: 'Verify your number'
+- inputText: ${OTP}
+# The phone code is only the first factor: a second step follows.
+- assertVisible: 'Two-factor verification'
+- inputText: ${CODE}
+- assertNotVisible: 'Two-factor verification'

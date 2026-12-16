@@ -1,0 +1,5 @@
+ALTER TYPE "NotificationCategory" ADD VALUE 'STAFF_VERIFICATION';
+ALTER TYPE "NotificationCategory" ADD VALUE 'STAFF_LISTING';
+ALTER TYPE "NotificationCategory" ADD VALUE 'STAFF_REPORT';
+ALTER TYPE "NotificationCategory" ADD VALUE 'STAFF_PAYMENT';
+ALTER TYPE "NotificationCategory" ADD VALUE 'STAFF_SUMMARY';

@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "nestjs-backend",
+    ".next/dev/types/**",
+    "**/*.test.ts",
+    "**/*.test.tsx"
+  ]
+}

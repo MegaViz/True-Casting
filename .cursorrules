@@ -1,0 +1,3 @@
+Read AI_CONTEXT.md first. It is the single entry point: stack, folder map, data model, rules, and checks.
+
+All repository rules live in AGENTS.md and apply to Cursor as well.

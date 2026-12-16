@@ -1,0 +1,55 @@
+.flotick-tabs-list {
+  scroll-padding-inline: 0.25rem;
+}
+
+.flotick-tab {
+  cursor: pointer;
+}
+
+.flotick-tab:focus-visible {
+  /* Inset focus stays visible inside the horizontally scrollable rail. */
+  outline: 2px solid var(--tabs-focus, var(--ring));
+  outline-offset: -2px;
+}
+
+.flotick-tab-label {
+  line-height: 1.25;
+}
+
+.flotick-tab-label > svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex-shrink: 0;
+}
+
+.flotick-tabs-list[data-tabs-size="sm"] .flotick-tab-label > svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.flotick-tab-label > .flotick-tab-count[data-zero="true"] {
+  opacity: 0.7;
+}
+
+.flotick-tab-panel[data-state="active"] {
+  animation: flotick-tab-reveal 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes flotick-tab-reveal {
+  from {
+    opacity: 0.65;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flotick-tab,
+  .flotick-tab-panel[data-state="active"] {
+    animation: none;
+    transition: none;
+  }
+}

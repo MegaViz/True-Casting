@@ -1,0 +1,65 @@
+---
+last_updated: 2026-12-07
+status: stable
+---
+# Code quality
+
+## Non-negotiable rules
+
+1. **Do not weaken the auth layer** (token hashing, refresh rotation + reuse detection, per-request session check, lockout, anti-enumeration). Planned auth changes (`docs/PROJECT_SPEC.md` §4) are reviewed additions.
+2. **Every new endpoint**: keep the default global JWT guard (no `@Public()` unless genuinely public); `@Roles(...)` for staff-only; `@AccountType(...)` for talent/company-only; a zod DTO via `ZBody/ZQuery/ZParam`; a `@RateLimit('<policy>')`; `@RequireTrustedOrigin()` on state-changing routes; `@Idempotent` on money or unlock operations. Then update [api-routes.md](api-routes.md) and `docs/API.md`.
+3. Register new Nest modules **only** in `nestjs-backend/src/app.module.ts` (worker-side processors in `processors.module.ts`).
+4. Change the schema only with `npm run db:migrate` in `nestjs-backend/` against a local DB; raw SQL goes in the migration; `prisma migrate diff` stays empty. Update [schema.md](schema.md).
+5. Brand name/domains/colors come from `config/project.ts` (`project.*`) and CSS tokens, never hardcoded. After editing, `npm run sync:project`.
+6. No tokens or personal data in `localStorage`/`sessionStorage`.
+7. TypeScript strict; no new `any`; no dead code or unused imports; no `console` (Biome warns; the API has a logger util `shared/utils/logger.util`).
+8. Marketing copy: no invented testimonials, logos or usage numbers.
+9. Clients (web, mobile, admin) match `figma-designs/` exactly; no extra screens or flows.
+10. UI error text is chosen by API error `code` (`lib/api/errors.ts`, `my-expo-app/src/api/errors.ts`), never by parsing messages.
+
+## Naming and layout
+
+| Area | Convention |
+| --- | --- |
+| Web files | kebab-case: `workspace-shell.tsx`, `use-debounce.ts`; React components PascalCase exports; hooks `useX`; tests `name.test.ts` beside code in `lib/` |
+| Web imports | `@/…` alias (also `@components/*`, `@lib/*`, `@shared/*`); organize imports is on (Biome) |
+| Web routes | Under route groups: public in `app/(landing)`, signed-in in `app/(app)/(talent\|company\|admin)/…`; `page.tsx` thin, logic in `components/<surface>/` and `lib/api/*` hooks |
+| API files | `modules/<domain>/<domain>.{module,controller,service,processor,admin}.ts`, DTOs in `dto/`, pure rules in `*.rules.ts` / `*.policy.ts` / `*.transitions.ts`; tests `*.test.ts` (unit, in `src`) and `test/*.e2e.test.ts` |
+| API data | Prisma models PascalCase mapped to snake_case tables via `@@map`; money in paise (integers); localized catalogs as `labels` JSON `{en,te,hi}` |
+| Errors | Throw `DomainError(code)`; add the code to `core/errors` and `docs/ERRORS.md`; keep the response envelope |
+| Mobile files | PascalCase component files (`Button.tsx`), expo-router files lower-case in `app/`, feature code in `src/features/<name>` |
+| Folder-per-feature | Backend: one module folder per domain. Web: data hooks in `lib/api/<domain>.ts`, shared pieces in `components/shared`, surface pieces in `components/<surface>`. Mobile: `src/features/<name>` + `src/api/<domain>.ts` |
+
+## Patterns to follow
+
+- Smallest correct change in the right layer; reuse `components/ui`, `components/shared`, `lib/api` hooks and existing services before adding new ones.
+- Fetch with the typed client and TanStack Query hooks (`lib/api/hooks.ts`, `keys.ts`, `useCursorList` for cursor lists); invalidate by key after mutations.
+- Backend side effects (notifications, emails, credits) go through the outbox/queues (`core/queue`), handlers idempotent; never call providers inline in a request.
+- Optimistic concurrency: profile and listing rows carry `version`.
+- Append-only tables (ledger, audit, application events) are written, never updated.
+- Admin actions write `audit_logs` via `core/audit`.
+- Next.js 16 has breaking changes versus older versions: read the relevant guide in `node_modules/next/dist/docs/` before touching routing, `proxy.ts`, caching or rendering APIs (see the AGENTS.md block).
+
+## Linting and formatting
+
+- Web + API: **Biome** (`npm run lint`, `npm run format`); config at repo root `biome.json` (2-space indent; warnings for `noConsole`, `noExplicitAny`, unused imports/variables, cognitive complexity > 15; `useImportType` off in `nestjs-backend/**`).
+- Mobile: ESLint + Prettier (`npm run lint` runs both).
+- Web lint scope: `app components lib config seed next.config.ts proxy.ts`; API lint scope: `src`.
+
+Web frontend conventions and the checks that enforce them: [`docs/FRONTEND_STANDARDS.md`](../docs/FRONTEND_STANDARDS.md).
+
+## Commits
+
+Conventional Commits, by convention only (no commit hooks are installed). Preferred scopes: `web, api, api-legacy, backend, frontend, nestjs, db, ci, docs, devops, context, deps`. Example: `feat(api): add chat agreed-terms confirmation`. Recent history is mixed; do not copy its non-conventional messages.
+
+## Testing expectations
+
+- API: unit tests for pure rules/policies (`src/**/*.test.ts`), e2e for every endpoint behavior change (`test/*.e2e.test.ts`: auth, profiles, marketplace, chat-billing, admin-platform, realtime) using the harness (real Postgres + Redis, jobs run inline).
+- Web: unit tests for `lib/**` logic (`*.test.ts`, jest project `unit`, node); component tests beside the component as `*.test.tsx` (jest project `dom`, jsdom + React Testing Library, setup in `jest.setup.dom.ts`). Mock `next/navigation` per test.
+- Mobile: Jest + RNTL under `__tests__` folders; Maestro flows in `my-expo-app/e2e/*.yaml`.
+- Money, auth, permissions, state transitions and masking logic always need a test with the change.
+- Before finishing run the checks in [setup.md](setup.md) for every package you touched.
+
+## Docs upkeep
+
+After a feature change update its file in `/context/features/` (AGENTS.md rule). Contract changes also update `docs/API.md`; new error codes `docs/ERRORS.md`; socket events `docs/REALTIME.md`; schema changes [schema.md](schema.md).

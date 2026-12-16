@@ -1,0 +1,2 @@
+-- Nothing to reverse: this migration only re-creates objects owned by
+-- 20261127000500_domain_raw_constraints_indexes and 20261215000100_outbox_attempts.

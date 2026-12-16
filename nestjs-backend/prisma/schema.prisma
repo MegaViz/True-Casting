@@ -1,0 +1,2307 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [citext, pg_trgm]
+}
+
+// Conventions (docs/BACKEND_ARCHITECTURE.md §3.1):
+// - New models are PascalCase mapped to snake_case tables/columns.
+// - Ids are UUIDv7; append-only high-volume tables use bigint identity.
+// - Money is integer paise (BigInt); all new timestamps are timestamptz.
+// - Partial, GIN, trigram and NULLS NOT DISTINCT indexes, CHECK constraints and
+//   triggers live in raw SQL migrations (see prisma/migrations/*_raw_*). They
+//   are listed in comments next to the model so nobody "fixes" the drift.
+
+// ============================================================================
+// Identity and accounts
+// ============================================================================
+
+enum MemberRole {
+  Admin
+  Manager
+  Support
+  member
+}
+
+enum AccountType {
+  TALENT
+  COMPANY
+}
+
+enum MemberStatus {
+  ACTIVE
+  SUSPENDED
+  BLOCKED
+  PENDING_DELETION
+  DELETED
+}
+
+enum OnboardingStep {
+  ROLE
+  BASIC_DETAILS
+  CATEGORIES
+  INTERESTS
+  CREATOR
+  CASTING
+  RATES
+  KYC
+  COMPANY_PROFILE
+  WORK_EMAIL
+  VERIFICATION
+  DONE
+}
+
+enum Locale {
+  en
+  te
+  hi
+}
+
+enum MfaMethod {
+  EMAIL
+  TOTP
+}
+
+enum ClientKind {
+  WEB
+  MOBILE
+  ADMIN
+}
+
+/// Raw SQL: CHECK ((role = 'member') = (account_type IS NOT NULL)),
+/// trigger keeping "isActive" = (status = 'ACTIVE'), partial index on role <> 'member'.
+model Member {
+  id                  String            @id @default(uuid(7)) @db.Uuid
+  username            String            @unique
+  /// citext: case-insensitive uniqueness and lookups (G18).
+  email               String?           @unique @db.Citext
+  firstName           String
+  lastName            String            @default("")
+  // Argon2id hash. The plaintext password is never stored or logged.
+  passwordHash        String?
+  passwordChangedAt   DateTime?
+  role                MemberRole        @default(member)
+  /// Staff only: section-based permissions (Admin members hold the system Super Admin role).
+  staffRoleId         String?           @map("staff_role_id") @db.Uuid
+  staffRole           StaffRole?        @relation(fields: [staffRoleId], references: [id], onDelete: SetNull, map: "members_staff_role_id_fkey")
+  /// Derived from `status` by trigger; kept for one release (G30).
+  isActive            Boolean           @default(true)
+  emailVerifiedAt     DateTime?
+  // Brute-force lockout state (legacy: sign-in lockout now lives in Redis, see AuthService).
+  failedAttempts      Int               @default(0)
+  lockUntil           DateTime?
+  // Bumped to invalidate every access token and refresh session at once.
+  sessionVersion      Int               @default(1)
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+  phoneE164           String?           @unique @map("phone_e164") @db.VarChar(16)
+  phoneVerifiedAt     DateTime?         @map("phone_verified_at") @db.Timestamptz(3)
+  accountType         AccountType?      @map("account_type")
+  status              MemberStatus      @default(ACTIVE)
+  statusReason        String?           @map("status_reason")
+  statusChangedAt     DateTime?         @map("status_changed_at") @db.Timestamptz(3)
+  statusChangedBy     String?           @map("status_changed_by") @db.Uuid
+  /// Timed suspension end (auto-lifted by the `suspensions.lift` schedule).
+  suspendedUntil      DateTime?         @map("suspended_until") @db.Timestamptz(3)
+  onboardingStep      OnboardingStep    @default(ROLE) @map("onboarding_step")
+  locale              Locale            @default(en)
+  /// AES-256-GCM ciphertext (core/crypto/field-encryption.ts).
+  mfaTotpSecretEnc    String?           @map("mfa_totp_secret_enc")
+  mfaEnabledAt        DateTime?         @map("mfa_enabled_at") @db.Timestamptz(3)
+  /// Staff contact number; never a sign-in identity (that is `phoneE164`).
+  staffPhone          String?           @map("staff_phone") @db.VarChar(16)
+  /// Last accepted TOTP time step (replay protection).
+  mfaLastTimeStep     Int?              @map("mfa_last_time_step")
+  mfaRecoveryHashes   String[]          @default([]) @map("mfa_recovery_hashes")
+  /// Active second factor. Old code sets none, so read it with `mfaMethodOf`.
+  mfaMethod           MfaMethod?        @map("mfa_method")
+  /// Raised by every 2FA or email change; invalidates challenges, setups and codes in flight.
+  authVersion         Int               @default(1) @map("auth_version")
+  mfaFailedCount      Int               @default(0) @map("mfa_failed_count")
+  mfaLockLevel        Int               @default(0) @map("mfa_lock_level")
+  mfaLockedUntil      DateTime?         @map("mfa_locked_until") @db.Timestamptz(3)
+  mfaRecoveryCodes    MfaRecoveryCode[]
+  lastSeenAt          DateTime?         @map("last_seen_at") @db.Timestamptz(3)
+  /// Share chat read receipts and "online" with the other side. Null = default (off for minors, on otherwise).
+  chatActivityVisible Boolean?          @map("chat_activity_visible")
+  deletedAt           DateTime?         @map("deleted_at") @db.Timestamptz(3)
+
+  refreshTokens           RefreshToken[]
+  passwordResetTokens     PasswordResetToken[]
+  emailVerificationTokens EmailVerificationToken[]
+  devices                 Device[]
+  consents                MemberConsent[]
+  notificationPreferences NotificationPreference[]
+  deletionRequest         AccountDeletionRequest?
+  talentProfile           TalentProfile?
+  companyProfile          CompanyProfile?
+  companyMembership       CompanyMember?
+  mediaAssets             MediaAsset[]
+  kycSubmissions          KycSubmission[]
+  notifications           Notification[]
+  supportThreads          SupportThread[]
+  identities              MemberIdentity[]
+  activityDays            MemberActivityDay[]
+
+  @@index([role])
+  @@index([accountType, status], map: "members_account_type_status_idx")
+  @@index([createdAt(sort: Desc), id(sort: Desc)], map: "members_created_idx")
+}
+
+/// Hashed refresh sessions (table `sessions`). Only the SHA-256 of the token
+/// is stored. Every token minted from one sign-in shares a `family`;
+/// presenting an already-rotated token revokes the whole family.
+/// Raw SQL: partial index (memberId) WHERE revokedAt IS NULL.
+model RefreshToken {
+  id         String     @id @default(uuid(7)) @db.Uuid
+  tokenHash  String     @unique
+  memberId   String     @db.Uuid
+  family     String
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  replacedBy String?    @db.Uuid
+  userAgent  String?
+  ipAddress  String?
+  createdAt  DateTime   @default(now())
+  clientKind ClientKind @default(WEB) @map("client_kind")
+  deviceId   String?    @map("device_id") @db.VarChar(64)
+  appVersion String?    @map("app_version") @db.VarChar(32)
+  lastUsedAt DateTime?  @map("last_used_at") @db.Timestamptz(3)
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([memberId, family])
+  @@index([family, revokedAt])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+/// Single-use password reset token. `tokenHash` is the SHA-256 of the emailed value.
+model PasswordResetToken {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  tokenHash String    @unique
+  memberId  String    @db.Uuid
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([memberId])
+  @@index([expiresAt])
+}
+
+/// Single-use email verification token. `tokenHash` is the SHA-256 of the emailed value.
+model EmailVerificationToken {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  tokenHash String    @unique
+  memberId  String    @db.Uuid
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([memberId])
+  @@index([expiresAt])
+}
+
+enum DevicePlatform {
+  ANDROID
+  IOS
+  WEB
+}
+
+/// App installs. A push token moving to another member is reassigned (unique).
+model Device {
+  id           String         @id @default(uuid(7)) @db.Uuid
+  memberId     String         @map("member_id") @db.Uuid
+  deviceId     String         @map("device_id") @db.VarChar(64)
+  platform     DevicePlatform
+  pushToken    String?        @unique @map("push_token")
+  appVersion   String?        @map("app_version") @db.VarChar(32)
+  locale       Locale?
+  lastActiveAt DateTime       @default(now()) @map("last_active_at") @db.Timestamptz(3)
+  revokedAt    DateTime?      @map("revoked_at") @db.Timestamptz(3)
+  createdAt    DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([memberId, deviceId])
+  @@map("devices")
+}
+
+enum ConsentKind {
+  TERMS
+  PRIVACY
+  WHATSAPP_OPT_IN
+  MARKETING
+  GUARDIAN_CONSENT
+}
+
+model MemberConsent {
+  memberId  String      @map("member_id") @db.Uuid
+  kind      ConsentKind
+  version   String      @db.VarChar(32)
+  grantedAt DateTime    @default(now()) @map("granted_at") @db.Timestamptz(3)
+  revokedAt DateTime?   @map("revoked_at") @db.Timestamptz(3)
+  ip        String?
+  userAgent String?     @map("user_agent")
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@id([memberId, kind, version])
+  @@map("member_consents")
+}
+
+model AccountDeletionRequest {
+  memberId     String    @id @map("member_id") @db.Uuid
+  requestedAt  DateTime  @default(now()) @map("requested_at") @db.Timestamptz(3)
+  scheduledFor DateTime  @map("scheduled_for") @db.Timestamptz(3)
+  cancelledAt  DateTime? @map("cancelled_at") @db.Timestamptz(3)
+  completedAt  DateTime? @map("completed_at") @db.Timestamptz(3)
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([scheduledFor])
+  @@map("account_deletion_requests")
+}
+
+/// Staff invitation (email link, single use). Accepting creates the staff member.
+/// Admin team roles (admin panel sections a role may open and manage). `isSystem` = Super Admin.
+model StaffRole {
+  id          String   @id @default(uuid(7)) @db.Uuid
+  name        String   @unique
+  description String   @default("")
+  sections    String[]
+  isSystem    Boolean  @default(false) @map("is_system")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  members Member[]
+  invites AdminInvite[]
+
+  @@map("staff_roles")
+}
+
+model AdminInvite {
+  id          String     @id @default(uuid(7)) @db.Uuid
+  email       String     @db.Citext
+  role        MemberRole
+  staffRoleId String?    @map("staff_role_id") @db.Uuid
+  staffRole   StaffRole? @relation(fields: [staffRoleId], references: [id], onDelete: SetNull)
+  tokenHash   String     @unique @map("token_hash")
+  invitedBy   String     @map("invited_by") @db.Uuid
+  expiresAt   DateTime   @map("expires_at") @db.Timestamptz(3)
+  acceptedAt  DateTime?  @map("accepted_at") @db.Timestamptz(3)
+  revokedAt   DateTime?  @map("revoked_at") @db.Timestamptz(3)
+  createdAt   DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([email])
+  @@map("admin_invites")
+}
+
+// ============================================================================
+// Platform: outbox, configuration, idempotency, metrics
+// ============================================================================
+
+/// Raw SQL: partial index (id) WHERE published_at IS NULL.
+model OutboxEvent {
+  id            BigInt    @id @default(autoincrement())
+  aggregateType String    @map("aggregate_type") @db.VarChar(64)
+  aggregateId   String    @map("aggregate_id") @db.VarChar(64)
+  eventType     String    @map("event_type") @db.VarChar(96)
+  payload       Json
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  publishedAt   DateTime? @map("published_at") @db.Timestamptz(3)
+  attempts      Int       @default(0)
+  lastError     String?   @map("last_error")
+
+  @@index([publishedAt])
+  @@map("outbox_events")
+}
+
+model AppConfig {
+  key       String   @id @db.VarChar(64)
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  updatedBy String?  @map("updated_by") @db.Uuid
+
+  @@map("app_config")
+}
+
+/// Postgres fallback for idempotency keys of money routes (Redis is primary).
+model IdempotencyKey {
+  key         String   @id @db.VarChar(200)
+  memberId    String   @map("member_id") @db.Uuid
+  route       String   @db.VarChar(200)
+  requestHash String   @map("request_hash") @db.VarChar(64)
+  statusCode  Int      @map("status_code")
+  response    Json
+  expiresAt   DateTime @map("expires_at") @db.Timestamptz(3)
+
+  @@index([expiresAt])
+  @@map("idempotency_keys")
+}
+
+model DailyMetric {
+  day       DateTime @db.Date
+  metric    String   @db.VarChar(64)
+  dimension String   @default("") @db.VarChar(64)
+  value     BigInt
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@id([day, metric, dimension])
+  @@map("daily_metrics")
+}
+
+/// One row per member, IST day and client (written by SessionService.touch).
+model MemberActivityDay {
+  memberId String     @map("member_id") @db.Uuid
+  day      DateTime   @db.Date
+  client   ClientKind
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@id([memberId, day, client])
+  @@index([day], map: "member_activity_days_day_idx")
+  @@map("member_activity_days")
+}
+
+/// Server errors and failed jobs grouped by fingerprint; messages carry no personal data.
+model ErrorEvent {
+  fingerprint   String    @id @db.VarChar(64)
+  source        String    @db.VarChar(16)
+  location      String    @db.VarChar(200)
+  name          String    @db.VarChar(80)
+  code          String?   @db.VarChar(64)
+  message       String    @db.VarChar(300)
+  count         Int       @default(0)
+  firstSeenAt   DateTime  @default(now()) @map("first_seen_at") @db.Timestamptz(3)
+  lastSeenAt    DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  lastRequestId String?   @map("last_request_id") @db.VarChar(64)
+  resolvedAt    DateTime? @map("resolved_at") @db.Timestamptz(3)
+  resolvedBy    String?   @map("resolved_by") @db.Uuid
+
+  @@index([lastSeenAt(sort: Desc), fingerprint(sort: Desc)], map: "error_events_last_seen_idx")
+  @@map("error_events")
+}
+
+// ============================================================================
+// Catalog (admin-managed, cached). Raw SQL: CHECK (labels ? 'en').
+// ============================================================================
+
+enum CategoryKind {
+  TALENT
+  COMPANY
+}
+
+model Category {
+  code   String       @id @db.VarChar(48)
+  kind   CategoryKind
+  /// Drives which onboarding tabs a talent sees: CREATOR, CASTING or BOTH.
+  track  String       @default("CASTING") @db.VarChar(16)
+  labels Json
+  sort   Int          @default(0)
+  active Boolean      @default(true)
+
+  @@index([kind, active, sort])
+  @@map("categories")
+}
+
+model Interest {
+  code   String  @id @db.VarChar(48)
+  labels Json
+  sort   Int     @default(0)
+  active Boolean @default(true)
+
+  @@map("interests")
+}
+
+model Niche {
+  code   String  @id @db.VarChar(48)
+  labels Json
+  sort   Int     @default(0)
+  active Boolean @default(true)
+
+  @@map("niches")
+}
+
+model Language {
+  code   String  @id @db.VarChar(8)
+  labels Json
+  sort   Int     @default(0)
+  active Boolean @default(true)
+
+  @@map("languages")
+}
+
+model City {
+  id        Int     @id @default(autoincrement())
+  labels    Json
+  state     String  @db.VarChar(64)
+  /// GST state code (two digits, e.g. "36" Telangana).
+  stateCode String  @map("state_code") @db.Char(2)
+  lat       Float?
+  lng       Float?
+  sort      Int     @default(0)
+  active    Boolean @default(true)
+
+  @@index([stateCode])
+  @@map("cities")
+}
+
+model SceneComfortOption {
+  code   String  @id @db.VarChar(48)
+  labels Json
+  sort   Int     @default(0)
+  active Boolean @default(true)
+
+  @@map("scene_comfort_options")
+}
+
+model BodyType {
+  code   String  @id @db.VarChar(48)
+  labels Json
+  sort   Int     @default(0)
+  active Boolean @default(true)
+
+  @@map("body_types")
+}
+
+/// Versioned legal/disclosure copy. Old versions are never edited.
+model DisclosureText {
+  code      String   @db.VarChar(48)
+  version   Int
+  body      Json
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@id([code, version])
+  @@map("disclosure_texts")
+}
+
+model RateBenchmark {
+  id           String @id @default(uuid(7)) @db.Uuid
+  categoryCode String @map("category_code") @db.VarChar(48)
+  followerTier String @map("follower_tier") @db.VarChar(16)
+  cityId       Int?   @map("city_id")
+  minPaise     BigInt @map("min_paise")
+  maxPaise     BigInt @map("max_paise")
+
+  @@unique([categoryCode, followerTier, cityId])
+  @@map("rate_benchmarks")
+}
+
+model PricingSetting {
+  key       String   @id @db.VarChar(64)
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+  updatedBy String?  @map("updated_by") @db.Uuid
+
+  @@map("pricing_settings")
+}
+
+// ============================================================================
+// Media
+// ============================================================================
+
+enum MediaBucket {
+  PUBLIC_MEDIA
+  PRIVATE_DOCS
+  PRIVATE_MEDIA
+}
+
+enum MediaKind {
+  PROFILE_PHOTO
+  CASTING_PHOTO
+  SAMPLE_REEL
+  SHOWREEL
+  AUDITION
+  KYC_DOC
+  SELFIE
+  VERIFICATION_DOC
+  LOGO
+  BANNER
+  LISTING_REF
+  INVOICE_PDF
+  DATA_EXPORT
+}
+
+enum MediaStatus {
+  PENDING_UPLOAD
+  UPLOADED
+  PROCESSING
+  READY
+  FAILED
+  DELETED
+}
+
+/// Raw SQL: partial index (status, created_at) WHERE status IN ('PENDING_UPLOAD','UPLOADED').
+model MediaAsset {
+  id                String      @id @default(uuid(7)) @db.Uuid
+  ownerMemberId     String      @map("owner_member_id") @db.Uuid
+  bucket            MediaBucket
+  objectKey         String      @unique @map("object_key")
+  kind              MediaKind
+  mime              String      @db.VarChar(100)
+  sizeBytes         BigInt      @map("size_bytes")
+  fileName          String?     @map("file_name") @db.VarChar(200)
+  width             Int?
+  height            Int?
+  durationMs        Int?        @map("duration_ms")
+  sha256            String?     @db.VarChar(64)
+  status            MediaStatus @default(PENDING_UPLOAD)
+  multipartUploadId String?     @map("multipart_upload_id")
+  partSize          Int?        @map("part_size")
+  variants          Json?
+  failureReason     String?     @map("failure_reason")
+  uploadedAt        DateTime?   @map("uploaded_at") @db.Timestamptz(3)
+  deletedAt         DateTime?   @map("deleted_at") @db.Timestamptz(3)
+  createdAt         DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime    @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  owner Member @relation(fields: [ownerMemberId], references: [id], onDelete: Cascade)
+
+  @@index([ownerMemberId, kind])
+  @@map("media_assets")
+}
+
+// ============================================================================
+// Talent
+// ============================================================================
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum ProfileVisibility {
+  VISIBLE
+  HIDDEN_PENDING_CONSENT
+  HIDDEN_BY_ADMIN
+  HIDDEN_BY_USER
+}
+
+enum KycStatus {
+  NOT_SUBMITTED
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+/// Raw SQL: GIN on category/language/interest codes (WHERE visibility = 'VISIBLE'),
+/// trigram GIN on display_name/stage_name, (city_id, gender, dob) and
+/// (followers_total DESC, id) partial indexes.
+model TalentProfile {
+  id                   String                @id @default(uuid(7)) @db.Uuid
+  memberId             String                @unique @map("member_id") @db.Uuid
+  displayName          String                @default("") @map("display_name") @db.VarChar(80)
+  stageName            String?               @map("stage_name") @db.VarChar(80)
+  /// Public @handle (context/plans/public-handles.md); mirrors the current profile_handles row.
+  handle               String                @unique @db.Citext
+  handleChangedAt      DateTime?             @map("handle_changed_at") @db.Timestamptz(3)
+  gender               Gender?
+  dob                  DateTime?             @db.Date
+  cityId               Int?                  @map("city_id")
+  bio                  String?               @db.VarChar(1000)
+  languageCodes        String[]              @default([]) @map("language_codes")
+  categoryCodes        String[]              @default([]) @map("category_codes")
+  interestCodes        String[]              @default([]) @map("interest_codes")
+  profilePhotoMediaId  String?               @map("profile_photo_media_id") @db.Uuid
+  isMinor              Boolean               @default(false) @map("is_minor")
+  visibility           ProfileVisibility     @default(VISIBLE)
+  kycStatus            KycStatus             @default(NOT_SUBMITTED) @map("kyc_status")
+  followersTotal       BigInt                @default(0) @map("followers_total")
+  primaryPlatform      SocialPlatform?       @map("primary_platform")
+  minRatePaise         BigInt?               @map("min_rate_paise")
+  dayRatePaise         BigInt?               @map("day_rate_paise")
+  ratesNote            String?               @map("rates_note") @db.VarChar(500)
+  completeness         Int                   @default(0) @db.SmallInt
+  guardianName         String?               @map("guardian_name") @db.VarChar(120)
+  guardianRelationship GuardianRelationship? @map("guardian_relationship")
+  openToOpportunities  Boolean               @default(true) @map("open_to_opportunities")
+  lastActiveAt         DateTime?             @map("last_active_at") @db.Timestamptz(3)
+  version              Int                   @default(1)
+  createdAt            DateTime              @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt            DateTime              @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  member          Member                @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  creator         TalentCreatorDetails?
+  casting         TalentCastingDetails?
+  socialAccounts  SocialAccount[]
+  media           TalentMedia[]
+  links           TalentLink[]
+  guardianConsent GuardianConsent?
+  applications    Application[]
+  invitations     Invitation[]
+  handles         ProfileHandle[]
+  savedListings   SavedListing[]
+  viewDays        ProfileViewDay[]
+
+  @@index([displayName(ops: raw("gin_trgm_ops")), stageName(ops: raw("gin_trgm_ops"))], type: Gin, map: "talent_name_trgm")
+  @@map("talent_profiles")
+}
+
+model TalentCreatorDetails {
+  talentId          String    @id @map("talent_id") @db.Uuid
+  nicheCodes        String[]  @default([]) @map("niche_codes")
+  /// [{ deliverable: "IG_REEL", pricePaise: number }]
+  rateCard          Json      @default("[]") @map("rate_card")
+  audienceNotes     String?   @map("audience_notes") @db.VarChar(500)
+  /// Instagram / YouTube / Facebook links; each counts as a sample reel (max 2).
+  sampleReelUrls    String[]  @default([]) @map("sample_reel_urls")
+  /// Title per sample reel URL (same order, "" for none).
+  sampleReelTitles  String[]  @default([]) @map("sample_reel_titles")
+  /// Set only when the saved rate card differs from the stored one.
+  rateCardUpdatedAt DateTime? @map("rate_card_updated_at") @db.Timestamptz(3)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  talent TalentProfile @relation(fields: [talentId], references: [id], onDelete: Cascade)
+
+  @@map("talent_creator_details")
+}
+
+enum SocialPlatform {
+  INSTAGRAM
+  YOUTUBE
+  FACEBOOK
+}
+
+enum SocialConnection {
+  OAUTH
+  MANUAL
+}
+
+/// Raw SQL: UNIQUE (platform, external_id) WHERE connection = 'OAUTH'.
+model SocialAccount {
+  id              String           @id @default(uuid(7)) @db.Uuid
+  talentId        String           @map("talent_id") @db.Uuid
+  platform        SocialPlatform
+  externalId      String?          @map("external_id")
+  handle          String           @db.VarChar(100)
+  profileUrl      String?          @map("profile_url") @db.VarChar(300)
+  followers       BigInt           @default(0)
+  avgViews        BigInt?          @map("avg_views")
+  engagementRate  Decimal?         @map("engagement_rate") @db.Decimal(5, 2)
+  connection      SocialConnection @default(MANUAL)
+  verified        Boolean          @default(false)
+  accessTokenEnc  String?          @map("access_token_enc")
+  refreshTokenEnc String?          @map("refresh_token_enc")
+  tokenExpiresAt  DateTime?        @map("token_expires_at") @db.Timestamptz(3)
+  lastSyncedAt    DateTime?        @map("last_synced_at") @db.Timestamptz(3)
+  syncStatus      String?          @map("sync_status") @db.VarChar(32)
+  syncError       String?          @map("sync_error")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime         @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  talent TalentProfile @relation(fields: [talentId], references: [id], onDelete: Cascade)
+
+  @@unique([talentId, platform])
+  @@index([talentId, engagementRate], map: "social_accounts_engagement_idx")
+  @@map("social_accounts")
+}
+
+/// Raw SQL: CHECK height_cm BETWEEN 50 AND 250, CHECK screen_age_min <= screen_age_max.
+model TalentCastingDetails {
+  talentId              String   @id @map("talent_id") @db.Uuid
+  heightCm              Int?     @map("height_cm") @db.SmallInt
+  bodyType              String?  @map("body_type") @db.VarChar(48)
+  screenAgeMin          Int?     @map("screen_age_min") @db.SmallInt
+  screenAgeMax          Int?     @map("screen_age_max") @db.SmallInt
+  sceneComfortCodes     String[] @default([]) @map("scene_comfort_codes")
+  /// Explicit confirmation that an empty scene-comfort list is intended.
+  sceneComfortConfirmed Boolean  @default(false) @map("scene_comfort_confirmed")
+  skills                String[] @default([])
+  dayRatePaise          BigInt?  @map("day_rate_paise")
+  showreelUrl           String?  @map("showreel_url") @db.VarChar(500)
+  baseCityId            Int?     @map("base_city_id")
+  updatedAt             DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  talent TalentProfile @relation(fields: [talentId], references: [id], onDelete: Cascade)
+
+  @@index([skills], type: Gin, map: "talent_casting_skills_gin")
+  @@map("talent_casting_details")
+}
+
+enum TalentMediaSlot {
+  CASTING_PHOTO
+  SAMPLE_REEL
+  SHOWREEL
+  PORTFOLIO
+}
+
+model TalentMedia {
+  talentId  String          @map("talent_id") @db.Uuid
+  mediaId   String          @map("media_id") @db.Uuid
+  slot      TalentMediaSlot
+  position  Int             @db.SmallInt
+  createdAt DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  talent TalentProfile @relation(fields: [talentId], references: [id], onDelete: Cascade)
+
+  @@id([talentId, mediaId])
+  @@unique([talentId, slot, position])
+  @@map("talent_media")
+}
+
+enum TalentLinkKind {
+  PORTFOLIO
+  PAST_BRAND
+}
+
+/// Raw SQL: CHECK (url ~* '^https://').
+model TalentLink {
+  id        String         @id @default(uuid(7)) @db.Uuid
+  talentId  String         @map("talent_id") @db.Uuid
+  kind      TalentLinkKind
+  label     String         @db.VarChar(80)
+  url       String         @db.VarChar(500)
+  position  Int            @default(0) @db.SmallInt
+  createdAt DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  talent TalentProfile @relation(fields: [talentId], references: [id], onDelete: Cascade)
+
+  @@unique([talentId, kind, url])
+  @@map("talent_links")
+}
+
+enum GuardianRelationship {
+  PARENT
+  LEGAL_GUARDIAN
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model GuardianConsent {
+  talentId                 String               @id @map("talent_id") @db.Uuid
+  guardianName             String               @map("guardian_name") @db.VarChar(120)
+  relationship             GuardianRelationship
+  guardianKycId            String               @map("guardian_kyc_id") @db.Uuid
+  childKycId               String               @map("child_kyc_id") @db.Uuid
+  relationshipProofMediaId String               @map("relationship_proof_media_id") @db.Uuid
+  consentTextVersion       Int                  @map("consent_text_version")
+  consentedAt              DateTime             @default(now()) @map("consented_at") @db.Timestamptz(3)
+  status                   ReviewStatus         @default(PENDING)
+  reviewedBy               String?              @map("reviewed_by") @db.Uuid
+  reviewedAt               DateTime?            @map("reviewed_at") @db.Timestamptz(3)
+  reason                   String?
+  archivedAt               DateTime?            @map("archived_at") @db.Timestamptz(3)
+  updatedAt                DateTime             @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  talent TalentProfile @relation(fields: [talentId], references: [id], onDelete: Cascade)
+
+  @@index([status, consentedAt])
+  @@map("guardian_consents")
+}
+
+// ============================================================================
+// KYC and company verification
+// ============================================================================
+
+enum KycSubject {
+  SELF
+  GUARDIAN
+  CHILD
+}
+
+enum KycDocType {
+  AADHAAR
+  PAN
+  PASSPORT
+  BIRTH_CERTIFICATE
+  SCHOOL_ID
+}
+
+/// Raw SQL: partial index (created_at) WHERE status = 'PENDING'.
+model KycSubmission {
+  id                String       @id @default(uuid(7)) @db.Uuid
+  memberId          String       @map("member_id") @db.Uuid
+  subject           KycSubject
+  docType           KycDocType   @map("doc_type")
+  /// Null for documents without an id number (birth certificate, school id).
+  idLast4           String?      @map("id_last4") @db.VarChar(4)
+  /// HMAC-SHA256(pepper, normalised id) for duplicate detection; never the id.
+  idHash            String?      @map("id_hash") @db.VarChar(64)
+  docMediaIds       String[]     @map("doc_media_ids") @db.Uuid
+  selfieMediaId     String?      @map("selfie_media_id") @db.Uuid
+  provider          String       @default("manual") @db.VarChar(32)
+  providerRef       String?      @map("provider_ref")
+  providerStatus    String?      @map("provider_status")
+  faceMatchScore    Decimal?     @map("face_match_score") @db.Decimal(5, 2)
+  status            ReviewStatus @default(PENDING)
+  reason            String?
+  reviewedBy        String?      @map("reviewed_by") @db.Uuid
+  reviewedAt        DateTime?    @map("reviewed_at") @db.Timestamptz(3)
+  documentsPurgedAt DateTime?    @map("documents_purged_at") @db.Timestamptz(3)
+  createdAt         DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt         DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([memberId, subject, createdAt])
+  @@index([idHash])
+  @@map("kyc_submissions")
+}
+
+enum CompanyVerificationStatus {
+  NOT_SUBMITTED
+  UNDER_REVIEW
+  VERIFIED
+  REJECTED
+}
+
+/// Raw SQL: UNIQUE (gstin) WHERE verification_status = 'VERIFIED', trigram GIN on company_name.
+model CompanyProfile {
+  id                     String                    @id @default(uuid(7)) @db.Uuid
+  memberId               String                    @unique @map("member_id") @db.Uuid
+  companyName            String                    @default("") @map("company_name") @db.VarChar(120)
+  /// Public /c/<handle> (context/plans/public-handles.md); mirrors the current profile_handles row.
+  handle                 String                    @unique @db.Citext
+  handleChangedAt        DateTime?                 @map("handle_changed_at") @db.Timestamptz(3)
+  representativeName     String?                   @map("representative_name") @db.VarChar(120)
+  designation            String?                   @db.VarChar(80)
+  workEmail              String?                   @map("work_email") @db.Citext
+  workEmailVerifiedAt    DateTime?                 @map("work_email_verified_at") @db.Timestamptz(3)
+  workEmailIsFreemail    Boolean                   @default(false) @map("work_email_is_freemail")
+  categoryCode           String?                   @map("category_code") @db.VarChar(48)
+  cityId                 Int?                      @map("city_id")
+  website                String?                   @db.VarChar(300)
+  logoMediaId            String?                   @map("logo_media_id") @db.Uuid
+  about                  String?                   @db.VarChar(2000)
+  /// Onboarding "Your work" / "Preferences": codes from company-work.ts, city ids, language codes.
+  hiringTypes            String[]                  @default([]) @map("hiring_types")
+  hiringCityIds          Int[]                     @default([]) @map("hiring_city_ids")
+  budgetRange            String?                   @map("budget_range") @db.VarChar(24)
+  languageCodes          String[]                  @default([]) @map("language_codes")
+  verifiedFirst          Boolean                   @default(true) @map("verified_first")
+  gstin                  String?                   @db.VarChar(15)
+  billingStateCode       String?                   @map("billing_state_code") @db.Char(2)
+  billingAddress         Json?                     @map("billing_address")
+  verificationStatus     CompanyVerificationStatus @default(NOT_SUBMITTED) @map("verification_status")
+  verifiedAt             DateTime?                 @map("verified_at") @db.Timestamptz(3)
+  signupCreditsGrantedAt DateTime?                 @map("signup_credits_granted_at") @db.Timestamptz(3)
+  /// Hourly "new applicants" digest bookkeeping.
+  applicantDigestAt      DateTime?                 @map("applicant_digest_at") @db.Timestamptz(3)
+  version                Int                       @default(1)
+  createdAt              DateTime                  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt              DateTime                  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  member            Member                    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  wallet            Wallet?
+  verifications     CompanyVerification[]
+  listings          Listing[]
+  shortlists        Shortlist[]
+  invitations       Invitation[]
+  representativeIds CompanyRepresentativeId[]
+  members           CompanyMember[]
+  teamInvites       CompanyInvite[]
+  handles           ProfileHandle[]
+
+  @@index([companyName(ops: raw("gin_trgm_ops"))], type: Gin, map: "company_name_trgm")
+  @@map("company_profiles")
+}
+
+enum CompanyMemberRole {
+  OWNER
+  MEMBER
+}
+
+enum CompanyMemberStatus {
+  ACTIVE
+  SEAT_LOCKED
+  REMOVED
+}
+
+/// One namespace for talent and company handles: the current handle plus every
+/// retired one (old links 301 to the current handle). Rows are never deleted,
+/// so a handle is never reissued. Raw SQL: CHECK at most one owner, and one
+/// current row per owner (partial unique indexes).
+model ProfileHandle {
+  handle    String    @id @db.Citext
+  talentId  String?   @map("talent_id") @db.Uuid
+  companyId String?   @map("company_id") @db.Uuid
+  isCurrent Boolean   @default(true) @map("is_current")
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  retiredAt DateTime? @map("retired_at") @db.Timestamptz(3)
+
+  talent  TalentProfile?  @relation(fields: [talentId], references: [id], onDelete: SetNull)
+  company CompanyProfile? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  @@index([talentId])
+  @@index([companyId])
+  @@map("profile_handles")
+}
+
+model CompanyMember {
+  id        String              @id @default(uuid(7)) @db.Uuid
+  companyId String              @map("company_id") @db.Uuid
+  memberId  String              @unique @map("member_id") @db.Uuid
+  role      CompanyMemberRole
+  status    CompanyMemberStatus @default(ACTIVE)
+  createdAt DateTime            @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime            @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company CompanyProfile @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  member  Member         @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, status])
+  @@map("company_members")
+}
+
+model CompanyInvite {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  companyId  String    @map("company_id") @db.Uuid
+  email      String    @db.Citext
+  name       String    @db.VarChar(120)
+  tokenHash  String    @unique @map("token_hash") @db.VarChar(64)
+  invitedBy  String    @map("invited_by") @db.Uuid
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(3)
+  acceptedAt DateTime? @map("accepted_at") @db.Timestamptz(3)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  company CompanyProfile @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, expiresAt])
+  @@map("company_invites")
+}
+
+/// ID of the company representative (optional; unlocks nothing). Raw SQL:
+/// CHECK doc_type, CHECK reason on rejection, UNIQUE (company_id) WHERE status = 'PENDING'.
+model CompanyRepresentativeId {
+  id                String       @id @default(uuid(7)) @db.Uuid
+  companyId         String       @map("company_id") @db.Uuid
+  docType           KycDocType   @map("doc_type")
+  idLast4           String       @map("id_last4") @db.VarChar(4)
+  docMediaId        String       @map("doc_media_id") @db.Uuid
+  status            ReviewStatus @default(PENDING)
+  reason            String?
+  submittedAt       DateTime     @default(now()) @map("submitted_at") @db.Timestamptz(3)
+  reviewedBy        String?      @map("reviewed_by") @db.Uuid
+  reviewedAt        DateTime?    @map("reviewed_at") @db.Timestamptz(3)
+  documentsPurgedAt DateTime?    @map("documents_purged_at") @db.Timestamptz(3)
+
+  company CompanyProfile @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, submittedAt], map: "company_rep_ids_company_idx")
+  @@index([status, submittedAt], map: "company_rep_ids_status_idx")
+  @@map("company_representative_ids")
+}
+
+/// Raw SQL: UNIQUE (company_id) WHERE status = 'UNDER_REVIEW' (one open request).
+model CompanyVerification {
+  id                String                    @id @default(uuid(7)) @db.Uuid
+  companyId         String                    @map("company_id") @db.Uuid
+  gstin             String?                   @db.VarChar(15)
+  documentMediaIds  String[]                  @map("document_media_ids") @db.Uuid
+  providerResult    Json?                     @map("provider_result")
+  status            CompanyVerificationStatus @default(UNDER_REVIEW)
+  submittedAt       DateTime                  @default(now()) @map("submitted_at") @db.Timestamptz(3)
+  reviewedBy        String?                   @map("reviewed_by") @db.Uuid
+  reviewedAt        DateTime?                 @map("reviewed_at") @db.Timestamptz(3)
+  reason            String?
+  slaAlertedAt      DateTime?                 @map("sla_alerted_at") @db.Timestamptz(3)
+  documentsPurgedAt DateTime?                 @map("documents_purged_at") @db.Timestamptz(3)
+
+  company CompanyProfile @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([status, submittedAt])
+  @@index([companyId, submittedAt])
+  @@map("company_verifications")
+}
+
+// ============================================================================
+// Credits and billing. Raw SQL: CHECK balance >= 0, CHECK delta <> 0,
+// partial UNIQUE (reason, ref_type, ref_id) for system reasons.
+// ============================================================================
+
+model Wallet {
+  companyId         String   @id @map("company_id") @db.Uuid
+  balance           Int      @default(0)
+  lifetimePurchased Int      @default(0) @map("lifetime_purchased")
+  lifetimeSpent     Int      @default(0) @map("lifetime_spent")
+  version           Int      @default(1)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company CompanyProfile @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  ledger  CreditLedger[]
+
+  @@map("wallets")
+}
+
+enum LedgerReason {
+  SIGNUP_GRANT
+  PURCHASE
+  PLAN_GRANT
+  UNLOCK
+  NO_REPLY_REFUND
+  ADMIN_GRANT
+  ADMIN_DEBIT
+  EXPIRY
+  CHARGEBACK
+}
+
+model CreditLedger {
+  id            BigInt       @id @default(autoincrement())
+  companyId     String       @map("company_id") @db.Uuid
+  delta         Int
+  balanceAfter  Int          @map("balance_after")
+  reason        LedgerReason
+  refType       String?      @map("ref_type") @db.VarChar(32)
+  refId         String?      @map("ref_id") @db.VarChar(64)
+  actorMemberId String?      @map("actor_member_id") @db.Uuid
+  note          String?      @db.VarChar(500)
+  createdAt     DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  wallet Wallet @relation(fields: [companyId], references: [companyId], onDelete: Restrict)
+
+  @@index([companyId, id(sort: Desc)])
+  @@map("credit_ledger")
+}
+
+model CreditPack {
+  id         String    @id @default(uuid(7)) @db.Uuid
+  code       String    @unique @db.VarChar(48)
+  labels     Json
+  credits    Int
+  pricePaise BigInt    @map("price_paise")
+  active     Boolean   @default(true)
+  sort       Int       @default(0)
+  isPopular  Boolean   @default(false) @map("is_popular")
+  validFrom  DateTime? @map("valid_from") @db.Timestamptz(3)
+  validTo    DateTime? @map("valid_to") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("credit_packs")
+}
+
+enum PlanInterval {
+  MONTH
+  QUARTER
+  YEAR
+}
+
+model Plan {
+  id                        String       @id @default(uuid(7)) @db.Uuid
+  code                      String       @unique @db.VarChar(48)
+  labels                    Json
+  audience                  AccountType  @default(COMPANY)
+  pricePaise                BigInt       @map("price_paise")
+  interval                  PlanInterval
+  creditsPerPeriod          Int          @map("credits_per_period")
+  featuredListingsPerPeriod Int          @default(0) @map("featured_listings_per_period")
+  perks                     Json         @default("{}")
+  providerPlanId            String?      @map("provider_plan_id")
+  /// GST-inclusive amount of `providerPlanId`; a price change needs a new one.
+  providerPlanAmountPaise   BigInt?      @map("provider_plan_amount_paise")
+  active                    Boolean      @default(true)
+  sort                      Int          @default(0)
+  createdAt                 DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt                 DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  subscriptions Subscription[]
+
+  @@map("plans")
+}
+
+enum PromotionKind {
+  FEATURED
+  BOOST
+}
+
+/// Fixed promotion products. Raw SQL: CHECK labels, days 1-90, price >= 0.
+model PromotionProduct {
+  code       String        @id @db.VarChar(32)
+  kind       PromotionKind
+  labels     Json
+  days       Int
+  pricePaise BigInt        @map("price_paise")
+  active     Boolean       @default(true)
+  sort       Int           @default(0)
+
+  listings Listing[]
+
+  @@map("promotion_products")
+}
+
+enum SubscriptionStatus {
+  CREATED
+  ACTIVE
+  PAST_DUE
+  CANCELLED
+  EXPIRED
+}
+
+/// Raw SQL: UNIQUE (company_id) WHERE status IN ('CREATED','ACTIVE','PAST_DUE').
+model Subscription {
+  id                     String             @id @default(uuid(7)) @db.Uuid
+  companyId              String             @map("company_id") @db.Uuid
+  planId                 String             @map("plan_id") @db.Uuid
+  status                 SubscriptionStatus @default(CREATED)
+  providerSubscriptionId String?            @unique @map("provider_subscription_id")
+  currentPeriodStart     DateTime?          @map("current_period_start") @db.Timestamptz(3)
+  currentPeriodEnd       DateTime?          @map("current_period_end") @db.Timestamptz(3)
+  cancelAtPeriodEnd      Boolean            @default(false) @map("cancel_at_period_end")
+  featuredRemaining      Int                @default(0) @map("featured_remaining")
+  createdAt              DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt              DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  plan Plan @relation(fields: [planId], references: [id])
+
+  @@index([companyId, status])
+  @@map("subscriptions")
+}
+
+enum OrderKind {
+  CREDIT_PACK
+  FEATURED_LISTING
+  PLAN_PERIOD
+  PROMOTION
+}
+
+enum OrderChannel {
+  WEB
+  IN_APP_GATEWAY
+  APPLE_IAP
+  GOOGLE_PLAY
+}
+
+enum OrderStatus {
+  CREATED
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model Order {
+  id              String       @id @default(uuid(7)) @db.Uuid
+  companyId       String       @map("company_id") @db.Uuid
+  kind            OrderKind
+  itemRef         String       @map("item_ref") @db.VarChar(64)
+  quantity        Int          @default(1)
+  taxablePaise    BigInt       @map("taxable_paise")
+  cgstPaise       BigInt       @map("cgst_paise")
+  sgstPaise       BigInt       @map("sgst_paise")
+  igstPaise       BigInt       @map("igst_paise")
+  totalPaise      BigInt       @map("total_paise")
+  channel         OrderChannel @default(WEB)
+  status          OrderStatus  @default(CREATED)
+  provider        String       @db.VarChar(32)
+  providerOrderId String?      @unique @map("provider_order_id")
+  idempotencyKey  String       @unique @map("idempotency_key") @db.VarChar(200)
+  billingSnapshot Json         @map("billing_snapshot")
+  fulfilledAt     DateTime?    @map("fulfilled_at") @db.Timestamptz(3)
+  failureReason   String?      @map("failure_reason")
+  createdAt       DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt       DateTime     @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  payments Payment[]
+  invoice  Invoice?
+
+  @@index([companyId, createdAt(sort: Desc)])
+  @@index([status, createdAt])
+  @@map("orders")
+}
+
+enum PaymentStatus {
+  CREATED
+  CAPTURED
+  FAILED
+  REFUNDED
+}
+
+model Payment {
+  id                String        @id @default(uuid(7)) @db.Uuid
+  orderId           String        @map("order_id") @db.Uuid
+  providerPaymentId String        @unique @map("provider_payment_id")
+  method            String?       @db.VarChar(32)
+  status            PaymentStatus
+  amountPaise       BigInt        @map("amount_paise")
+  capturedAt        DateTime?     @map("captured_at") @db.Timestamptz(3)
+  raw               Json?
+  createdAt         DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([orderId])
+  @@map("payments")
+}
+
+model PaymentWebhookEvent {
+  id          String    @id @default(uuid(7)) @db.Uuid
+  provider    String    @db.VarChar(32)
+  eventId     String    @unique @map("event_id")
+  type        String    @db.VarChar(64)
+  payload     Json
+  receivedAt  DateTime  @default(now()) @map("received_at") @db.Timestamptz(3)
+  processedAt DateTime? @map("processed_at") @db.Timestamptz(3)
+  error       String?
+
+  @@map("payment_webhook_events")
+}
+
+model Invoice {
+  id            String   @id @default(uuid(7)) @db.Uuid
+  invoiceNumber String   @unique @map("invoice_number") @db.VarChar(32)
+  financialYear String   @map("financial_year") @db.VarChar(7)
+  orderId       String   @unique @map("order_id") @db.Uuid
+  companyId     String   @map("company_id") @db.Uuid
+  sellerGstin   String?  @map("seller_gstin") @db.VarChar(15)
+  buyerGstin    String?  @map("buyer_gstin") @db.VarChar(15)
+  buyerName     String   @map("buyer_name") @db.VarChar(200)
+  placeOfSupply String   @map("place_of_supply") @db.Char(2)
+  taxablePaise  BigInt   @map("taxable_paise")
+  cgstPaise     BigInt   @map("cgst_paise")
+  sgstPaise     BigInt   @map("sgst_paise")
+  igstPaise     BigInt   @map("igst_paise")
+  totalPaise    BigInt   @map("total_paise")
+  lineItems     Json     @map("line_items")
+  pdfMediaId    String?  @map("pdf_media_id") @db.Uuid
+  issuedAt      DateTime @default(now()) @map("issued_at") @db.Timestamptz(3)
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  @@index([companyId, issuedAt(sort: Desc)])
+  @@map("invoices")
+}
+
+/// Gap-free invoice/credit-note numbering per financial year (UPDATE … RETURNING).
+model InvoiceSequence {
+  series        String @db.VarChar(8)
+  financialYear String @map("financial_year") @db.VarChar(7)
+  lastNumber    Int    @default(0) @map("last_number")
+
+  @@id([series, financialYear])
+  @@map("invoice_sequences")
+}
+
+model CreditNote {
+  id               String   @id @default(uuid(7)) @db.Uuid
+  creditNoteNumber String   @unique @map("credit_note_number") @db.VarChar(32)
+  financialYear    String   @map("financial_year") @db.VarChar(7)
+  invoiceId        String   @unique @map("invoice_id") @db.Uuid
+  companyId        String   @map("company_id") @db.Uuid
+  taxablePaise     BigInt   @map("taxable_paise")
+  cgstPaise        BigInt   @map("cgst_paise")
+  sgstPaise        BigInt   @map("sgst_paise")
+  igstPaise        BigInt   @map("igst_paise")
+  totalPaise       BigInt   @map("total_paise")
+  reason           String
+  issuedAt         DateTime @default(now()) @map("issued_at") @db.Timestamptz(3)
+
+  @@map("credit_notes")
+}
+
+// ============================================================================
+// Listings
+// ============================================================================
+
+enum ListingType {
+  COLLAB
+  CASTING
+}
+
+enum ListingStatus {
+  DRAFT
+  UNDER_REVIEW
+  LIVE
+  CLOSED
+  COMPLETED
+  REJECTED
+  REMOVED
+}
+
+enum ProjectType {
+  FEATURE_FILM
+  WEB_SERIES
+  AD_TVC
+  MUSIC_VIDEO
+}
+
+enum CompensationType {
+  PAID
+  BARTER
+  AFFILIATE
+  REIMBURSEMENT
+  UNPAID
+}
+
+/// Raw SQL: live feed/featured/GIN/trigram/review-queue indexes, CHECK budget
+/// range, CHECK (type = 'CASTING' OR scene_disclosure_codes = '{}'),
+/// CHECK (status <> 'REJECTED' OR reject_reason IS NOT NULL).
+model Listing {
+  id                       String            @id @default(uuid(7)) @db.Uuid
+  companyId                String            @map("company_id") @db.Uuid
+  type                     ListingType
+  status                   ListingStatus     @default(DRAFT)
+  title                    String            @default("") @db.VarChar(140)
+  description              String            @default("") @db.VarChar(5000)
+  slug                     String            @unique @db.VarChar(160)
+  categoryCodes            String[]          @default([]) @map("category_codes")
+  languageCodes            String[]          @default([]) @map("language_codes")
+  cityIds                  Int[]             @default([]) @map("city_ids")
+  isRemote                 Boolean           @default(false) @map("is_remote")
+  platforms                SocialPlatform[]  @default([])
+  compensationType         CompensationType? @map("compensation_type")
+  budgetMinPaise           BigInt?           @map("budget_min_paise")
+  budgetMaxPaise           BigInt?           @map("budget_max_paise")
+  barterDetails            String?           @map("barter_details") @db.VarChar(1000)
+  barterValuePaise         BigInt?           @map("barter_value_paise")
+  affiliateTerms           String?           @map("affiliate_terms") @db.VarChar(1000)
+  reimbursementCapPaise    BigInt?           @map("reimbursement_cap_paise")
+  deliverables             Json              @default("[]")
+  genderPref               Gender[]          @default([]) @map("gender_pref")
+  ageMin                   Int?              @map("age_min") @db.SmallInt
+  ageMax                   Int?              @map("age_max") @db.SmallInt
+  followerMin              BigInt?           @map("follower_min")
+  /// Raw SQL: CHECK follower_min <= follower_max.
+  followerMax              BigInt?           @map("follower_max")
+  /// Casting only.
+  projectType              ProjectType?      @map("project_type")
+  /// Collab only: the company's own #ad wording, shown above the ASCI text.
+  adDisclosureText         String?           @map("ad_disclosure_text") @db.VarChar(500)
+  nicheCodes               String[]          @default([]) @map("niche_codes")
+  applyBy                  DateTime?         @map("apply_by") @db.Date
+  shootStart               DateTime?         @map("shoot_start") @db.Date
+  shootEnd                 DateTime?         @map("shoot_end") @db.Date
+  locationText             String?           @map("location_text") @db.VarChar(200)
+  sceneDisclosureCodes     String[]          @default([]) @map("scene_disclosure_codes")
+  sceneDisclosureConfirmed Boolean           @default(false) @map("scene_disclosure_confirmed")
+  contentDisclosure        String?           @map("content_disclosure") @db.VarChar(1000)
+  adDisclosureRequired     Boolean           @default(true) @map("ad_disclosure_required")
+  hasChildRoles            Boolean           @default(false) @map("has_child_roles")
+  isFeatured               Boolean           @default(false) @map("is_featured")
+  featuredUntil            DateTime?         @map("featured_until") @db.Timestamptz(3)
+  boostedUntil             DateTime?         @map("boosted_until") @db.Timestamptz(3)
+  /// Promotion chosen in the editor; cleared once it is applied.
+  promotionChoice          String?           @map("promotion_choice") @db.VarChar(32)
+  rejectReason             String?           @map("reject_reason")
+  submittedAt              DateTime?         @map("submitted_at") @db.Timestamptz(3)
+  submittedByMemberId      String?           @map("submitted_by_member_id") @db.Uuid
+  publishedAt              DateTime?         @map("published_at") @db.Timestamptz(3)
+  closedAt                 DateTime?         @map("closed_at") @db.Timestamptz(3)
+  acceptingApplications    Boolean           @default(true) @map("accepting_applications")
+  version                  Int               @default(1)
+  createdAt                DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt                DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company      CompanyProfile    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  roles        ListingRole[]
+  media        ListingMedia[]
+  applications Application[]
+  viewDays     ListingViewDay[]
+  invitations  Invitation[]
+  promotion    PromotionProduct? @relation(fields: [promotionChoice], references: [code], onDelete: SetNull)
+  savedBy      SavedListing[]
+
+  @@index([companyId, status, updatedAt(sort: Desc)], map: "listings_company_idx")
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "listings_title_trgm")
+  @@index([createdAt], type: Brin, map: "listings_created_brin")
+  @@map("listings")
+}
+
+enum PayUnit {
+  DAY
+  PROJECT
+}
+
+model ListingRole {
+  id                   String   @id @default(uuid(7)) @db.Uuid
+  listingId            String   @map("listing_id") @db.Uuid
+  title                String   @db.VarChar(120)
+  gender               Gender?
+  ageMin               Int?     @map("age_min") @db.SmallInt
+  ageMax               Int?     @map("age_max") @db.SmallInt
+  isChildRole          Boolean  @default(false) @map("is_child_role")
+  description          String?  @db.VarChar(2000)
+  payPaise             BigInt?  @map("pay_paise")
+  payUnit              PayUnit? @map("pay_unit")
+  openings             Int      @default(1) @db.SmallInt
+  auditionRequired     Boolean  @default(false) @map("audition_required")
+  auditionInstructions String?  @map("audition_instructions") @db.VarChar(2000)
+  sort                 Int      @default(0) @db.SmallInt
+  createdAt            DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  listing      Listing       @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  applications Application[]
+
+  @@index([listingId, sort])
+  @@map("listing_roles")
+}
+
+/// Distinct talent profile views per IST day (counted once per company viewer per day through Redis).
+model ProfileViewDay {
+  talentId String   @map("talent_id") @db.Uuid
+  day      DateTime @db.Date
+  views    Int      @default(0)
+
+  talent TalentProfile @relation(fields: [talentId], references: [id], onDelete: Cascade)
+
+  @@id([talentId, day])
+  @@map("profile_view_days")
+}
+
+/// Bookmarked opportunities saved by talent.
+model SavedListing {
+  talentId  String   @map("talent_id") @db.Uuid
+  listingId String   @map("listing_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  talent  TalentProfile @relation(fields: [talentId], references: [id], onDelete: Cascade)
+  listing Listing       @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@id([talentId, listingId])
+  @@index([talentId, createdAt(sort: Desc)])
+  @@map("saved_listings")
+}
+
+/// Distinct talent per listing and IST day (counted once through Redis).
+model ListingViewDay {
+  listingId String   @map("listing_id") @db.Uuid
+  day       DateTime @db.Date
+  views     Int      @default(0)
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@id([listingId, day])
+  @@map("listing_view_days")
+}
+
+model ListingMedia {
+  listingId String   @map("listing_id") @db.Uuid
+  mediaId   String   @map("media_id") @db.Uuid
+  sort      Int      @default(0) @db.SmallInt
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  listing Listing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@id([listingId, mediaId])
+  @@map("listing_media")
+}
+
+// ============================================================================
+// Applications, negotiation, audition
+// ============================================================================
+
+enum ApplicationStatus {
+  APPLIED
+  SHORTLISTED
+  SELECTED
+  DECLINED
+  WITHDRAWN
+}
+
+enum ActorKind {
+  TALENT
+  COMPANY
+  ADMIN
+  SYSTEM
+}
+
+/// Raw SQL: UNIQUE NULLS NOT DISTINCT (listing_id, role_id, talent_id).
+model Application {
+  id                        String            @id @default(uuid(7)) @db.Uuid
+  listingId                 String            @map("listing_id") @db.Uuid
+  roleId                    String?           @map("role_id") @db.Uuid
+  talentId                  String            @map("talent_id") @db.Uuid
+  companyId                 String            @map("company_id") @db.Uuid
+  status                    ApplicationStatus @default(APPLIED)
+  quotePaise                BigInt?           @map("quote_paise")
+  pitch                     String?           @db.VarChar(1000)
+  agreedPaise               BigInt?           @map("agreed_paise")
+  profileSnapshot           Json              @map("profile_snapshot")
+  adDisclosureVersion       Int?              @map("ad_disclosure_version")
+  adDisclosureAcceptedAt    DateTime?         @map("ad_disclosure_accepted_at") @db.Timestamptz(3)
+  sceneDisclosureVersion    Int?              @map("scene_disclosure_version")
+  sceneDisclosureAcceptedAt DateTime?         @map("scene_disclosure_accepted_at") @db.Timestamptz(3)
+  guardianNoticeAckAt       DateTime?         @map("guardian_notice_ack_at") @db.Timestamptz(3)
+  auditionVideoId           String?           @unique @map("audition_video_id") @db.Uuid
+  shortlistedAt             DateTime?         @map("shortlisted_at") @db.Timestamptz(3)
+  selectedAt                DateTime?         @map("selected_at") @db.Timestamptz(3)
+  declinedAt                DateTime?         @map("declined_at") @db.Timestamptz(3)
+  declineReason             String?           @map("decline_reason") @db.VarChar(500)
+  withdrawnAt               DateTime?         @map("withdrawn_at") @db.Timestamptz(3)
+  completedAt               DateTime?         @map("completed_at") @db.Timestamptz(3)
+  /// First time the company opened the application (not a status).
+  reviewedAt                DateTime?         @map("reviewed_at") @db.Timestamptz(3)
+  availableFrom             DateTime?         @map("available_from") @db.Date
+  availableTo               DateTime?         @map("available_to") @db.Date
+  createdAt                 DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt                 DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  listing      Listing            @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  role         ListingRole?       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  talent       TalentProfile      @relation(fields: [talentId], references: [id], onDelete: Cascade)
+  events       ApplicationEvent[]
+  negotiations Negotiation[]
+
+  @@index([listingId, status, createdAt(sort: Desc)])
+  @@index([talentId, createdAt(sort: Desc)])
+  @@index([companyId, status, updatedAt(sort: Desc)])
+  @@index([createdAt], type: Brin, map: "applications_created_brin")
+  @@map("applications")
+}
+
+model ApplicationEvent {
+  id            BigInt             @id @default(autoincrement())
+  applicationId String             @map("application_id") @db.Uuid
+  fromStatus    ApplicationStatus? @map("from_status")
+  toStatus      ApplicationStatus  @map("to_status")
+  actorMemberId String?            @map("actor_member_id") @db.Uuid
+  actorKind     ActorKind          @map("actor_kind")
+  note          String?            @db.VarChar(500)
+  createdAt     DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId, id])
+  @@map("application_events")
+}
+
+enum NegotiationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+}
+
+/// Raw SQL: UNIQUE (application_id) WHERE status = 'PENDING'.
+model Negotiation {
+  id             String            @id @default(uuid(7)) @db.Uuid
+  applicationId  String            @map("application_id") @db.Uuid
+  requestedPaise BigInt            @map("requested_paise")
+  reason         String?           @db.VarChar(500)
+  status         NegotiationStatus @default(PENDING)
+  respondedBy    String?           @map("responded_by") @db.Uuid
+  respondedAt    DateTime?         @map("responded_at") @db.Timestamptz(3)
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  application Application @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId, createdAt])
+  @@map("negotiations")
+}
+
+enum AuditionStatus {
+  UPLOADING
+  UPLOADED
+  FAILED
+  SUBMITTED
+  VIEWED
+}
+
+model AuditionVideo {
+  id            String         @id @default(uuid(7)) @db.Uuid
+  applicationId String?        @unique @map("application_id") @db.Uuid
+  talentId      String         @map("talent_id") @db.Uuid
+  mediaId       String         @unique @map("media_id") @db.Uuid
+  status        AuditionStatus @default(UPLOADING)
+  attempts      Int            @default(1) @db.SmallInt
+  failureReason String?        @map("failure_reason")
+  firstViewedAt DateTime?      @map("first_viewed_at") @db.Timestamptz(3)
+  firstViewedBy String?        @map("first_viewed_by") @db.Uuid
+  createdAt     DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, createdAt])
+  @@map("audition_videos")
+}
+
+// ============================================================================
+// Talent search
+// ============================================================================
+
+model Shortlist {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  companyId String   @map("company_id") @db.Uuid
+  name      String   @db.VarChar(80)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  company CompanyProfile  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  items   ShortlistItem[]
+
+  @@unique([companyId, name])
+  @@map("shortlists")
+}
+
+model ShortlistItem {
+  shortlistId String   @map("shortlist_id") @db.Uuid
+  talentId    String   @map("talent_id") @db.Uuid
+  note        String?  @db.VarChar(500)
+  listingId   String?  @map("listing_id") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  shortlist Shortlist @relation(fields: [shortlistId], references: [id], onDelete: Cascade)
+
+  @@id([shortlistId, talentId])
+  @@index([talentId])
+  @@map("shortlist_items")
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+  CANCELLED
+}
+
+/// A company invites a talent to one of its posts; a credit is charged on acceptance.
+model Invitation {
+  id          String           @id @default(uuid(7)) @db.Uuid
+  listingId   String           @map("listing_id") @db.Uuid
+  companyId   String           @map("company_id") @db.Uuid
+  talentId    String           @map("talent_id") @db.Uuid
+  invitedBy   String           @map("invited_by") @db.Uuid
+  message     String?          @db.VarChar(500)
+  status      InvitationStatus @default(PENDING)
+  threadId    String?          @map("thread_id") @db.Uuid
+  expiresAt   DateTime         @map("expires_at") @db.Timestamptz(3)
+  respondedAt DateTime?        @map("responded_at") @db.Timestamptz(3)
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  listing Listing        @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  company CompanyProfile @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  talent  TalentProfile  @relation(fields: [talentId], references: [id], onDelete: Cascade)
+
+  @@unique([listingId, talentId])
+  @@index([talentId, createdAt(sort: Desc)], map: "invitations_talent_idx")
+  @@index([status, expiresAt], map: "invitations_status_expires_idx")
+  @@map("invitations")
+}
+
+// ============================================================================
+// Chat
+// ============================================================================
+
+enum ThreadRefundStatus {
+  PENDING
+  NOT_DUE
+  REFUNDED
+}
+
+enum ThreadStatus {
+  OPEN
+  CLOSED
+  BLOCKED
+}
+
+/// Raw SQL: partial index (refund_due_at) WHERE refund_status = 'PENDING'.
+model ChatThread {
+  id                 String             @id @default(uuid(7)) @db.Uuid
+  listingId          String             @map("listing_id") @db.Uuid
+  applicationId      String?            @map("application_id") @db.Uuid
+  companyId          String             @map("company_id") @db.Uuid
+  talentId           String             @map("talent_id") @db.Uuid
+  companyMemberId    String             @map("company_member_id") @db.Uuid
+  talentMemberId     String             @map("talent_member_id") @db.Uuid
+  unlockLedgerId     BigInt?            @map("unlock_ledger_id")
+  unlockedAt         DateTime           @default(now()) @map("unlocked_at") @db.Timestamptz(3)
+  refundDueAt        DateTime           @map("refund_due_at") @db.Timestamptz(3)
+  refundStatus       ThreadRefundStatus @default(PENDING) @map("refund_status")
+  firstCompanyMsgAt  DateTime?          @map("first_company_msg_at") @db.Timestamptz(3)
+  firstTalentReplyAt DateTime?          @map("first_talent_reply_at") @db.Timestamptz(3)
+  contactsRevealedAt DateTime?          @map("contacts_revealed_at") @db.Timestamptz(3)
+  status             ThreadStatus       @default(OPEN)
+  lastMessageId      BigInt?            @map("last_message_id")
+  lastMessageAt      DateTime?          @map("last_message_at") @db.Timestamptz(3)
+  lastMessagePreview String?            @map("last_message_preview") @db.VarChar(140)
+  maskHitsTotal      Int                @default(0) @map("mask_hits_total")
+  contactFlaggedAt   DateTime?          @map("contact_flagged_at") @db.Timestamptz(3)
+  /// NONE: server-readable (masked) text. MLS: TEXT messages are end-to-end encrypted (one-way).
+  encryption         ChatEncryption     @default(NONE)
+  /// MLS group id chosen by the creating device (opaque to the server).
+  e2eeGroupId        String?            @map("e2ee_group_id") @db.VarChar(128)
+  /// Current MLS epoch; the server accepts a commit only for exactly this epoch.
+  e2eeEpoch          BigInt             @default(0) @map("e2ee_epoch")
+  e2eeEnabledAt      DateTime?          @map("e2ee_enabled_at") @db.Timestamptz(3)
+  createdAt          DateTime           @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime           @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  messages    ChatMessage[]
+  readStates  ChatReadState[]
+  agreedTerms AgreedTerms[]
+
+  @@unique([companyId, talentId, listingId])
+  @@index([companyMemberId, updatedAt(sort: Desc), id(sort: Desc)], map: "chat_threads_company_inbox_idx")
+  @@index([companyId, updatedAt(sort: Desc), id(sort: Desc)], map: "chat_threads_workspace_inbox_idx")
+  @@index([talentMemberId, updatedAt(sort: Desc), id(sort: Desc)], map: "chat_threads_talent_inbox_idx")
+  @@map("chat_threads")
+}
+
+enum ChatEncryption {
+  NONE
+  MLS
+}
+
+enum E2eeHandshakeKind {
+  WELCOME
+  COMMIT
+}
+
+/// One end-to-end encryption device (app install or browser profile). Holds public material only.
+model E2eeDevice {
+  id            String    @id @default(uuid(7)) @db.Uuid
+  memberId      String    @map("member_id") @db.Uuid
+  /// Client-chosen id (mobile: the Device.deviceId; web: random per browser profile).
+  deviceId      String    @map("device_id") @db.VarChar(64)
+  platform      String    @db.VarChar(16)
+  /// MLS credential: the public signature key of the device.
+  credential    Bytes
+  /// Session family that registered it; the device stops counting when that session ends.
+  sessionFamily String    @map("session_family")
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastSeenAt    DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz(3)
+  revokedAt     DateTime? @map("revoked_at") @db.Timestamptz(3)
+
+  keyPackages E2eeKeyPackage[]
+
+  @@unique([memberId, deviceId])
+  @@index([memberId, revokedAt])
+  @@map("e2ee_devices")
+}
+
+/// One-time MLS KeyPackage, handed out once (claimed) so others can add the device while it is offline.
+model E2eeKeyPackage {
+  id           String     @id @default(uuid(7)) @db.Uuid
+  e2eeDeviceId String     @map("e2ee_device_id") @db.Uuid
+  keyPackage   Bytes      @map("key_package")
+  createdAt    DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  claimedAt    DateTime?  @map("claimed_at") @db.Timestamptz(3)
+  device       E2eeDevice @relation(fields: [e2eeDeviceId], references: [id], onDelete: Cascade)
+
+  @@index([e2eeDeviceId, claimedAt])
+  @@map("e2ee_key_packages")
+}
+
+/// Welcome or commit waiting for one device; deleted by the cleanup job once acked.
+model E2eeHandshake {
+  id             BigInt            @id @default(autoincrement())
+  targetDeviceId String            @map("target_device_id") @db.Uuid
+  threadId       String            @map("thread_id") @db.Uuid
+  kind           E2eeHandshakeKind
+  epoch          BigInt
+  payload        Bytes
+  senderDeviceId String?           @map("sender_device_id") @db.Uuid
+  createdAt      DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  ackedAt        DateTime?         @map("acked_at") @db.Timestamptz(3)
+
+  @@index([targetDeviceId, ackedAt, id])
+  @@index([createdAt])
+  @@map("e2ee_handshakes")
+}
+
+/// History backup encrypted on the device with the recovery key of the member (Q-X2 b); unreadable by the server.
+model E2eeBackup {
+  memberId  String   @id @map("member_id") @db.Uuid
+  version   Int      @default(1)
+  blob      Bytes
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("e2ee_backups")
+}
+
+enum MessageKind {
+  TEXT
+  SYSTEM
+  AGREED_TERMS
+  POST_LINK
+}
+
+enum ModerationState {
+  CLEAN
+  FLAGGED
+  REVIEWED
+  REMOVED
+}
+
+/// Raw SQL: partial index (created_at) WHERE moderation = 'FLAGGED', BRIN (created_at).
+model ChatMessage {
+  id              BigInt          @id @default(autoincrement())
+  threadId        String          @map("thread_id") @db.Uuid
+  senderMemberId  String?         @map("sender_member_id") @db.Uuid
+  kind            MessageKind     @default(TEXT)
+  bodyMasked      String          @map("body_masked") @db.VarChar(2000)
+  /// AES-GCM ciphertext; only when masking changed the text or a flag was raised.
+  bodyOriginalEnc String?         @map("body_original_enc")
+  maskHits        Int             @default(0) @map("mask_hits") @db.SmallInt
+  moderation      ModerationState @default(CLEAN)
+  meta            Json?
+  clientMsgId     String?         @map("client_msg_id") @db.Uuid
+  /// MLS PrivateMessage bytes (TEXT in an encrypted thread); `bodyMasked` is then empty.
+  ciphertext      Bytes?
+  epoch           BigInt?
+  senderDeviceId  String?         @map("sender_device_id") @db.Uuid
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  thread ChatThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@unique([senderMemberId, clientMsgId])
+  @@index([threadId, id(sort: Desc)])
+  @@index([createdAt], type: Brin, map: "chat_messages_created_brin")
+  @@map("chat_messages")
+}
+
+model ChatReadState {
+  threadId               String   @map("thread_id") @db.Uuid
+  memberId               String   @map("member_id") @db.Uuid
+  lastReadMessageId      BigInt   @default(0) @map("last_read_message_id")
+  /// Highest message id any device of this member received; monotonic (receipts, Q-S1).
+  lastDeliveredMessageId BigInt   @default(0) @map("last_delivered_message_id")
+  /// Messages from the peer after the read pointer; kept by chat.service (send +1, markRead recount).
+  unreadCount            Int      @default(0) @map("unread_count")
+  muted                  Boolean  @default(false)
+  archived               Boolean  @default(false)
+  updatedAt              DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  thread ChatThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@id([threadId, memberId])
+  @@index([memberId])
+  @@map("chat_read_state")
+}
+
+enum AgreedTermsStatus {
+  PROPOSED
+  CONFIRMED
+  SUPERSEDED
+}
+
+model AgreedTerms {
+  id            String            @id @default(uuid(7)) @db.Uuid
+  threadId      String            @map("thread_id") @db.Uuid
+  applicationId String?           @map("application_id") @db.Uuid
+  amountPaise   BigInt            @map("amount_paise")
+  deliverables  String            @db.VarChar(2000)
+  startDate     DateTime?         @map("start_date") @db.Date
+  endDate       DateTime?         @map("end_date") @db.Date
+  dueDates      Json?             @map("due_dates")
+  notes         String?           @db.VarChar(2000)
+  version       Int
+  proposedBy    String            @map("proposed_by") @db.Uuid
+  status        AgreedTermsStatus @default(PROPOSED)
+  confirmedBy   String?           @map("confirmed_by") @db.Uuid
+  confirmedAt   DateTime?         @map("confirmed_at") @db.Timestamptz(3)
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  thread ChatThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@unique([threadId, version])
+  @@map("agreed_terms")
+}
+
+enum TermLanguage {
+  en
+  te
+  hi
+  translit
+}
+
+enum TermMatch {
+  WORD
+  SUBSTRING
+  REGEX
+}
+
+enum TermSeverity {
+  LOW
+  HIGH
+}
+
+model OffensiveTerm {
+  id        String       @id @default(uuid(7)) @db.Uuid
+  term      String       @db.VarChar(120)
+  language  TermLanguage
+  match     TermMatch    @default(WORD)
+  severity  TermSeverity @default(LOW)
+  active    Boolean      @default(true)
+  createdAt DateTime     @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@unique([term, language])
+  @@map("offensive_terms")
+}
+
+// ============================================================================
+// Notifications
+// ============================================================================
+
+enum NotificationChannel {
+  PUSH
+  WHATSAPP
+  EMAIL
+}
+
+enum NotificationCategory {
+  APPLICATION_STATUS
+  MESSAGES
+  MATCHES
+  VERIFICATION
+  BILLING
+  MARKETING
+  ACCOUNT
+  STAFF_VERIFICATION
+  STAFF_LISTING
+  STAFF_REPORT
+  STAFF_PAYMENT
+  STAFF_SUMMARY
+}
+
+enum DeliveryChannel {
+  SOCKET
+  PUSH
+  WHATSAPP
+  EMAIL
+}
+
+enum DeliveryStatus {
+  QUEUED
+  SENT
+  SKIPPED
+  FAILED
+}
+
+/// Raw SQL: partial index (member_id) WHERE read_at IS NULL.
+model Notification {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  memberId  String    @map("member_id") @db.Uuid
+  type      String    @db.VarChar(64)
+  params    Json      @default("{}")
+  deepLink  String?   @map("deep_link") @db.VarChar(300)
+  /// Producer-side dedupe key (event id + recipient); makes dispatch idempotent.
+  dedupeKey String?   @unique @map("dedupe_key") @db.VarChar(160)
+  readAt    DateTime? @map("read_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  member     Member                 @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  deliveries NotificationDelivery[]
+
+  @@index([memberId, createdAt(sort: Desc)])
+  @@index([createdAt])
+  @@map("notifications")
+}
+
+model NotificationPreference {
+  memberId String               @map("member_id") @db.Uuid
+  channel  NotificationChannel
+  category NotificationCategory
+  enabled  Boolean
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@id([memberId, channel, category])
+  @@map("notification_preferences")
+}
+
+model NotificationDelivery {
+  id                BigInt          @id @default(autoincrement())
+  notificationId    String          @map("notification_id") @db.Uuid
+  channel           DeliveryChannel
+  providerMessageId String?         @map("provider_message_id")
+  status            DeliveryStatus
+  error             String?
+  attempts          Int             @default(1) @db.SmallInt
+  costPaise         BigInt?         @map("cost_paise")
+  createdAt         DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  notification Notification @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+
+  @@unique([notificationId, channel])
+  @@index([createdAt])
+  @@map("notification_deliveries")
+}
+
+enum IdentityProvider {
+  GOOGLE
+}
+
+/// External sign-in accounts. `subject` is the provider's stable user id.
+model MemberIdentity {
+  id         String           @id @default(uuid(7)) @db.Uuid
+  memberId   String           @map("member_id") @db.Uuid
+  provider   IdentityProvider
+  subject    String           @db.VarChar(255)
+  email      String?          @db.Citext
+  createdAt  DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  lastUsedAt DateTime?        @map("last_used_at") @db.Timestamptz(3)
+
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, subject])
+  @@unique([memberId, provider])
+  @@map("member_identities")
+}
+
+// ============================================================================
+// Support (members ↔ platform staff; separate from marketplace chat)
+// ============================================================================
+
+enum SupportCategory {
+  ACCOUNT
+  PAYMENT
+  VERIFICATION
+  TECHNICAL
+  APPEAL
+  OTHER
+}
+
+enum SupportStatus {
+  OPEN
+  WAITING_USER
+  RESOLVED
+}
+
+model SupportThread {
+  id            String          @id @default(uuid(7)) @db.Uuid
+  memberId      String          @map("member_id") @db.Uuid
+  category      SupportCategory
+  subject       String          @db.VarChar(120)
+  status        SupportStatus   @default(OPEN)
+  /// Plan perk at creation.
+  priority      Boolean         @default(false)
+  assignedTo    String?         @map("assigned_to") @db.Uuid
+  unreadUser    Int             @default(0) @map("unread_user")
+  unreadStaff   Int             @default(0) @map("unread_staff")
+  lastMessageAt DateTime        @default(now()) @map("last_message_at") @db.Timestamptz(3)
+  resolvedAt    DateTime?       @map("resolved_at") @db.Timestamptz(3)
+  createdAt     DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime        @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  member   Member           @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  messages SupportMessage[]
+
+  @@index([memberId, lastMessageAt(sort: Desc), id(sort: Desc)], map: "support_threads_member_idx")
+  @@index([status, priority(sort: Desc), lastMessageAt(sort: Desc), id(sort: Desc)], map: "support_threads_inbox_idx")
+  @@map("support_threads")
+}
+
+model SupportMessage {
+  id             BigInt   @id @default(autoincrement())
+  threadId       String   @map("thread_id") @db.Uuid
+  senderMemberId String?  @map("sender_member_id") @db.Uuid
+  fromStaff      Boolean  @map("from_staff")
+  /// AES-256-GCM ciphertext of the exact text.
+  bodyEnc        String   @map("body_enc")
+  clientMsgId    String?  @map("client_msg_id") @db.Uuid
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  thread SupportThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@unique([senderMemberId, clientMsgId])
+  @@index([threadId, id(sort: Desc)], map: "support_messages_thread_idx")
+  @@map("support_messages")
+}
+
+// ============================================================================
+// Safety, moderation, audit, banners
+// ============================================================================
+
+enum ReportSource {
+  CHAT
+  PROFILE
+  LISTING
+  AUTO_FLAG
+}
+
+enum ReportTargetType {
+  MEMBER
+  LISTING
+  MESSAGE
+  THREAD
+}
+
+enum ReportReason {
+  SPAM
+  HARASSMENT
+  ABUSIVE_LANGUAGE
+  FAKE_PROFILE
+  SCAM
+  NUDITY_SEXUAL
+  MINOR_SAFETY
+  CONTACT_SHARING
+  PAYMENT_DISPUTE
+  OTHER
+}
+
+enum ReportStatus {
+  OPEN
+  IN_REVIEW
+  RESOLVED
+}
+
+enum ReportResolution {
+  DISMISSED
+  WARNED
+  SUSPENDED
+  BLOCKED
+  LISTING_REMOVED
+  MESSAGE_REMOVED
+}
+
+/// Raw SQL: UNIQUE (reporter_member_id, target_type, target_id) WHERE status <> 'RESOLVED'.
+model Report {
+  id               String            @id @default(uuid(7)) @db.Uuid
+  reporterMemberId String?           @map("reporter_member_id") @db.Uuid
+  source           ReportSource
+  targetType       ReportTargetType  @map("target_type")
+  targetId         String            @map("target_id") @db.VarChar(64)
+  /// Member responsible for the target (used for user actions on resolve).
+  targetMemberId   String?           @map("target_member_id") @db.Uuid
+  reason           ReportReason
+  details          String?           @db.VarChar(2000)
+  /// Encrypted chat reports: messages the reporter decrypted and submitted, JSON, AES-GCM at rest (ADR 0008).
+  evidenceEnc      String?           @map("evidence_enc")
+  /// 0 = P0 (minor safety) … 2 = P2.
+  priority         Int               @default(2) @db.SmallInt
+  status           ReportStatus      @default(OPEN)
+  assignedTo       String?           @map("assigned_to") @db.Uuid
+  resolution       ReportResolution?
+  resolutionNote   String?           @map("resolution_note") @db.VarChar(2000)
+  resolvedAt       DateTime?         @map("resolved_at") @db.Timestamptz(3)
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime          @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([status, priority, createdAt])
+  @@index([targetType, targetId])
+  @@index([reporterMemberId, createdAt])
+  @@map("reports")
+}
+
+model Block {
+  blockerMemberId String   @map("blocker_member_id") @db.Uuid
+  blockedMemberId String   @map("blocked_member_id") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@id([blockerMemberId, blockedMemberId])
+  @@index([blockedMemberId])
+  @@map("blocks")
+}
+
+enum ModerationActionKind {
+  DISMISS
+  WARN
+  SUSPEND
+  BLOCK
+  REACTIVATE
+  REMOVE_LISTING
+  REMOVE_MESSAGE
+}
+
+model ModerationAction {
+  id            String               @id @default(uuid(7)) @db.Uuid
+  actorMemberId String               @map("actor_member_id") @db.Uuid
+  action        ModerationActionKind
+  targetType    String               @map("target_type") @db.VarChar(32)
+  targetId      String               @map("target_id") @db.VarChar(64)
+  reportId      String?              @map("report_id") @db.Uuid
+  reason        String               @db.VarChar(2000)
+  expiresAt     DateTime?            @map("expires_at") @db.Timestamptz(3)
+  createdAt     DateTime             @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([targetType, targetId])
+  @@map("moderation_actions")
+}
+
+/// Append-only (raw SQL trigger raises on UPDATE/DELETE).
+model AuditLog {
+  id            BigInt   @id @default(autoincrement())
+  actorMemberId String?  @map("actor_member_id") @db.Uuid
+  actorRole     String?  @map("actor_role") @db.VarChar(16)
+  action        String   @db.VarChar(96)
+  entityType    String   @map("entity_type") @db.VarChar(48)
+  entityId      String   @map("entity_id") @db.VarChar(64)
+  before        Json?
+  after         Json?
+  reason        String?  @db.VarChar(2000)
+  ip            String?  @db.VarChar(64)
+  userAgent     String?  @map("user_agent") @db.VarChar(512)
+  requestId     String?  @map("request_id") @db.VarChar(64)
+  createdAt     DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([entityType, entityId, id(sort: Desc)])
+  @@index([actorMemberId, id(sort: Desc)])
+  @@index([createdAt], type: Brin, map: "audit_logs_created_brin")
+  @@map("audit_logs")
+}
+
+enum BannerPlacement {
+  TALENT_HOME
+  COMPANY_HOME
+  COLLAB_FEED
+  CASTING_FEED
+  WEB_LANDING
+}
+
+enum BannerAudience {
+  ALL
+  TALENT
+  COMPANY
+}
+
+model Banner {
+  id           String          @id @default(uuid(7)) @db.Uuid
+  title        String          @db.VarChar(120)
+  imageMediaId String          @map("image_media_id") @db.Uuid
+  deepLink     String?         @map("deep_link") @db.VarChar(300)
+  placement    BannerPlacement
+  audience     BannerAudience  @default(ALL)
+  locales      Locale[]        @default([])
+  startsAt     DateTime        @map("starts_at") @db.Timestamptz(3)
+  endsAt       DateTime        @map("ends_at") @db.Timestamptz(3)
+  sort         Int             @default(0)
+  active       Boolean         @default(true)
+  createdBy    String          @map("created_by") @db.Uuid
+  createdAt    DateTime        @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime        @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([placement, active, startsAt])
+  @@map("banners")
+}
+
+/// One row per recovery code, so two codes used at once cannot restore each other.
+model MfaRecoveryCode {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  memberId  String    @map("member_id") @db.Uuid
+  /// hmac(`${memberId}|${code}`, "mfa-recovery")
+  codeHash  String    @unique @map("code_hash")
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  member    Member    @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([memberId])
+  @@map("mfa_recovery_codes")
+}
+
+/// Sign-in and security trail, kept 180 days. No foreign key: it outlives the account until retention removes it.
+/// Raw SQL: trigger refusing UPDATE and DELETE of rows newer than 180 days.
+model AuthEvent {
+  id             BigInt      @id @default(autoincrement())
+  type           String      @db.VarChar(64)
+  memberId       String?     @map("member_id") @db.Uuid
+  /// Unknown accounts: keyed hash only.
+  identifierHash String?     @map("identifier_hash") @db.VarChar(64)
+  role           String?     @db.VarChar(16)
+  clientKind     ClientKind? @map("client_kind")
+  ip             String?     @db.VarChar(64)
+  userAgent      String?     @map("user_agent") @db.VarChar(512)
+  requestId      String?     @map("request_id") @db.VarChar(64)
+  /// Never secrets, codes or emails.
+  detail         Json?
+  createdAt      DateTime    @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([memberId, id(sort: Desc)])
+  @@index([type, id(sort: Desc)])
+  @@index([createdAt], type: Brin, map: "auth_events_created_brin")
+  @@map("auth_events")
+}

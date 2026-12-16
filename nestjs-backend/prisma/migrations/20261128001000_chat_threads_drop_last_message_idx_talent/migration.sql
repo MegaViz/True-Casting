@@ -1,0 +1,1 @@
+DROP INDEX CONCURRENTLY IF EXISTS chat_threads_talent_member_id_last_message_at_idx;

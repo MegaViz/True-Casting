@@ -1,0 +1,11 @@
+/* TEAM */
+Product:    True Casting
+Site:       https://truecasting.in
+Contact:    support@truecasting.in
+
+/* SITE */
+Last update:    2026/11/27
+Language:       English, Telugu, Hindi
+Standards:      HTML5, CSS3, JSON-LD, Schema.org, OpenGraph
+Components:     Next.js 16, React 19, TypeScript, Tailwind CSS 4, Radix UI
+Backend:        NestJS 11, Fastify, Prisma 7, PostgreSQL

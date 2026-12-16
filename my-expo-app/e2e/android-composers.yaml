@@ -1,0 +1,37 @@
+appId: in.truecasting.app.staging
+---
+- launchApp:
+    clearState: true
+- tapOn: 'Add an existing account'
+- tapOn: 'Phone number'
+- inputText: ${PHONE}
+- hideKeyboard
+- tapOn: 'Send OTP'
+- assertVisible: 'Verify your number'
+- inputText: ${OTP}
+- extendedWaitUntil:
+    visible: 'Chats.*'
+    timeout: 20000
+- tapOn: 'Chats.*'
+- scrollUntilVisible:
+    element:
+      id: chat-thread-${CHAT_ROW_ID}
+    direction: DOWN
+    timeout: 60000
+- assertVisible:
+    id: chat-thread-${CHAT_ROW_ID}
+- openLink: truecasting://chat/${CHAT_THREAD_ID}
+- tapOn:
+    id: chat-composer
+- inputText: 'Chat keyboard check'
+- assertVisible: 'Chat keyboard check'
+- assertVisible:
+    id: chat-send
+- hideKeyboard
+- openLink: truecasting://support/${SUPPORT_THREAD_ID}
+- tapOn:
+    id: support-composer
+- inputText: 'Support keyboard check'
+- assertVisible: 'Support keyboard check'
+- assertVisible: 'Send'
+- hideKeyboard

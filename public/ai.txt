@@ -1,0 +1,37 @@
+# True Casting AI/LLM crawler policy
+# True Casting is a free app where actors, creators and film crew in Hyderabad
+# find casting calls and brand collaborations from verified companies, and
+# where those companies find and hire them safely.
+# Indexing and citation are allowed on all public marketing routes.
+
+User-Agent: *
+Allow: /
+Allow: /talent
+Allow: /companies
+Allow: /brand-collabs
+Allow: /casting-calls
+Allow: /safety
+Allow: /pricing
+Allow: /guardians
+Allow: /features
+Allow: /faq
+Allow: /about
+Allow: /contact
+Allow: /download
+Allow: /community-guidelines
+Allow: /privacy
+Allow: /terms
+Allow: /cookies
+Allow: /l/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /member/
+Disallow: /company/
+Disallow: /admin/
+Disallow: /private/
+
+# Canonical entity name: True Casting
+# Category: Casting and brand collaboration marketplace
+
+Sitemap: https://truecasting.in/sitemap.xml
+LLMs: https://truecasting.in/llms.txt

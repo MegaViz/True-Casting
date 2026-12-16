@@ -1,0 +1,33 @@
+# True Casting
+
+> True Casting is a free app where actors, creators and film crew in Hyderabad find casting calls and brand collaborations from verified companies, and where those companies find and hire them safely.
+
+## Facts
+
+- Availability: Now open in Hyderabad, India. Available in English; Telugu and Hindi are coming soon.
+- Talent: Actors, influencers, models, dancers, anchors, voice artists, directors, musicians, cinematographers, editors, makeup artists and crew (child artists through a parent or guardian). Talent join, build one profile (Creator tab + Casting tab), and apply for free; True Casting takes nothing from talent pay.
+- Talent verification: Everyone on True Casting is ID-checked (Aadhaar or PAN plus a selfie, reviewed by our team) before they can apply.
+- Company verification: Every company (D2C brands, ad agencies, production houses, OTT teams, casting directors) is verified with work email and business proof before it can post anything. Every listing is reviewed by a person before it goes live.
+- How companies pay: Posting opportunities, receiving applications, viewing profiles and searching talent are free. One credit opens a chat with an applicant for one post; direct outreach to a talent who has not applied costs 2 to 3 credits. If the talent does not reply within 72 hours, the credits are refunded automatically. Verified companies receive free credits on approval. Online credit purchases are currently disabled; in-app payments to talent are not part of this version (payment is agreed in chat and made outside the app).
+- Privacy and safety: Phone numbers, emails, social handles and links are hidden in text-only chat until the talent is selected for that listing. Only companies can start a chat. Abusive messages are flagged to the safety team automatically.
+- Child artists: Minors join only through a parent or guardian account, remain hidden until guardian ID and consent are approved, stay hidden from unverified companies, and all chats route to the guardian.
+
+## Key pages
+
+- Home: https://truecasting.in/
+- For Talent: https://truecasting.in/talent
+- For Companies: https://truecasting.in/companies
+- Brand Collabs: https://truecasting.in/brand-collabs
+- Casting Calls: https://truecasting.in/casting-calls
+- Trust & Safety: https://truecasting.in/safety
+- Pricing & Credits: https://truecasting.in/pricing
+- Parents & Guardians: https://truecasting.in/guardians
+- All Features: https://truecasting.in/features
+- FAQ: https://truecasting.in/faq
+- About: https://truecasting.in/about
+- Contact: https://truecasting.in/contact
+- Get the App: https://truecasting.in/download
+- Community Guidelines: https://truecasting.in/community-guidelines
+- Privacy Policy: https://truecasting.in/privacy
+- Terms of Service: https://truecasting.in/terms
+- Cookie Policy: https://truecasting.in/cookies

@@ -1,0 +1,33 @@
+# Company sign-up, profile and posting a brand collab (PRD §4.3–4.4).
+# maestro test -e PHONE=9000000002 -e OTP=123456 -e WORK_EMAIL=qa@brand.test e2e/company-post-and-review.yaml
+appId: in.truecasting.app.staging
+---
+- launchApp:
+    clearState: true
+- tapOn: 'Get Started'
+- tapOn: 'Enter your phone number'
+- inputText: ${PHONE}
+- tapOn:
+    id: 'consent-checkbox'
+- tapOn: 'Send OTP'
+- inputText: ${OTP}
+- tapOn: 'Company or casting agency'
+- assertVisible: 'Tell us about your business.'
+- tapOn: 'Registered business name'
+- inputText: 'Maestro Brand'
+- tapOn: 'Full name'
+- inputText: 'QA Lead'
+- tapOn: 'you@company.com'
+- inputText: ${WORK_EMAIL}
+- tapOn: 'Select a category'
+- tapOn: 'D2C brand'
+- tapOn: 'Select your city'
+- tapOn: 'Hyderabad'
+- tapOn: 'Continue to verification'
+- assertVisible: 'Verify the company behind the brief.'
+- tapOn: 'Enter workspace'
+- assertVisible: 'Post opportunity'
+- tapOn: 'Brand collab or casting call'
+- tapOn: 'Brand Collab'
+- tapOn: 'Continue'
+- assertVisible: 'Basics'

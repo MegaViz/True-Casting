@@ -1,0 +1,34 @@
+@layer utilities {
+  .dark .floating-input-field {
+    /* Subtle, low-contrast neutral idle border in dark mode */
+    border-color: var(--input, rgba(255, 255, 255, 0.1));
+    border-width: 1px;
+    transition: border-color 0.2s ease;
+  }
+
+  .dark .floating-input-field:hover {
+    /* Soft highlight on hover */
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+}
+
+/*
+ * RADIX UI SELECT-INSIDE-DIALOG FIX
+ * ===================================
+ * Root cause: @radix-ui/react-dismissable-layer uses a module-level
+ * `originalBodyPointerEvents` variable. When both a Dialog AND a Select
+ * are open simultaneously, this shared variable gets corrupted between
+ * their two DismissableLayer instances. When the Select closes, it
+ * incorrectly restores body.style.pointerEvents = "none" and the page
+ * becomes permanently unresponsive until a hard refresh.
+ *
+ * Fix: Force body to always have pointer-events: auto via CSS !important.
+ * This is safe because Radix DismissableLayer sets pointer-events directly
+ * on each ELEMENT via inline styles (auto for top layer, none for lower
+ * layers). The body-level setting is redundant the overlay already
+ * blocks background interaction visually. Individual element inline styles
+ * still work correctly because they are more specific than the body rule.
+ */
+body {
+  pointer-events: auto !important;
+}

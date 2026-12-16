@@ -1,0 +1,2989 @@
+{
+  "source": "https://www.figma.com/design/OCJ5Y53w4s20OUhcjsslf9/True-Casting",
+  "format": "png",
+  "version": "2427352770830801360",
+  "previousInventoryVersion": "2426510013397992393",
+  "lastModified": "2026-11-29T20:06:41Z",
+  "pages": [
+    {
+      "id": "146:2",
+      "name": "User Web",
+      "mainFrameCount": 40,
+      "frameCount": 5293
+    },
+    {
+      "id": "0:1",
+      "name": "User - Influencer",
+      "mainFrameCount": 39,
+      "frameCount": 2339
+    },
+    {
+      "id": "35:6",
+      "name": "User - Company",
+      "mainFrameCount": 42,
+      "frameCount": 2483
+    },
+    {
+      "id": "57:3930",
+      "name": "Admin Panel",
+      "mainFrameCount": 32,
+      "frameCount": 5396
+    }
+  ],
+  "frames": [
+    {
+      "nodeId": "146:4",
+      "figmaPath": [
+        "User Web",
+        "Landing Website",
+        "True Casting Marketplace Landing Page - /"
+      ],
+      "width": 1440,
+      "height": 9949,
+      "nestedFrameCount": 515,
+      "path": "landing-page/landing-website/marketplace-landing-page.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 9949
+    },
+    {
+      "nodeId": "157:5856",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 52,
+      "path": "website/user-talent/onboarding/choose-account-type.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:5932",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 44,
+      "path": "website/user-talent/onboarding/create-account.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:6001",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 44,
+      "path": "website/user-talent/onboarding/create-account-variant.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:6070",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 77,
+      "path": "website/user-talent/onboarding/basic-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:6190",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 89,
+      "path": "website/user-talent/onboarding/your-roles.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:6328",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 66,
+      "path": "website/user-talent/onboarding/interests.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:6433",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 68,
+      "path": "website/user-talent/onboarding/creator-profile.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:6538",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 68,
+      "path": "website/user-talent/onboarding/creator-profile-variant.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:6643",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 80,
+      "path": "website/user-talent/onboarding/casting-profile.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:6775",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 71,
+      "path": "website/user-talent/onboarding/rates-and-portfolio.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:6883",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1080,
+      "nestedFrameCount": 65,
+      "path": "website/user-talent/onboarding/identity-check.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "157:6981",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1303,
+      "nestedFrameCount": 145,
+      "path": "website/user-talent/home/dashboard.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1304
+    },
+    {
+      "nodeId": "157:7234",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1303,
+      "nestedFrameCount": 200,
+      "path": "website/user-talent/home/opportunity-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1374
+    },
+    {
+      "nodeId": "157:7573",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1303,
+      "nestedFrameCount": 198,
+      "path": "website/user-talent/home/application-timeline.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1374
+    },
+    {
+      "nodeId": "157:7906",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 117,
+      "path": "website/user-talent/opportunities/opportunities.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1004
+    },
+    {
+      "nodeId": "157:8111",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 181,
+      "path": "website/user-talent/opportunities/opportunity-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1144
+    },
+    {
+      "nodeId": "157:8403",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 102,
+      "path": "website/user-talent/applications/applications.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1004
+    },
+    {
+      "nodeId": "157:8574",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 156,
+      "path": "website/user-talent/applications/application-timeline.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1144
+    },
+    {
+      "nodeId": "157:8826",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 79,
+      "path": "website/user-talent/messages/messages.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1004
+    },
+    {
+      "nodeId": "157:8964",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 112,
+      "path": "website/user-talent/messages/conversation.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1144
+    },
+    {
+      "nodeId": "157:9159",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 109,
+      "path": "website/user-talent/profile/creator-portfolio.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1004
+    },
+    {
+      "nodeId": "157:9341",
+      "figmaPath": [
+        "User Web",
+        "User - Talent",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 109,
+      "path": "website/user-talent/profile/casting-portfolio.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1004
+    },
+    {
+      "nodeId": "158:3",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 44,
+      "path": "website/user-company/onboarding/create-account.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1004
+    },
+    {
+      "nodeId": "158:72",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 57,
+      "path": "website/user-company/onboarding/company-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1004
+    },
+    {
+      "nodeId": "158:166",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 56,
+      "path": "website/user-company/onboarding/your-work.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1004
+    },
+    {
+      "nodeId": "158:260",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1003,
+      "nestedFrameCount": 57,
+      "path": "website/user-company/onboarding/hiring-preferences.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1004
+    },
+    {
+      "nodeId": "158:350",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1138,
+      "nestedFrameCount": 164,
+      "path": "website/user-company/overview/dashboard.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1138
+    },
+    {
+      "nodeId": "158:635",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 118,
+      "path": "website/user-company/wallet/wallet-and-plans.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1108
+    },
+    {
+      "nodeId": "158:850",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 154,
+      "path": "website/user-company/wallet/wallet-notifications.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1248
+    },
+    {
+      "nodeId": "158:1124",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 152,
+      "path": "website/user-company/campaigns/campaigns.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1108
+    },
+    {
+      "nodeId": "158:1391",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 214,
+      "path": "website/user-company/campaigns/campaign-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1248
+    },
+    {
+      "nodeId": "158:1761",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 187,
+      "path": "website/user-company/campaigns/choose-opportunity-type.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1248
+    },
+    {
+      "nodeId": "158:2084",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 195,
+      "path": "website/user-company/campaigns/campaign-brief.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1248
+    },
+    {
+      "nodeId": "158:2417",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 199,
+      "path": "website/user-company/campaigns/budget-and-publish.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1248
+    },
+    {
+      "nodeId": "158:2755",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 169,
+      "path": "website/user-company/campaigns/campaign-published.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1248
+    },
+    {
+      "nodeId": "158:3049",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 176,
+      "path": "website/user-company/talent-search/find-talent.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1108
+    },
+    {
+      "nodeId": "158:3360",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 253,
+      "path": "website/user-company/talent-search/talent-profile.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1248
+    },
+    {
+      "nodeId": "158:3769",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 219,
+      "path": "website/user-company/talent-search/talent-conversation.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1325,
+      "exportHeight": 1248
+    },
+    {
+      "nodeId": "158:4131",
+      "figmaPath": [
+        "User Web",
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1280,
+      "height": 1107,
+      "nestedFrameCount": 92,
+      "path": "website/user-company/account/company-profile.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1280,
+      "exportHeight": 1108
+    },
+    {
+      "nodeId": "38:788",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1031,
+      "nestedFrameCount": 42,
+      "path": "mobile-app/user-influencer/profile-setup/basic-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1031
+    },
+    {
+      "nodeId": "38:857",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 999,
+      "nestedFrameCount": 43,
+      "path": "mobile-app/user-influencer/profile-setup/choose-roles-step-2-of-5.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:925",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 999,
+      "nestedFrameCount": 43,
+      "path": "mobile-app/user-influencer/profile-setup/choose-roles-step-2-of-6.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:993",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 999,
+      "nestedFrameCount": 30,
+      "path": "mobile-app/user-influencer/profile-setup/opportunity-preferences-creator.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:1045",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 999,
+      "nestedFrameCount": 48,
+      "path": "mobile-app/user-influencer/profile-setup/creator-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:1123",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1005,
+      "nestedFrameCount": 36,
+      "path": "mobile-app/user-influencer/profile-setup/creator-rates.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:1183",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 999,
+      "nestedFrameCount": 33,
+      "path": "mobile-app/user-influencer/profile-setup/adult-id-verification.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:1237",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 999,
+      "nestedFrameCount": 34,
+      "path": "mobile-app/user-influencer/profile-setup/minor-id-verification.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:1292",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 999,
+      "nestedFrameCount": 62,
+      "path": "mobile-app/user-influencer/profile-setup/select-casting-roles.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:1393",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 999,
+      "nestedFrameCount": 62,
+      "path": "mobile-app/user-influencer/profile-setup/select-casting-roles-variant.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:1494",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 999,
+      "nestedFrameCount": 30,
+      "path": "mobile-app/user-influencer/profile-setup/opportunity-preferences-casting.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:1546",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1095,
+      "nestedFrameCount": 63,
+      "path": "mobile-app/user-influencer/profile-setup/casting-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 402,
+      "exportHeight": 1096
+    },
+    {
+      "nodeId": "38:1648",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1005,
+      "nestedFrameCount": 36,
+      "path": "mobile-app/user-influencer/profile-setup/casting-rates.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 422,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "38:1708",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 999,
+      "nestedFrameCount": 86,
+      "path": "mobile-app/user-influencer/discover/brand-collabs-feed.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 413,
+      "exportHeight": 1020
+    },
+    {
+      "nodeId": "38:1843",
+      "figmaPath": [
+        "User - Influencer",
+        "Footer - Frosted Sticky Action Dock Floating Over Photo"
+      ],
+      "width": 402,
+      "height": 79,
+      "nestedFrameCount": 17,
+      "path": "mobile-app/user-influencer/navigation/home-dock.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 413,
+      "exportHeight": 108
+    },
+    {
+      "nodeId": "38:1873",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1051,
+      "nestedFrameCount": 86,
+      "path": "mobile-app/user-influencer/discover/casting-calls-feed.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 413,
+      "exportHeight": 1063
+    },
+    {
+      "nodeId": "38:2008",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1425,
+      "nestedFrameCount": 155,
+      "path": "mobile-app/user-influencer/applications/my-applications.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 414,
+      "exportHeight": 1427
+    },
+    {
+      "nodeId": "38:2248",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1301,
+      "nestedFrameCount": 76,
+      "path": "mobile-app/user-influencer/applications/brand-collab-application.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 402,
+      "exportHeight": 1302
+    },
+    {
+      "nodeId": "38:2362",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1408,
+      "nestedFrameCount": 80,
+      "path": "mobile-app/user-influencer/applications/casting-call-application.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 402,
+      "exportHeight": 1409
+    },
+    {
+      "nodeId": "38:2485",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 906,
+      "nestedFrameCount": 71,
+      "path": "mobile-app/user-influencer/chat/chats.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 430,
+      "exportHeight": 929
+    },
+    {
+      "nodeId": "38:2598",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 922,
+      "nestedFrameCount": 27,
+      "path": "mobile-app/user-influencer/chat/conversation.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 402,
+      "exportHeight": 922
+    },
+    {
+      "nodeId": "38:2649",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 922,
+      "nestedFrameCount": 30,
+      "path": "mobile-app/user-influencer/chat/conversation-actions.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 416,
+      "exportHeight": 922
+    },
+    {
+      "nodeId": "38:2705",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1000,
+      "nestedFrameCount": 77,
+      "path": "mobile-app/user-influencer/chat/report-a-concern.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 492,
+      "exportHeight": 1000
+    },
+    {
+      "nodeId": "46:1122",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1920,
+      "nestedFrameCount": 128,
+      "path": "mobile-app/user-influencer/profile/creator-portfolio.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 450,
+      "exportHeight": 1921
+    },
+    {
+      "nodeId": "38:2981",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1421,
+      "nestedFrameCount": 116,
+      "path": "mobile-app/user-influencer/profile/casting-portfolio.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 450,
+      "exportHeight": 1815
+    },
+    {
+      "nodeId": "38:3119",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1086,
+      "nestedFrameCount": 56,
+      "path": "mobile-app/user-influencer/discover/brand-collab-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 402,
+      "exportHeight": 1086
+    },
+    {
+      "nodeId": "38:3211",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1143,
+      "nestedFrameCount": 75,
+      "path": "mobile-app/user-influencer/discover/negotiate-brand-collab.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 492,
+      "exportHeight": 1146
+    },
+    {
+      "nodeId": "38:3331",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience - /"
+      ],
+      "width": 402,
+      "height": 1143,
+      "nestedFrameCount": 89,
+      "path": "mobile-app/user-influencer/discover/review-and-apply.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 492,
+      "exportHeight": 1146
+    },
+    {
+      "nodeId": "38:3473",
+      "figmaPath": [
+        "User - Influencer",
+        "Design engaging settings page - /"
+      ],
+      "width": 402,
+      "height": 1263,
+      "nestedFrameCount": 94,
+      "path": "mobile-app/user-influencer/profile/settings.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 442,
+      "exportHeight": 1264
+    },
+    {
+      "nodeId": "38:3665",
+      "figmaPath": [
+        "User - Influencer",
+        "Singin"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 37,
+      "path": "mobile-app/user-influencer/onboarding/sign-in.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 466,
+      "exportHeight": 920
+    },
+    {
+      "nodeId": "38:3742",
+      "figmaPath": [
+        "User - Influencer",
+        "Singup"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 40,
+      "path": "mobile-app/user-influencer/onboarding/sign-up.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 466,
+      "exportHeight": 920
+    },
+    {
+      "nodeId": "38:3824",
+      "figmaPath": [
+        "User - Influencer",
+        "verify no."
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 77,
+      "path": "mobile-app/user-influencer/onboarding/verify-phone-number.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 466,
+      "exportHeight": 920
+    },
+    {
+      "nodeId": "38:3948",
+      "figmaPath": [
+        "User - Influencer",
+        "splash screen/main screen for prototype"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 13,
+      "path": "mobile-app/user-influencer/onboarding/splash-screen.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 466,
+      "exportHeight": 920
+    },
+    {
+      "nodeId": "38:3974",
+      "figmaPath": [
+        "User - Influencer",
+        "on boarding"
+      ],
+      "width": 390,
+      "height": 845,
+      "nestedFrameCount": 29,
+      "path": "mobile-app/user-influencer/onboarding/welcome.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 466,
+      "exportHeight": 921
+    },
+    {
+      "nodeId": "38:4024",
+      "figmaPath": [
+        "User - Influencer",
+        "Footer - Frosted Sticky Action Dock Floating Over Photo"
+      ],
+      "width": 402,
+      "height": 79,
+      "nestedFrameCount": 17,
+      "path": "mobile-app/user-influencer/navigation/applications-dock.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 413,
+      "exportHeight": 110
+    },
+    {
+      "nodeId": "38:4054",
+      "figmaPath": [
+        "User - Influencer",
+        "Footer - Frosted Sticky Action Dock Floating Over Photo"
+      ],
+      "width": 402,
+      "height": 79,
+      "nestedFrameCount": 15,
+      "path": "mobile-app/user-influencer/navigation/chats-dock.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 413,
+      "exportHeight": 110
+    },
+    {
+      "nodeId": "38:4081",
+      "figmaPath": [
+        "User - Influencer",
+        "Footer - Frosted Sticky Action Dock Floating Over Photo"
+      ],
+      "width": 402,
+      "height": 79,
+      "nestedFrameCount": 15,
+      "path": "mobile-app/user-influencer/navigation/profile-dock.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 413,
+      "exportHeight": 110
+    },
+    {
+      "nodeId": "158:4587",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience"
+      ],
+      "width": 402,
+      "height": 1086,
+      "nestedFrameCount": 118,
+      "path": "mobile-app/user-influencer/applications/casting-application-audition-uploaded.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 492,
+      "exportHeight": 1111
+    },
+    {
+      "nodeId": "158:4999",
+      "figmaPath": [
+        "User - Influencer",
+        "Build Talent App Experience"
+      ],
+      "width": 402,
+      "height": 1086,
+      "nestedFrameCount": 114,
+      "path": "mobile-app/user-influencer/applications/casting-application-upload-audition.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 492,
+      "exportHeight": 1111
+    },
+    {
+      "nodeId": "57:3",
+      "figmaPath": [
+        "User - Company",
+        "Footer - Frosted Sticky Action Dock Floating Over Photo"
+      ],
+      "width": 390,
+      "height": 79,
+      "nestedFrameCount": 20,
+      "path": "mobile-app/user-company/navigation/home-dock.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 428,
+      "exportHeight": 110
+    },
+    {
+      "nodeId": "57:196",
+      "figmaPath": [
+        "User - Company",
+        "verify no."
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 77,
+      "path": "mobile-app/user-company/onboarding/verify-phone-number.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 466,
+      "exportHeight": 920
+    },
+    {
+      "nodeId": "57:320",
+      "figmaPath": [
+        "User - Company",
+        "splash screen/main screen for prototype"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 13,
+      "path": "mobile-app/user-company/onboarding/splash-screen.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 466,
+      "exportHeight": 920
+    },
+    {
+      "nodeId": "57:346",
+      "figmaPath": [
+        "User - Company",
+        "on boarding"
+      ],
+      "width": 390,
+      "height": 845,
+      "nestedFrameCount": 31,
+      "path": "mobile-app/user-company/onboarding/welcome.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 466,
+      "exportHeight": 921
+    },
+    {
+      "nodeId": "57:396",
+      "figmaPath": [
+        "User - Company",
+        "Footer - Frosted Sticky Action Dock Floating Over Photo"
+      ],
+      "width": 378,
+      "height": 79,
+      "nestedFrameCount": 20,
+      "path": "mobile-app/user-company/navigation/my-posts-dock.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 426,
+      "exportHeight": 110
+    },
+    {
+      "nodeId": "57:430",
+      "figmaPath": [
+        "User - Company",
+        "Footer - Frosted Sticky Action Dock Floating Over Photo"
+      ],
+      "width": 378,
+      "height": 79,
+      "nestedFrameCount": 19,
+      "path": "mobile-app/user-company/navigation/talent-dock.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 426,
+      "exportHeight": 110
+    },
+    {
+      "nodeId": "57:463",
+      "figmaPath": [
+        "User - Company",
+        "Footer - Frosted Sticky Action Dock Floating Over Photo"
+      ],
+      "width": 378,
+      "height": 79,
+      "nestedFrameCount": 18,
+      "path": "mobile-app/user-company/navigation/chats-dock.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 426,
+      "exportHeight": 110
+    },
+    {
+      "nodeId": "57:494",
+      "figmaPath": [
+        "User - Company",
+        "Footer - Frosted Sticky Action Dock Floating Over Photo"
+      ],
+      "width": 378,
+      "height": 79,
+      "nestedFrameCount": 18,
+      "path": "mobile-app/user-company/navigation/profile-dock.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 426,
+      "exportHeight": 110
+    },
+    {
+      "nodeId": "57:525",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 34,
+      "path": "mobile-app/user-company/onboarding/choose-workspace.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 430,
+      "exportHeight": 844
+    },
+    {
+      "nodeId": "57:592",
+      "figmaPath": [
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 390,
+      "height": 939,
+      "nestedFrameCount": 59,
+      "path": "mobile-app/user-company/onboarding/company-profile.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 427,
+      "exportHeight": 944
+    },
+    {
+      "nodeId": "57:675",
+      "figmaPath": [
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 390,
+      "height": 955,
+      "nestedFrameCount": 41,
+      "path": "mobile-app/user-company/onboarding/business-verification.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 427,
+      "exportHeight": 956
+    },
+    {
+      "nodeId": "57:737",
+      "figmaPath": [
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 390,
+      "height": 935,
+      "nestedFrameCount": 44,
+      "path": "mobile-app/user-company/onboarding/business-verification-document-uploaded.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 427,
+      "exportHeight": 936
+    },
+    {
+      "nodeId": "57:802",
+      "figmaPath": [
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 15,
+      "path": "mobile-app/user-company/onboarding/verification-submitted.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 430,
+      "exportHeight": 844
+    },
+    {
+      "nodeId": "57:823",
+      "figmaPath": [
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 19,
+      "path": "mobile-app/user-company/onboarding/business-verified.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 430,
+      "exportHeight": 844
+    },
+    {
+      "nodeId": "57:853",
+      "figmaPath": [
+        "User - Company",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 18,
+      "path": "mobile-app/user-company/onboarding/verification-document-rejected.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 430,
+      "exportHeight": 844
+    },
+    {
+      "nodeId": "57:879",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 1203,
+      "nestedFrameCount": 120,
+      "path": "mobile-app/user-company/workspace/company-home.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 428,
+      "exportHeight": 1225
+    },
+    {
+      "nodeId": "57:1065",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 61,
+      "path": "mobile-app/user-company/posts/my-brand-collabs.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 426,
+      "exportHeight": 867
+    },
+    {
+      "nodeId": "57:1164",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 61,
+      "path": "mobile-app/user-company/posts/my-casting-calls.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 426,
+      "exportHeight": 867
+    },
+    {
+      "nodeId": "57:1263",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 25,
+      "path": "mobile-app/user-company/posting/choose-opportunity-type.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 844
+    },
+    {
+      "nodeId": "57:1306",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 936,
+      "nestedFrameCount": 34,
+      "path": "mobile-app/user-company/posting/brand-collab/basics.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 936
+    },
+    {
+      "nodeId": "57:1359",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 936,
+      "nestedFrameCount": 37,
+      "path": "mobile-app/user-company/posting/brand-collab/requirements.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 936
+    },
+    {
+      "nodeId": "57:1411",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 893,
+      "nestedFrameCount": 40,
+      "path": "mobile-app/user-company/posting/brand-collab/budget-and-publish.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 903
+    },
+    {
+      "nodeId": "57:1473",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 936,
+      "nestedFrameCount": 11,
+      "path": "mobile-app/user-company/posting/submitted-for-review.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 936
+    },
+    {
+      "nodeId": "57:1490",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 936,
+      "nestedFrameCount": 32,
+      "path": "mobile-app/user-company/posting/casting-call/project.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 936
+    },
+    {
+      "nodeId": "57:1533",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 936,
+      "nestedFrameCount": 49,
+      "path": "mobile-app/user-company/posting/casting-call/role.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 936
+    },
+    {
+      "nodeId": "57:1607",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 1031,
+      "nestedFrameCount": 49,
+      "path": "mobile-app/user-company/posting/casting-call/shoot-and-publish.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 1041
+    },
+    {
+      "nodeId": "57:1676",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 783,
+      "nestedFrameCount": 44,
+      "path": "mobile-app/user-company/posts/live-brand-collab-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 844
+    },
+    {
+      "nodeId": "57:1746",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 79,
+      "path": "mobile-app/user-company/applicants/applicants.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 402,
+      "exportHeight": 844
+    },
+    {
+      "nodeId": "57:1869",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 946,
+      "nestedFrameCount": 134,
+      "path": "mobile-app/user-company/applicants/applicant-filters.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 480,
+      "exportHeight": 946
+    },
+    {
+      "nodeId": "57:2075",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 1914,
+      "nestedFrameCount": 130,
+      "path": "mobile-app/user-company/applicants/creator-profile-with-negotiation.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 438,
+      "exportHeight": 1952
+    },
+    {
+      "nodeId": "57:2283",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 1774,
+      "nestedFrameCount": 120,
+      "path": "mobile-app/user-company/applicants/creator-profile.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 438,
+      "exportHeight": 1802
+    },
+    {
+      "nodeId": "57:2475",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 1776,
+      "nestedFrameCount": 103,
+      "path": "mobile-app/user-company/applicants/casting-profile.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 438,
+      "exportHeight": 1798
+    },
+    {
+      "nodeId": "57:2636",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 1160,
+      "nestedFrameCount": 91,
+      "path": "mobile-app/user-company/talent-search/find-talent.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 426,
+      "exportHeight": 1161
+    },
+    {
+      "nodeId": "57:2783",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 1242,
+      "nestedFrameCount": 154,
+      "path": "mobile-app/user-company/talent-search/creator-filters.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 480,
+      "exportHeight": 1271
+    },
+    {
+      "nodeId": "57:3036",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 1242,
+      "nestedFrameCount": 153,
+      "path": "mobile-app/user-company/talent-search/casting-filters.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 480,
+      "exportHeight": 1271
+    },
+    {
+      "nodeId": "57:3287",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 56,
+      "path": "mobile-app/user-company/chat/chats.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 426,
+      "exportHeight": 867
+    },
+    {
+      "nodeId": "57:3379",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 845,
+      "nestedFrameCount": 32,
+      "path": "mobile-app/user-company/chat/conversation.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 845
+    },
+    {
+      "nodeId": "57:3433",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 1026,
+      "nestedFrameCount": 102,
+      "path": "mobile-app/user-company/workspace/company-profile.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 430,
+      "exportHeight": 1045
+    },
+    {
+      "nodeId": "57:3596",
+      "figmaPath": [
+        "User - Company",
+        "Company Signup and Onboarding"
+      ],
+      "width": 402,
+      "height": 1803,
+      "nestedFrameCount": 114,
+      "path": "mobile-app/user-company/workspace/credits-wallet.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 438,
+      "exportHeight": 1807
+    },
+    {
+      "nodeId": "57:3788",
+      "figmaPath": [
+        "User - Company",
+        "Build Talent App Experience - /"
+      ],
+      "width": 390,
+      "height": 985,
+      "nestedFrameCount": 87,
+      "path": "mobile-app/user-company/workspace/notifications.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 390,
+      "exportHeight": 985
+    },
+    {
+      "nodeId": "86:2",
+      "figmaPath": [
+        "User - Company",
+        "Singin"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 37,
+      "path": "mobile-app/user-company/onboarding/sign-in.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 466,
+      "exportHeight": 920
+    },
+    {
+      "nodeId": "86:64",
+      "figmaPath": [
+        "User - Company",
+        "Singup"
+      ],
+      "width": 390,
+      "height": 844,
+      "nestedFrameCount": 40,
+      "path": "mobile-app/user-company/onboarding/sign-up.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 466,
+      "exportHeight": 920
+    },
+    {
+      "nodeId": "65:3931",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 29,
+      "path": "admin-panel/authentication/login-screen.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:3978",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1282,
+      "nestedFrameCount": 248,
+      "path": "admin-panel/overview/dashboard.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1282
+    },
+    {
+      "nodeId": "65:4405",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 124,
+      "path": "admin-panel/verifications/companies.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:4615",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 124,
+      "path": "admin-panel/verifications/talent-kyc.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:4825",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 124,
+      "path": "admin-panel/verifications/minors-and-guardians.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:5035",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 183,
+      "path": "admin-panel/verifications/company-verification-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1134
+    },
+    {
+      "nodeId": "65:5332",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 181,
+      "path": "admin-panel/verifications/talent-kyc-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1134
+    },
+    {
+      "nodeId": "65:5624",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 201,
+      "path": "admin-panel/verifications/minor-and-guardian-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1134
+    },
+    {
+      "nodeId": "65:6163",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 132,
+      "path": "admin-panel/users/talent.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:6372",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 136,
+      "path": "admin-panel/users/companies.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:6589",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 113,
+      "path": "admin-panel/users/suspended-accounts.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:6771",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 128,
+      "path": "admin-panel/payments/transactions.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:6991",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 120,
+      "path": "admin-panel/payments/credit-ledger.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:7198",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 136,
+      "path": "admin-panel/pricing/pricing-and-plans.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:7442",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1579,
+      "nestedFrameCount": 275,
+      "path": "admin-panel/analytics/analytics.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1579
+    },
+    {
+      "nodeId": "65:7899",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 156,
+      "path": "admin-panel/admin-team/team-accounts.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:8156",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 152,
+      "path": "admin-panel/admin-team/roles-and-permissions.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:8404",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 141,
+      "path": "admin-panel/settings/settings.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1024
+    },
+    {
+      "nodeId": "65:8619",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1282,
+      "nestedFrameCount": 319,
+      "path": "admin-panel/overview/dashboard-notifications.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1481,
+      "exportHeight": 1282
+    },
+    {
+      "nodeId": "68:2",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1024,
+      "nestedFrameCount": 237,
+      "path": "admin-panel/users/talent-profile-drawer.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1477,
+      "exportHeight": 1356
+    },
+    {
+      "nodeId": "153:78",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "nestedFrameCount": 188,
+      "path": "admin-panel/users/suspend-talent-confirmation.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1190
+    },
+    {
+      "nodeId": "153:391",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "nestedFrameCount": 175,
+      "path": "admin-panel/users/talent-profile-applications.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1190
+    },
+    {
+      "nodeId": "153:684",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "nestedFrameCount": 162,
+      "path": "admin-panel/users/talent-profile-reports.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1190
+    },
+    {
+      "nodeId": "153:957",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "nestedFrameCount": 203,
+      "path": "admin-panel/users/company-profile-drawer.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1190
+    },
+    {
+      "nodeId": "153:1296",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "nestedFrameCount": 180,
+      "path": "admin-panel/users/company-profile-campaigns.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1190
+    },
+    {
+      "nodeId": "153:1600",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "nestedFrameCount": 167,
+      "path": "admin-panel/users/company-profile-reports.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1190
+    },
+    {
+      "nodeId": "153:1884",
+      "figmaPath": [
+        "Admin Panel",
+        "Company Signup and Onboarding - /"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "nestedFrameCount": 170,
+      "path": "admin-panel/users/company-profile-credit-history.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1190
+    },
+    {
+      "nodeId": "155:3191",
+      "figmaPath": [
+        "Admin Panel",
+        "Add Admin Chat and Campaign Details - /"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "nestedFrameCount": 160,
+      "path": "admin-panel/users/admin-chat.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1190
+    },
+    {
+      "nodeId": "155:4447",
+      "figmaPath": [
+        "Admin Panel",
+        "Add Admin Chat and Campaign Details - /"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "nestedFrameCount": 122,
+      "path": "admin-panel/reports/auto-flagged-chats.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "155:4660",
+      "figmaPath": [
+        "Admin Panel",
+        "Add Admin Chat and Campaign Details - /"
+      ],
+      "width": 1440,
+      "height": 1080,
+      "nestedFrameCount": 165,
+      "path": "admin-panel/reports/user-reports.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1440,
+      "exportHeight": 1080
+    },
+    {
+      "nodeId": "155:4943",
+      "figmaPath": [
+        "Admin Panel",
+        "Add Admin Chat and Campaign Details - /"
+      ],
+      "width": 1440,
+      "height": 1241,
+      "nestedFrameCount": 232,
+      "path": "admin-panel/reports/user-report-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1352
+    },
+    {
+      "nodeId": "155:5333",
+      "figmaPath": [
+        "Admin Panel",
+        "Add Admin Chat and Campaign Details - /"
+      ],
+      "width": 1440,
+      "height": 1241,
+      "nestedFrameCount": 181,
+      "path": "admin-panel/reports/auto-flagged-chat-details.png",
+      "status": "exported",
+      "assetVersion": "2427352770830801360",
+      "exportWidth": 1473,
+      "exportHeight": 1352
+    }
+  ],
+  "nestedFrameExports": 0,
+  "nestedFrameInventory": "nested-frame-inventory.json",
+  "summary": {
+    "website": {
+      "mainFrames": 39,
+      "nestedFrames": 4738,
+      "currentPngs": 39,
+      "previousOrUnverifiedPngs": 0
+    },
+    "landing-page": {
+      "mainFrames": 1,
+      "nestedFrames": 515,
+      "currentPngs": 1,
+      "previousOrUnverifiedPngs": 0
+    },
+    "admin-panel": {
+      "mainFrames": 32,
+      "nestedFrames": 5364,
+      "currentPngs": 32,
+      "previousOrUnverifiedPngs": 0
+    },
+    "mobile-app": {
+      "mainFrames": 81,
+      "nestedFrames": 4741,
+      "currentPngs": 81,
+      "previousOrUnverifiedPngs": 0
+    }
+  },
+  "previousRevisionAssets": [
+    {
+      "path": "admin-panel/reports/reports-and-flags.png",
+      "previousNodeId": "65:5953"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/app--1-63.png",
+      "previousNodeId": "1:63"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/arrow--1-110.png",
+      "previousNodeId": "1:110"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/arrow--1-167.png",
+      "previousNodeId": "1:167"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/arrow--1-96.png",
+      "previousNodeId": "1:96"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-186.png",
+      "previousNodeId": "1:186"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-190.png",
+      "previousNodeId": "1:190"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-194.png",
+      "previousNodeId": "1:194"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-198.png",
+      "previousNodeId": "1:198"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-202.png",
+      "previousNodeId": "1:202"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-206.png",
+      "previousNodeId": "1:206"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-210.png",
+      "previousNodeId": "1:210"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-214.png",
+      "previousNodeId": "1:214"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-218.png",
+      "previousNodeId": "1:218"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-222.png",
+      "previousNodeId": "1:222"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-226.png",
+      "previousNodeId": "1:226"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-230.png",
+      "previousNodeId": "1:230"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-234.png",
+      "previousNodeId": "1:234"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-238.png",
+      "previousNodeId": "1:238"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-242.png",
+      "previousNodeId": "1:242"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-246.png",
+      "previousNodeId": "1:246"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-250.png",
+      "previousNodeId": "1:250"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-254.png",
+      "previousNodeId": "1:254"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-258.png",
+      "previousNodeId": "1:258"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-262.png",
+      "previousNodeId": "1:262"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-271.png",
+      "previousNodeId": "1:271"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/bold-text--1-86.png",
+      "previousNodeId": "1:86"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container--1-101.png",
+      "previousNodeId": "1:101"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container--1-102.png",
+      "previousNodeId": "1:102"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container--1-107.png",
+      "previousNodeId": "1:107"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container--1-135.png",
+      "previousNodeId": "1:135"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container--1-159.png",
+      "previousNodeId": "1:159"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container--1-164.png",
+      "previousNodeId": "1:164"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container--1-169.png",
+      "previousNodeId": "1:169"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container--1-183.png",
+      "previousNodeId": "1:183"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container--1-266.png",
+      "previousNodeId": "1:266"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container--1-79.png",
+      "previousNodeId": "1:79"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/container-transform--1-182.png",
+      "previousNodeId": "1:182"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/creators-active-now--1-81.png",
+      "previousNodeId": "1:81"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/creators-active-now-align--1-80.png",
+      "previousNodeId": "1:80"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/figcaption--1-268.png",
+      "previousNodeId": "1:268"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/figure--1-265.png",
+      "previousNodeId": "1:265"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/figure--1-274.png",
+      "previousNodeId": "1:274"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/figure-margin--1-273.png",
+      "previousNodeId": "1:273"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/bold-text--1-150.png",
+      "previousNodeId": "1:150"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/bold-text--1-157.png",
+      "previousNodeId": "1:157"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/figcaption--1-139.png",
+      "previousNodeId": "1:139"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/figcaption--1-143.png",
+      "previousNodeId": "1:143"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/figcaption--1-147.png",
+      "previousNodeId": "1:147"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/figcaption--1-154.png",
+      "previousNodeId": "1:154"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/figure--1-137.png",
+      "previousNodeId": "1:137"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/figure--1-141.png",
+      "previousNodeId": "1:141"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/figure--1-145.png",
+      "previousNodeId": "1:145"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/figure--1-152.png",
+      "previousNodeId": "1:152"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/image-indian-model-in-a-monochrome-portrait--1-146.png",
+      "previousNodeId": "1:146"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/image-indian-model-in-a-monochrome-portrait--1-153.png",
+      "previousNodeId": "1:153"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/image-indian-performer-captured-mid-dance--1-138.png",
+      "previousNodeId": "1:138"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/image-indian-performer-captured-mid-dance--1-142.png",
+      "previousNodeId": "1:142"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/text--1-148.png",
+      "previousNodeId": "1:148"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-1-1-136/text--1-155.png",
+      "previousNodeId": "1:155"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/bold-text--1-126.png",
+      "previousNodeId": "1:126"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/bold-text--1-133.png",
+      "previousNodeId": "1:133"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/figcaption--1-115.png",
+      "previousNodeId": "1:115"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/figcaption--1-119.png",
+      "previousNodeId": "1:119"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/figcaption--1-123.png",
+      "previousNodeId": "1:123"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/figcaption--1-130.png",
+      "previousNodeId": "1:130"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/figure--1-113.png",
+      "previousNodeId": "1:113"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/figure--1-117.png",
+      "previousNodeId": "1:117"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/figure--1-121.png",
+      "previousNodeId": "1:121"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/figure--1-128.png",
+      "previousNodeId": "1:128"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/image-indian-model-in-a-monochrome-portrait--1-122.png",
+      "previousNodeId": "1:122"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/image-indian-model-in-a-monochrome-portrait--1-129.png",
+      "previousNodeId": "1:129"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/image-indian-performer-captured-mid-dance--1-114.png",
+      "previousNodeId": "1:114"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/image-indian-performer-captured-mid-dance--1-118.png",
+      "previousNodeId": "1:118"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/text--1-124.png",
+      "previousNodeId": "1:124"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/group-2-1-112/text--1-131.png",
+      "previousNodeId": "1:131"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/header--1-64.png",
+      "previousNodeId": "1:64"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/heading-1--1-170.png",
+      "previousNodeId": "1:170"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/image--1-82.png",
+      "previousNodeId": "1:82"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/image--1-84.png",
+      "previousNodeId": "1:84"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/image-a-creator-filming-a-social-media-video--1-267.png",
+      "previousNodeId": "1:267"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/image-margin--1-83.png",
+      "previousNodeId": "1:83"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/influencers-actors-models-dancers-anchors-voi--1-181.png",
+      "previousNodeId": "1:181"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/link--1-108.png",
+      "previousNodeId": "1:108"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/link--1-165.png",
+      "previousNodeId": "1:165"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/link--1-71.png",
+      "previousNodeId": "1:71"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/link--1-73.png",
+      "previousNodeId": "1:73"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/link--1-75.png",
+      "previousNodeId": "1:75"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/link--1-77.png",
+      "previousNodeId": "1:77"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/link--1-90.png",
+      "previousNodeId": "1:90"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/link--1-93.png",
+      "previousNodeId": "1:93"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/link-true-casting-home--1-65.png",
+      "previousNodeId": "1:65"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/navigation-main-navigation--1-70.png",
+      "previousNodeId": "1:70"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/paragraph--1-103.png",
+      "previousNodeId": "1:103"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/paragraph--1-160.png",
+      "previousNodeId": "1:160"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/paragraph--1-175.png",
+      "previousNodeId": "1:175"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/paragraph-margin--1-105.png",
+      "previousNodeId": "1:105"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/paragraph-margin--1-162.png",
+      "previousNodeId": "1:162"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/section--1-100.png",
+      "previousNodeId": "1:100"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/section-creators-and-production-teams-at-work--1-264.png",
+      "previousNodeId": "1:264"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/small--1-68.png",
+      "previousNodeId": "1:68"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/small--1-88.png",
+      "previousNodeId": "1:88"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-171.png",
+      "previousNodeId": "1:171"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-173.png",
+      "previousNodeId": "1:173"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-184.png",
+      "previousNodeId": "1:184"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-188.png",
+      "previousNodeId": "1:188"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-192.png",
+      "previousNodeId": "1:192"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-196.png",
+      "previousNodeId": "1:196"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-200.png",
+      "previousNodeId": "1:200"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-204.png",
+      "previousNodeId": "1:204"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-208.png",
+      "previousNodeId": "1:208"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-212.png",
+      "previousNodeId": "1:212"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-216.png",
+      "previousNodeId": "1:216"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-220.png",
+      "previousNodeId": "1:220"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-224.png",
+      "previousNodeId": "1:224"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-228.png",
+      "previousNodeId": "1:228"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-232.png",
+      "previousNodeId": "1:232"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-236.png",
+      "previousNodeId": "1:236"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-240.png",
+      "previousNodeId": "1:240"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-244.png",
+      "previousNodeId": "1:244"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-248.png",
+      "previousNodeId": "1:248"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-252.png",
+      "previousNodeId": "1:252"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-256.png",
+      "previousNodeId": "1:256"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-260.png",
+      "previousNodeId": "1:260"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-269.png",
+      "previousNodeId": "1:269"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-66.png",
+      "previousNodeId": "1:66"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-85.png",
+      "previousNodeId": "1:85"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-94.png",
+      "previousNodeId": "1:94"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-98.png",
+      "previousNodeId": "1:98"
+    },
+    {
+      "path": "landing-page/landing-website/marketplace-landing-page/frames/text--1-99.png",
+      "previousNodeId": "1:99"
+    },
+    {
+      "path": "mobile-app/user-influencer/mobile-app-screens/business-verification.png",
+      "previousNodeId": "1:3196"
+    },
+    {
+      "path": "mobile-app/user-influencer/mobile-app-screens/choose-account-type.png",
+      "previousNodeId": "1:3065"
+    },
+    {
+      "path": "mobile-app/user-influencer/mobile-app-screens/company-home.png",
+      "previousNodeId": "1:3262"
+    },
+    {
+      "path": "mobile-app/user-influencer/mobile-app-screens/company-profile-setup.png",
+      "previousNodeId": "1:3129"
+    },
+    {
+      "path": "mobile-app/user-influencer/mobile-app-screens/sign-in.png",
+      "previousNodeId": "1:2706"
+    },
+    {
+      "path": "mobile-app/user-influencer/mobile-app-screens/sign-up.png",
+      "previousNodeId": "1:2783"
+    },
+    {
+      "path": "mobile-app/user-influencer/mobile-app-screens/splash-screen.png",
+      "previousNodeId": "1:2989"
+    },
+    {
+      "path": "mobile-app/user-influencer/mobile-app-screens/verify-phone-number.png",
+      "previousNodeId": "1:2865"
+    },
+    {
+      "path": "mobile-app/user-influencer/mobile-app-screens/welcome.png",
+      "previousNodeId": "1:3015"
+    },
+    {
+      "path": "unclassified/group-2610062.png"
+    },
+    {
+      "path": "website/section-1/company-dashboard.png",
+      "previousNodeId": "1:1279"
+    },
+    {
+      "path": "website/section-1/talent-discovery-variant.png",
+      "previousNodeId": "1:2169"
+    },
+    {
+      "path": "website/section-1/talent-discovery.png",
+      "previousNodeId": "1:1726"
+    },
+    {
+      "path": "website/user-sign-up/business-verification.png",
+      "previousNodeId": "1:1188"
+    },
+    {
+      "path": "website/user-sign-up/choose-account-type.png",
+      "previousNodeId": "1:881"
+    },
+    {
+      "path": "website/user-sign-up/company-account-access.png",
+      "previousNodeId": "1:952"
+    },
+    {
+      "path": "website/user-sign-up/company-details.png",
+      "previousNodeId": "1:1062"
+    }
+  ],
+  "blocker": "Figma returned HTTP 429 while rendering nested frames. Main frames and successfully rendered nested frames are current.",
+  "retryAfterSeconds": 384897
+}

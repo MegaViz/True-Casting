@@ -1,0 +1,20 @@
+appId: in.truecasting.app.staging
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: 'Applications.*'
+    timeout: 20000
+- tapOn: 'Applications.*'
+- assertVisible: 'My Applications'
+- tapOn: 'Chats.*'
+- assertVisible: 'Chats'
+- scrollUntilVisible:
+    element:
+      id: chat-thread-${CHAT_ROW_ID}
+    direction: DOWN
+    timeout: 60000
+- assertVisible:
+    id: chat-thread-${CHAT_ROW_ID}
+- tapOn: 'Profile.*'
+- assertVisible: 'My Profile'

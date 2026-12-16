@@ -120,6 +120,28 @@ describe("production configuration safety", () => {
     });
   });
 
+  test("non-production with remote REDIS_CACHE_URL shares it for queue even if NODE_ENV=development", () => {
+    const res = boot(
+      {
+        NODE_ENV: "development",
+        DEPLOY_ENV: undefined,
+        RUN_WORKER_IN_API: "true",
+        REDIS_CACHE_URL: "redis://default:pw@redis-svc:6379/0",
+        REDIS_QUEUE_URL: undefined,
+        REDIS_URL: undefined,
+      },
+      "const { envConfig } = require('./src/config/env.validation'); console.log(JSON.stringify({ c: envConfig.REDIS_CACHE_URL, q: envConfig.REDIS_QUEUE_URL }));",
+    );
+    expect(res.status).toBe(0);
+    expect(res.stderr).toMatch(
+      /REDIS_QUEUE_URL is not set; sharing REDIS_CACHE_URL/,
+    );
+    expect(JSON.parse(res.stdout.trim())).toEqual({
+      c: "redis://default:pw@redis-svc:6379/0",
+      q: "redis://default:pw@redis-svc:6379/0",
+    });
+  });
+
   test("staging refuses to boot when no Redis URL is configured", () => {
     const res = boot({
       DEPLOY_ENV: "staging",

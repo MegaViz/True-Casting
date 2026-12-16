@@ -209,6 +209,17 @@ const PROCESS_ROLE =
 // Read directly by the logger, which loads without envConfig.
 process.env.PROCESS_ROLE = PROCESS_ROLE;
 
+function isLocalRedisUrl(value: string): boolean {
+  try {
+    const { hostname } = new URL(value);
+    return (
+      hostname === "127.0.0.1" || hostname === "localhost" || hostname === "::1"
+    );
+  } catch {
+    return false;
+  }
+}
+
 function resolveStagingRedis(
   primaryName: "REDIS_CACHE_URL" | "REDIS_QUEUE_URL",
   fallbackName: "REDIS_CACHE_URL" | "REDIS_QUEUE_URL",
@@ -216,15 +227,15 @@ function resolveStagingRedis(
 ): string {
   const direct = optional(primaryName) || optional("REDIS_URL");
   if (direct) return direct;
+  const peer = optional(fallbackName);
+  if (peer && (isProduction || RUN_WORKER_IN_API || !isLocalRedisUrl(peer))) {
+    // biome-ignore lint/suspicious/noConsole: boot-time diagnostics run before the logger is available
+    console.warn(
+      `[redis] ${primaryName} is not set; sharing ${fallbackName} in ${DEPLOY_ENV}. Set a dedicated ${primaryName} before enabling production traffic.`,
+    );
+    return peer;
+  }
   if (isProduction) {
-    const peer = optional(fallbackName);
-    if (peer) {
-      // biome-ignore lint/suspicious/noConsole: boot-time diagnostics run before the logger is available
-      console.warn(
-        `[redis] ${primaryName} is not set; sharing ${fallbackName} in ${DEPLOY_ENV}. Set a dedicated ${primaryName} before enabling production traffic.`,
-      );
-      return peer;
-    }
     throw new Error(
       `Environment variable '${primaryName}' (or 'REDIS_URL') is required when NODE_ENV=production`,
     );

@@ -18,10 +18,10 @@ import { useReauth } from "@/components/auth/reauth-dialog";
 import {
   DefinitionList,
   PageHeaderActions,
-  PageTitle,
   Section,
 } from "@/components/shared/page-parts";
 import { AdminUserDetailSkeleton } from "@/components/shared/skeletons";
+import { MemberChatDrawer } from "@/components/support/team-chat";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
@@ -33,12 +33,15 @@ import {
   Flag,
   FolderKanban,
   LogOut,
+  MessageSquare,
   MonitorSmartphone,
   RotateCcw,
   Shield,
+  User,
 } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NameAvatar } from "@/components/ui/name-avatar";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
@@ -48,9 +51,9 @@ import {
   useResetMfa,
   useUserAction,
 } from "@/lib/api/admin";
-import { useAuth } from "@/lib/auth-context";
-import type { AdminUserDetail } from "@/lib/api/types";
 import { catalogLookups, useCatalog } from "@/lib/api/catalog";
+import type { AdminUserDetail } from "@/lib/api/types";
+import { useAuth } from "@/lib/auth-context";
 import {
   formatDate,
   formatDateTime,
@@ -125,7 +128,7 @@ function MemberTwoFactor({ member }: { member: AdminUserDetail["member"] }) {
     <Section title="Two-factor">
       <div className="space-y-3 text-sm">
         <DefinitionList
-          className="sm:grid-cols-1"
+          className="sm:grid-cols-2"
           items={[
             {
               label: "Method",
@@ -180,6 +183,7 @@ function MemberTwoFactor({ member }: { member: AdminUserDetail["member"] }) {
 }
 
 type Tab =
+  | "overview"
   | "activity"
   | "timeline"
   | "reports"
@@ -220,7 +224,7 @@ function BasicDetails({ talent }: { talent: Record<string, unknown> }) {
   return (
     <Section title="Basic details">
       <DefinitionList
-        className="sm:grid-cols-1"
+        className="sm:grid-cols-2"
         items={[
           { label: "Display name", value: text("displayName") },
           { label: "Stage name", value: text("stageName") },
@@ -261,7 +265,7 @@ function ProfileDetails({ data }: { data: AdminUserDetail }) {
     return (
       <Section title="Company profile">
         <DefinitionList
-          className="sm:grid-cols-1"
+          className="sm:grid-cols-2"
           items={[
             {
               label: "Category",
@@ -309,7 +313,7 @@ function ProfileDetails({ data }: { data: AdminUserDetail }) {
         )}
         {t.creator && (
           <DefinitionList
-            className="sm:grid-cols-1"
+            className="sm:grid-cols-2"
             items={[
               {
                 label: "Niches",
@@ -336,7 +340,7 @@ function ProfileDetails({ data }: { data: AdminUserDetail }) {
         )}
         {t.casting && (
           <DefinitionList
-            className="sm:grid-cols-1"
+            className="sm:grid-cols-2"
             items={[
               {
                 label: "Height",
@@ -370,7 +374,7 @@ function ProfileDetails({ data }: { data: AdminUserDetail }) {
           />
         )}
         <DefinitionList
-          className="sm:grid-cols-1"
+          className="sm:grid-cols-2"
           items={[
             {
               label: "Portfolio media",
@@ -391,7 +395,8 @@ function Detail({ data, id }: { data: AdminUserDetail; id: string }) {
   const act = useUserAction(id);
   const [pending, setPending] = useState<(typeof ACTIONS)[number] | null>(null);
   const [days, setDays] = useState("");
-  const [tab, setTab] = useState<Tab>("activity");
+  const [tab, setTab] = useState<Tab>("overview");
+  const [chat, setChat] = useState(false);
   const m = data.member;
   const name =
     [m.firstName, m.lastName].filter(Boolean).join(" ") ||
@@ -428,23 +433,76 @@ function Detail({ data, id }: { data: AdminUserDetail; id: string }) {
       {moderationActions && (
         <PageHeaderActions>{moderationActions}</PageHeaderActions>
       )}
-      <PageTitle
-        title={name}
-        meta={
-          <>
-            <StatusBadge status={m.status} />
-            <Pill>{staffTarget ? m.role : humanize(m.accountType)}</Pill>
-          </>
-        }
-        description={`Joined ${formatDateTime(m.createdAt)}`}
-        actions={
-          moderationActions ? (
-            <div className="flex flex-wrap justify-end gap-2 lg:hidden">
-              {moderationActions}
+      <header className="rounded-2xl border border-border bg-linear-to-r from-brand/5 via-card to-card p-5 sm:p-6">
+        <div className="flex flex-wrap items-center gap-4">
+          <NameAvatar name={name} size="2xl" />
+          <div className="min-w-0 flex-1 basis-48">
+            <div className="flex flex-wrap items-center gap-2">
+              <h1 className="break-words font-display text-2xl font-bold tracking-tight">
+                {name}
+              </h1>
+              <StatusBadge status={m.status} />
+              <Pill>{staffTarget ? m.role : humanize(m.accountType)}</Pill>
             </div>
-          ) : null
-        }
-      />
+            <p className="mt-1 break-words text-sm text-muted-foreground">
+              @{m.username} · Joined {formatDateTime(m.createdAt)}
+            </p>
+          </div>
+          {!staffTarget &&
+            can("support.manage") &&
+            ["ACTIVE", "SUSPENDED"].includes(m.status) && (
+              <Button onClick={() => setChat(true)}>
+                <MessageSquare className="size-4" aria-hidden />
+                Message
+              </Button>
+            )}
+        </div>
+        {moderationActions && (
+          <div className="mt-4 flex flex-wrap gap-2 lg:hidden">
+            {moderationActions}
+          </div>
+        )}
+      </header>
+      {chat && (
+        <MemberChatDrawer
+          member={{ id, name }}
+          onClose={() => setChat(false)}
+        />
+      )}
+      <div className="grid grid-cols-2 divide-x divide-border overflow-hidden rounded-2xl border border-border bg-card sm:grid-cols-4">
+        {[
+          {
+            label: "Applications",
+            count: data.applications.length,
+            to: "activity",
+          },
+          { label: "Listings", count: data.listings.length, to: "activity" },
+          {
+            label: "Reports",
+            count: data.reportsAgainst.length,
+            to: "reports",
+          },
+          {
+            label: "Active sessions",
+            count: data.sessions.length,
+            to: "sessions",
+          },
+        ].map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            className="flex items-center justify-between gap-2 px-4 py-3 text-left hover:bg-hover"
+            onClick={() => setTab(item.to as Tab)}
+          >
+            <span className="text-xs font-medium text-muted-foreground">
+              {item.label}
+            </span>
+            <span className="font-display text-xl font-semibold tabular-nums">
+              {item.count}
+            </span>
+          </button>
+        ))}
+      </div>
       {m.statusReason && (
         <div
           role="status"
@@ -460,11 +518,11 @@ function Detail({ data, id }: { data: AdminUserDetail; id: string }) {
           </p>
         </div>
       )}
-      <div className="grid items-start gap-4 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <aside className="space-y-4 lg:sticky lg:top-14">
+      <div className="grid items-start gap-4 xl:grid-cols-[19rem_minmax(0,1fr)]">
+        <aside className="min-w-0 space-y-4 [overflow-wrap:anywhere]">
           <Section title="Account">
             <DefinitionList
-              className="sm:grid-cols-1"
+              className="sm:grid-cols-2 xl:grid-cols-1"
               items={[
                 { label: "Username", value: m.username },
                 { label: "Email", value: m.email ?? "—" },
@@ -552,8 +610,7 @@ function Detail({ data, id }: { data: AdminUserDetail; id: string }) {
               </div>
             )}
           </Section>
-          {m.talentProfile && <BasicDetails talent={m.talentProfile} />}
-          <ProfileDetails data={data} />
+
           <MemberTwoFactor member={m} />
         </aside>
 
@@ -563,6 +620,11 @@ function Detail({ data, id }: { data: AdminUserDetail; id: string }) {
             value={tab}
             onChange={setTab}
             items={[
+              {
+                value: "overview",
+                label: "Overview",
+                icon: <User className="size-4" aria-hidden />,
+              },
               {
                 value: "activity",
                 label: "Listings & applications",
@@ -598,6 +660,19 @@ function Detail({ data, id }: { data: AdminUserDetail; id: string }) {
             ]}
           />
 
+          {tab === "overview" && (
+            <div className="grid items-start gap-4 2xl:grid-cols-2 [overflow-wrap:anywhere]">
+              {m.talentProfile && <BasicDetails talent={m.talentProfile} />}
+              <ProfileDetails data={data} />
+              {!m.talentProfile && !m.companyProfile && (
+                <Section title="Profile">
+                  <p className="text-sm text-muted-foreground">
+                    No profile details yet.
+                  </p>
+                </Section>
+              )}
+            </div>
+          )}
           {tab === "activity" && (
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               <Section title="Listings">

@@ -32,6 +32,7 @@ export function SupportConversation({
   onSend,
   onSeen,
   disabled,
+  embedded = false,
   placeholder = "Write a message…",
 }: {
   messages: SupportMessage[];
@@ -44,6 +45,7 @@ export function SupportConversation({
   /** Called when new messages from the other side are on screen. */
   onSeen?: () => void;
   disabled?: string;
+  embedded?: boolean;
   placeholder?: string;
 }) {
   const id = useId();
@@ -91,9 +93,16 @@ export function SupportConversation({
   };
 
   return (
-    <div className="flex min-h-[28rem] flex-col rounded-xl border border-border bg-card">
+    <div
+      className={cn(
+        "flex flex-col bg-card",
+        embedded
+          ? "min-h-0 flex-1"
+          : "min-h-[28rem] rounded-xl border border-border",
+      )}
+    >
       <div
-        className="flex-1 space-y-3 overflow-y-auto p-4"
+        className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-surface-raised/40 p-4"
         role="log"
         aria-live="polite"
         aria-label="Conversation"
@@ -124,11 +133,13 @@ export function SupportConversation({
             >
               <div
                 className={cn(
-                  "max-w-[80%] rounded-lg px-3 py-2 text-sm",
-                  own ? "bg-brand/10" : "bg-muted",
+                  "max-w-[82%] rounded-2xl px-4 py-2.5 text-sm shadow-sm",
+                  own
+                    ? "rounded-br-sm bg-foreground text-background"
+                    : "rounded-bl-sm border border-border bg-card",
                 )}
               >
-                <p className="text-[11px] font-medium text-muted-foreground">
+                <p className="mb-1 text-[11px] font-medium opacity-75">
                   {m.fromStaff ? "True Casting team" : own ? "You" : "Member"} ·{" "}
                   {formatDateTime(m.createdAt)}
                 </p>
@@ -178,12 +189,17 @@ export function SupportConversation({
           <Textarea
             id={`${id}-text`}
             value={text}
-            rows={3}
+            rows={2}
+            className="min-h-12 max-h-36 resize-none rounded-xl"
             maxLength={MAX}
             placeholder={placeholder}
             onChange={(event) => setText(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
+              if (
+                !event.nativeEvent.isComposing &&
+                event.key === "Enter" &&
+                (event.ctrlKey || event.metaKey)
+              ) {
                 event.preventDefault();
                 submit();
               }

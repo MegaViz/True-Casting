@@ -1,11 +1,13 @@
 ---
-last_updated: 2026-12-05
+last_updated: 2026-12-17
 status: stable
 ---
 ## Purpose
 Text-only, real-time chat between a company and a talent, opened by a paid unlock. Contact details are masked until the talent is selected; agreed terms are recorded as a card; unreplied unlocks refund automatically.
 
 ## User Flow
+
+Talent and company web inboxes pin the private Team Broadcasting thread above listing chats after staff send the first message. The verified blue badge comes only from the authenticated team summary. Search, unread counts and the `/home/chat/team` and `/company/chat/team` views include this thread. Replies use support messaging, without unlocks, listing terms or credit charges.
 1. Company (verified) unlocks chat from an applicant/talent card (`POST /chat/unlock` with listing + talent): debits `unlockCost` credits (default 1) once per (company, talent, listing); repeating returns the existing thread free. Idempotent and race-safe.
 2. Only the company can send first. The talent can reply only after the company's first message (`CHAT_NOT_STARTED`). The talent's first reply cancels the pending refund.
 3. Messages go through socket `message.send` or REST `POST /chat/threads/:id/messages` (same rules, `clientMsgId` for idempotent retries, per-member `chatSend` rate limit). Bodies are masked (emails, links, handles, phone numbers incl. Telugu/Devanagari digits and spelled-out numbers) unless contacts are revealed; the original is encrypted at rest for moderation; `chat.moderation` job scans against offensive terms and may flag/report.
@@ -15,6 +17,8 @@ Text-only, real-time chat between a company and a talent, opened by a paid unloc
 7. Either side can report or block from the thread ([safety-and-moderation](safety-and-moderation.md)); blocked members cannot message each other (`MEMBER_BLOCKED`).
 
 ## API Endpoints Touched
+
+`GET /support/threads/team/summary`, `GET|POST /admin/support/threads/team/:memberId/messages`.
 `POST /chat/unlock`, `GET /chat/threads`, `GET /chat/threads/:id`, `GET|POST /chat/threads/:id/messages`, `POST /chat/threads/:id/read`, `GET|POST /chat/threads/:id/agreed-terms`, `POST /agreed-terms/:id/confirm`, `POST /chat/threads/:id/post-link`; admin `GET|POST|DELETE /admin/offensive-terms`; Socket.io `/chat`: `thread.join|leave`, `message.send`, `typing`, `read` ↔ `message.new|updated`, `thread.updated`, `typing`, `unread.count` (see `docs/REALTIME.md`).
 
 ## DB Models/Tables Touched
@@ -24,6 +28,8 @@ Text-only, real-time chat between a company and a talent, opened by a paid unloc
 Unlock cost and refund window come from `pricing_settings` (`unlock_cost`, `refund_window_hours`). Unlock requires COMPANY account, `COMPANY_NOT_VERIFIED` check, live listing (`LISTING_NOT_LIVE`) and sufficient credits. Plan perks may add credits ([credits-and-billing](credits-and-billing.md)). Talent chat is free.
 
 ## Related File Paths
+
+`components/support/team-chat.tsx`, `lib/api/support.ts`, `components/company/chat/chat-workspace.tsx`, `nestjs-backend/src/modules/support/`.
 - API: `nestjs-backend/src/modules/chat/` (`chat.service.ts`, `chat.controller.ts`, `chat.gateway.ts`, `chat.processor.ts`, `offensive-terms.admin.ts`, `dto/`), `src/core/text/contact-masker.ts`, `src/core/realtime/`, `src/core/crypto/field-encryption.ts`.
 - Web: `components/company/chat/` (`chat-workspace.tsx`, conversation, agreed-terms panel), `components/company/unlock-chat-dialog.tsx`, `app/(app)/(company)/company/chat/**`, `app/(app)/(talent)/member/chat/**`, `lib/api/chat.ts`, `lib/realtime/socket.ts`, `components/realtime/realtime-provider.tsx`.
 - Mobile: `my-expo-app/app/chat/[threadId].tsx`, `app/(talent)/chats.tsx`, `app/company/(tabs)/chats.tsx`, `src/features/chat/`, `src/features/company/UnlockChat.tsx`, `src/realtime/socket.ts`, `src/api/chat.ts`.

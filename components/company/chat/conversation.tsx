@@ -66,10 +66,10 @@ import { ApiError, errorMessage } from "@/lib/api/errors";
 import { keys } from "@/lib/api/keys";
 import { useBlockMember } from "@/lib/api/safety";
 import type { ChatMessage, ChatThread, ReceiptState } from "@/lib/api/types";
-import { useDecrypted } from "@/lib/e2ee/use-e2ee";
-import { receiptState } from "@/lib/realtime/receipts";
 import { useAuth } from "@/lib/auth-context";
+import { useDecrypted } from "@/lib/e2ee/use-e2ee";
 import { formatDate, formatDateTime, formatTime, todayIst } from "@/lib/format";
+import { receiptState } from "@/lib/realtime/receipts";
 import { emitWithAck, getSocket } from "@/lib/realtime/socket";
 import { cn } from "@/lib/utils";
 
@@ -325,7 +325,7 @@ export function Conversation({
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-background">
-      <header className="flex items-center gap-2.5 border-b border-border bg-card px-3.5 py-2.5">
+      <header className="flex items-center gap-2.5 border-b border-border bg-card px-5 py-4">
         <Link
           href={base as Route}
           className="rounded-md p-1 hover:bg-hover lg:hidden"
@@ -412,9 +412,9 @@ export function Conversation({
         </DropdownMenu>
       </header>
 
-      <div className="flex items-center gap-2 border-b border-amber-500/25 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-900 dark:text-amber-200">
+      <div className="flex items-center gap-2 border-b border-border bg-surface-raised/50 px-5 py-2 text-xs text-muted-foreground">
         <ShieldCheck
-          className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400"
+          className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400"
           aria-hidden
         />
         <span>
@@ -445,10 +445,10 @@ export function Conversation({
         </p>
       )}
 
-      <div className="grid min-h-0 flex-1 lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <div className="grid min-h-0 flex-1 2xl:grid-cols-[minmax(0,1fr)_18rem]">
         <div
           ref={scrollRef}
-          className="min-h-0 space-y-2.5 overflow-y-auto px-4 py-3.5"
+          className="min-h-0 min-w-0 space-y-3 overflow-y-auto bg-surface-raised/30 p-4 sm:p-6"
           role="log"
           aria-live="polite"
           aria-label="Messages"
@@ -553,7 +553,7 @@ export function Conversation({
             </div>
           ))}
         </div>
-        <aside className="hidden min-h-0 overflow-y-auto border-l border-border bg-card/60 p-3.5 lg:block">
+        <aside className="hidden min-h-0 overflow-y-auto border-l border-border bg-card p-5 2xl:block">
           <AgreedTermsPanel
             threadId={t.id}
             canPropose={t.status === "OPEN" && !asTalent}
@@ -620,7 +620,7 @@ export function Conversation({
                     variant="outline"
                     size="icon"
                     aria-label="More message actions"
-                    className="mb-5 shrink-0"
+                    className="mb-5 shrink-0 rounded-full"
                   >
                     <Plus className="h-4 w-4" />
                   </Button>
@@ -705,6 +705,7 @@ export function Conversation({
                 <Textarea
                   id={`${id}-msg`}
                   rows={2}
+                  className="min-h-12 max-h-36 resize-none rounded-2xl bg-surface-raised/50"
                   value={text}
                   maxLength={MAX_LENGTH}
                   placeholder={
@@ -740,7 +741,7 @@ export function Conversation({
                 type="submit"
                 size="icon"
                 aria-label="Send"
-                className="mb-5 shrink-0"
+                className="mb-5 shrink-0 rounded-full"
                 disabled={!text.trim()}
               >
                 <Send className="h-4 w-4" />
@@ -751,7 +752,7 @@ export function Conversation({
       </form>
 
       {showTermsDrawer && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs lg:hidden">
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs 2xl:hidden">
           <div className="h-full w-full max-w-sm overflow-y-auto border-l border-border bg-card p-4">
             <div className="mb-3 flex items-center justify-between">
               <h3 className="font-display text-base font-semibold">
@@ -870,8 +871,10 @@ function MessageBubble({
     <div className={cn("group flex", mine ? "justify-end" : "justify-start")}>
       <div
         className={cn(
-          "max-w-[80%] rounded-lg px-3 py-2 text-sm",
-          mine ? "bg-brand text-brand-foreground" : "bg-muted text-foreground",
+          "max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm [overflow-wrap:anywhere] sm:max-w-[75%]",
+          mine
+            ? "rounded-br-sm bg-foreground text-background"
+            : "rounded-bl-sm border border-border bg-card text-foreground",
         )}
       >
         {message.removed ? (

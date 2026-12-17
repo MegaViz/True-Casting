@@ -44,6 +44,7 @@ const messageDto = (message: SupportMessage) => ({
 });
 
 const threadDto = (thread: SupportThread) => ({
+  isTeam: thread.id === thread.memberId,
   id: thread.id,
   category: thread.category,
   subject: thread.subject,
@@ -165,7 +166,11 @@ export class SupportService {
       // Serialises this member's opens, so the limits hold under concurrency.
       await tx.$queryRaw`SELECT 1 FROM "Member" WHERE id = ${user.id}::uuid FOR UPDATE`;
       const unresolved = await tx.supportThread.findMany({
-        where: { memberId: user.id, status: { not: "RESOLVED" } },
+        where: {
+          memberId: user.id,
+          id: { not: user.id },
+          status: { not: "RESOLVED" },
+        },
         select: { category: true },
       });
       if (unresolved.length >= MAX_UNRESOLVED)
@@ -449,10 +454,71 @@ export class SupportService {
     };
   }
 
-  async reply(actor: Actor, id: string, input: SupportSendDto) {
-    const thread = await this.any(id);
+  // Reserve the member UUID as the primary key of their one staff-initiated
+  // thread. Ordinary support requests always get server-generated UUIDs.
+  async team(user: AuthUser) {
+    this.assertMember(user);
+    const thread = await this.db.supportThread.findFirst({
+      where: { id: user.id, memberId: user.id },
+      include: { messages: { orderBy: { id: "desc" }, take: 1 } },
+    });
+    return {
+      thread: thread
+        ? {
+            ...threadDto(thread),
+            preview: thread.messages[0]
+              ? decryptField(thread.messages[0].bodyEnc).slice(0, 160)
+              : "",
+          }
+        : null,
+    };
+  }
+
+  async teamHistory(actor: Actor, id: string, query: SupportMessagesQuery) {
+    const thread = await this.db.supportThread.findFirst({
+      where: { id, memberId: id },
+      select: { id: true },
+    });
+    if (!thread) return { items: [], hasMore: false };
+    await runInTransaction((tx) =>
+      this.audit.write(tx, actor, {
+        action: "support.read",
+        entityType: "support_thread",
+        entityId: id,
+      }),
+    );
+    return this.page(id, query);
+  }
+
+  async reply(actor: Actor, id: string, input: SupportSendDto, team = false) {
+    const existing = team ? null : await this.any(id);
     return this.once(actor.user.id, id, input.clientMsgId, async () => {
       const result = await runInTransaction(async (tx) => {
+        if (team) {
+          const target = await tx.member.findFirst({
+            where: {
+              id,
+              role: "member",
+              status: { in: ["ACTIVE", "SUSPENDED"] },
+            },
+            select: { id: true },
+          });
+          if (!target) throw new DomainError("THREAD_NOT_FOUND");
+        }
+        const thread =
+          existing ??
+          (await tx.supportThread.upsert({
+            where: { id },
+            create: {
+              id,
+              memberId: id,
+              category: "OTHER",
+              subject: "Team Broadcasting",
+            },
+            update: { subject: "Team Broadcasting" },
+          }));
+        if (team && thread.memberId !== id)
+          throw new DomainError("THREAD_NOT_FOUND");
         const message = await this.insert(tx, id, actor.user.id, true, input);
         const updated = await tx.supportThread.update({
           where: { id },

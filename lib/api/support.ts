@@ -24,6 +24,7 @@ export type SupportCategory =
 export type SupportStatus = "OPEN" | "WAITING_USER" | "RESOLVED";
 
 export interface SupportThread {
+  isTeam?: boolean;
   id: string;
   category: SupportCategory;
   subject: string;
@@ -168,14 +169,42 @@ export function useOpenSupportThread() {
   });
 }
 
-export function useSendSupportMessage(id: string, staff = false) {
+export function useTeamSummary() {
+  return useQuery({
+    queryKey: [...supportKeys.threads, "team"],
+    queryFn: () =>
+      api.get<{ thread: (SupportThread & { preview: string }) | null }>(
+        "/support/threads/team/summary",
+      ),
+  });
+}
+
+export function useTeamMessages(id: string, staff: boolean) {
+  return useMessagePages(
+    staff ? [...supportKeys.staff, "team", id] : supportKeys.messages(id),
+    (before) =>
+      api.get<SupportMessagesPage>(
+        staff
+          ? `/admin/support/threads/team/${seg(id)}/messages`
+          : `/support/threads/${seg(id)}/messages`,
+        {
+          query: compactQuery({ before, limit: 50 }) as Query,
+        },
+      ),
+    Boolean(id),
+  );
+}
+
+export function useSendSupportMessage(id: string, staff = false, team = false) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (input: { text: string; clientMsgId: string }) =>
       api.post<SupportMessage>(
-        staff
-          ? `/admin/support/threads/${seg(id)}/messages`
-          : `/support/threads/${seg(id)}/messages`,
+        staff && team
+          ? `/admin/support/threads/team/${seg(id)}/messages`
+          : staff
+            ? `/admin/support/threads/${seg(id)}/messages`
+            : `/support/threads/${seg(id)}/messages`,
         input,
       ),
     onSuccess: () => {

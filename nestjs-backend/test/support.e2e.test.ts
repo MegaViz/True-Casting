@@ -380,3 +380,30 @@ describe("account lifecycle", () => {
     expect(await service.exportMessages(t.memberId)).toEqual([]);
   });
 });
+
+describe("team messaging", () => {
+  it("starts a private team conversation only on staff send and accepts replies", async () => {
+    const t = await makeTalent(ctx.app);
+    const other = await makeCompany(ctx.app);
+    const path = `/admin/support/threads/team/${t.memberId}/messages`;
+    const input = { text: "Welcome", clientMsgId: crypto.randomUUID() };
+    expect((await get(agent, path)).body.data.items).toEqual([]);
+    expect((await post(outsider, path, input)).status).toBe(403);
+    expect((await post(t, path, input)).status).toBe(403);
+    await open(t, { subject: "Team Broadcasting" });
+    expect(
+      (await get(t, "/support/threads/team/summary")).body.data.thread,
+    ).toBeNull();
+    const first = await post(agent, path, input);
+    expect(first.status).toBe(201);
+    expect((await post(agent, path, input)).body.data.id).toBe(
+      first.body.data.id,
+    );
+    expect(
+      (await get(t, "/support/threads/team/summary")).body.data.thread,
+    ).toMatchObject({ unread: 1, preview: "Welcome" });
+    expect((await send(other, t.memberId, "wrong recipient")).status).toBe(404);
+    expect((await send(t, t.memberId, "Thanks")).status).toBe(201);
+    expect((await get(agent, path)).body.data.items).toHaveLength(2);
+  });
+});

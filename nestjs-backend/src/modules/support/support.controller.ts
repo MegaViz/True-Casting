@@ -61,6 +61,12 @@ export class SupportController {
     return { success: true, data: await this.support.open(user, body) };
   }
 
+  @RateLimit("memberWrite")
+  @Get("team/summary")
+  async team(@CurrentUser() user: AuthUser) {
+    return { success: true, data: await this.support.team(user) };
+  }
+
   @Get(":id")
   async thread(@CurrentUser() user: AuthUser, @ZParam("id", uuid) id: string) {
     return { success: true, data: await this.support.thread(user, id) };
@@ -104,6 +110,45 @@ export class SupportController {
 @Controller("api/v1/admin/support/threads")
 export class SupportAdminController {
   constructor(private readonly support: SupportService) {}
+
+  @RateLimit("adminWrite")
+  @Get("team/:memberId/messages")
+  async teamHistory(
+    @CurrentUser() user: AuthUser,
+    @Req() req: HttpRequest,
+    @ZParam("memberId", uuid) memberId: string,
+    @ZQuery(messagesQuery) query: SupportMessagesQuery,
+  ) {
+    return {
+      success: true,
+      data: await this.support.teamHistory(
+        auditActor(user, req),
+        memberId,
+        query,
+      ),
+    };
+  }
+
+  @RequireTrustedOrigin()
+  @RateLimit("adminWrite")
+  @HttpCode(201)
+  @Post("team/:memberId/messages")
+  async teamSend(
+    @CurrentUser() user: AuthUser,
+    @Req() req: HttpRequest,
+    @ZParam("memberId", uuid) memberId: string,
+    @ZBody(sendSchema) body: SupportSendDto,
+  ) {
+    return {
+      success: true,
+      data: await this.support.reply(
+        auditActor(user, req),
+        memberId,
+        body,
+        true,
+      ),
+    };
+  }
 
   @ApiDoc({ summary: "Support inbox, priority first", tags: ["admin"] })
   @Get()

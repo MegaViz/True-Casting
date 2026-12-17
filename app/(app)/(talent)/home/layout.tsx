@@ -31,9 +31,9 @@ import { useThreads } from "@/lib/api/chat";
 import { useSupportThreads } from "@/lib/api/support";
 import { useTalentMe } from "@/lib/api/talent-me";
 import {
-  MEMBER_SIGN_IN,
-  homeFor,
   canBrowseTalentRoute,
+  homeFor,
+  MEMBER_SIGN_IN,
   talentNeedsOnboarding,
 } from "@/lib/auth/routes";
 import { useAuth } from "@/lib/auth-context";
@@ -45,9 +45,14 @@ function MemberShell({ children }: { children: ReactNode }) {
   const { signOut } = useAuth();
   const talent = useTalentMe();
   const threads = useThreads();
-  const unreadChats = threads.items.reduce((sum, t) => sum + t.unread, 0);
   const support = useSupportThreads();
-  const supportUnread = support.items.reduce((sum, t) => sum + t.unread, 0);
+  const unreadChats =
+    threads.items.reduce((sum, t) => sum + t.unread, 0) +
+    (support.items.find((t) => t.isTeam)?.unread ?? 0);
+  const supportUnread = support.items.reduce(
+    (sum, t) => sum + (t.isTeam ? 0 : t.unread),
+    0,
+  );
   const avatarUrl = mediaSrc(talent.data?.profilePhoto, "w320");
 
   const config = useMemo<ShellConfig>(

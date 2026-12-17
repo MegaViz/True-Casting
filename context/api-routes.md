@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-12
+last_updated: 2026-12-17
 status: stable
 ---
 # API routes
@@ -225,7 +225,9 @@ Socket.io `/chat` namespace events are listed in `docs/REALTIME.md` and [realtim
 | POST | `/invitations` | Verified COMPANY |
 | GET | `/invitations/sent`, `/invitations/mine` | COMPANY and TALENT respectively |
 | POST | `/invitations/:id/accept`, `/invitations/:id/decline`, `/invitations/:id/cancel` | TALENT for accept or decline, COMPANY for cancel |
-| GET / POST | `/support/threads` | JWT, including suspended members |
+| GET | `/support/threads/team/summary` | Member’s private staff-initiated thread or null |
+| GET / POST | `/admin/support/threads/team/:memberId/messages` | Staff with `support.manage`, audited history and first send or reply |
+| GET / POST | `/support/threads` | JWT, including suspended members. Support thread DTOs include `isTeam`. |
 | GET | `/support/threads/:id`, `/support/threads/:id/messages` | Thread owner |
 | POST | `/support/threads/:id/messages`, `/support/threads/:id/read` | Thread owner |
 | GET / POST | `/admin/support/threads`, `/admin/support/threads/:id` and actions `messages`, `assign`, `resolve`, `reopen`, `read` | Staff with `support.manage` |

@@ -1,11 +1,13 @@
 ---
-last_updated: 2026-12-06
+last_updated: 2026-12-17
 status: stable
 ---
 ## Purpose
 Back-office for staff and the founders' view of the platform: leadership alerts, insights (engagement, retention, funnels, marketplace, revenue, adoption, operations), system health, errors, audit and events, app controls, dashboard and analytics, user management and moderation, verification review, listing approval, reports, payments, pricing/catalog configuration, staff team and custom roles, audit log, and a JSON view of background queues.
 
 ## User Flow
+
+Users with `users.read` and `support.manage` can open the right-side message drawer from the talent, company or suspended table and the member overview. Staff share one private thread per member. Opening an empty drawer sends nothing. Member details group profile data under Overview with shortcuts to records.
 - Staff sign in at `/auth/staff` (email + password + TOTP), served on `admin.<domain>` in production (`proxy.ts` maps `/x` → `/admin/x`; locally `ADMIN_ON_MAIN_HOST=true`, or on `*.vercel.app` when `NEXT_PUBLIC_ADMIN_URL` is unset and `ADMIN_ON_MAIN_HOST` is not `"false"`). Sessions are short (10-min access, 12-h refresh, 30-min idle sign-out via `useIdleTimeout`).
 - The UI asks `GET /admin/me/permissions` and renders only the sections the staff role holds: dashboard, verifications, listings, reports, users, payments, pricing, analytics, team, settings (account page).
 - **Roles:** `Admin` (Super Admin) has every permission. `Support` is the Trust & Safety Moderator preset. Admins create **custom staff roles** (`StaffRole.sections[]`) and invite staff by email (`/admin/team/invites`, accept at `/auth/staff/accept`, MFA setup on first login). `team.manage` is never delegated through a role.
@@ -13,6 +15,8 @@ Back-office for staff and the founders' view of the platform: leadership alerts,
 - Every mutation writes `audit_logs` (actor, role, before/after, reason, IP, UA, request id); Admin can read `/admin/audit-logs`.
 
 ## API Endpoints Touched
+
+`GET /support/threads/team/summary`, `GET|POST /admin/support/threads/team/:memberId/messages`.
 `GET /admin/insights/:view`, `GET /admin/system/health|errors|events`, `POST /admin/system/errors/:fingerprint/resolve`, `GET /admin/users/:id/activity`, `GET /admin/listings/:id/performance`, `GET /admin/me/permissions|dashboard|analytics|users|users/:id|team|roles|audit-logs|queues|queues/:queue/failed`, `POST /admin/users/:id/{warn,suspend,block,reactivate,revoke-sessions}`, `POST|DELETE /admin/team/invites[/:id]`, `POST|PUT|DELETE /admin/roles[/:id]`, `PATCH /admin/team/:id`, `POST /admin/team/:id/deactivate`, `POST /admin/queues/:queue/jobs/:jobId/retry`, `GET /admin/media/:id/view`, plus the admin routes owned by other features (see [api-routes.md](../api-routes.md)).
 
 ## DB Models/Tables Touched
@@ -22,6 +26,8 @@ Back-office for staff and the founders' view of the platform: leadership alerts,
 Permission-based, not plan-based: `common/auth/permissions.ts` maps sections to permissions (`dashboard.read`, `verifications.review`, `documents.view`, `listings.moderate`, `reports.resolve`, `reports.context.read`, `offensive_terms.manage`, `users.read`, `users.moderate`, `payments.manage`, `pricing.manage`, `analytics.read`, `team.manage`). Controller class has `@Roles("Admin","Support")`; Admin-only routes add `@Roles("Admin")`. The API is authoritative; the web nav only mirrors it.
 
 ## Related File Paths
+
+`components/support/team-chat.tsx`, `lib/api/support.ts`, `components/company/chat/chat-workspace.tsx`, `nestjs-backend/src/modules/support/`.
 - API: `nestjs-backend/src/modules/admin/` (`admin.controller.ts`, `admin.service.ts`, `insights.{controller,service,rules}.ts`, `system.service.ts`), `src/core/observability/telemetry.service.ts`, `src/common/auth/permissions.ts`, `src/core/audit/audit.writer.ts`, `src/modules/auth/staff-invites/`, `src/modules/platform/platform.processor.ts` (metrics rollup), `src/scripts/seed-admin.ts`.
 - Web: `app/(app)/(admin)/admin/**` (`layout.tsx` + pages for account, analytics, app-config, audit, banners, catalog, listings, offensive-terms, payments, pricing, reports, support, system, team, users, verifications), `components/admin/` (`admin-ui.tsx`, `insight-views.tsx`, `insight-parts.tsx`, `alert-list.tsx`, `member-activity.tsx`, `admin-context.tsx`, `admin-header-tools.tsx`, `bar-chart.tsx`, `labels-fields.tsx`, `priority-pill.tsx`, `staff-settings.tsx`, `system/*`), `components/ui/{data-table,table-pagination}.tsx`, `lib/api/{admin,platform,hooks}.ts`, `lib/permissions.ts`, `lib/shared/hooks/use-idle-timeout.ts`, `proxy.ts`, `lib/auth/routes.ts`.
 - Tests: `nestjs-backend/test/admin-platform.e2e.test.ts`, `test/admin-insights.e2e.test.ts`, `src/modules/admin/insights.test.ts`,

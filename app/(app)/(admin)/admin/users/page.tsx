@@ -5,10 +5,14 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
+import {
+  RequirePermission,
+  useAdminPermissions,
+} from "@/components/admin/admin-context";
 import { AdminToolbar } from "@/components/admin/admin-ui";
 import { PageHeaderActions, PageTitle } from "@/components/shared/page-parts";
 import { useStateFilter } from "@/components/shared/state-city-fields";
+import { MemberChatDrawer } from "@/components/support/team-chat";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import { DataTable } from "@/components/ui/data-table";
@@ -16,6 +20,7 @@ import {
   Ban,
   Building2,
   Download,
+  MessageSquare,
   Search,
   Users as UsersIcon,
 } from "@/components/ui/icons";
@@ -51,6 +56,28 @@ type Tab = "TALENT" | "COMPANY" | "SUSPENDED";
 
 function Users() {
   const router = useRouter();
+  const { can } = useAdminPermissions();
+  const [recipient, setRecipient] = useState<AdminUserRow | null>(null);
+  const chat: ColumnDef<AdminUserRow, unknown> = {
+    id: "chat",
+    header: "Chat",
+    enableSorting: false,
+    cell: ({ row }) => (
+      <button
+        type="button"
+        aria-label={`Message ${row.original.name}`}
+        className="grid size-9 place-items-center rounded-xl bg-brand/10 text-brand transition-colors hover:bg-brand hover:text-brand-foreground disabled:opacity-40"
+        disabled={!["ACTIVE", "SUSPENDED"].includes(row.original.status)}
+        onKeyDown={(event) => event.stopPropagation()}
+        onClick={(event) => {
+          event.stopPropagation();
+          setRecipient(row.original);
+        }}
+      >
+        <MessageSquare className="size-4" aria-hidden />
+      </button>
+    ),
+  };
   const [params, setParams] = useUrlState([
     "q",
     "type",
@@ -474,9 +501,15 @@ function Users() {
           />
         )}
       </AdminToolbar>
+      {recipient && (
+        <MemberChatDrawer
+          member={recipient}
+          onClose={() => setRecipient(null)}
+        />
+      )}
       <DataTable
         caption="Members"
-        columns={columns}
+        columns={can("support.manage") ? [...columns, chat] : columns}
         data={paged.items}
         isLoading={list.isLoading}
         error={list.error}

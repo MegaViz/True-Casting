@@ -27,6 +27,7 @@ const CampaignDetailDrawer = dynamic(
     ),
   { ssr: false },
 );
+
 import { MainLayout } from "@/components/layout/main-layout";
 import type { ShellConfig } from "@/components/layout/shell-config";
 import { RealtimeProvider } from "@/components/realtime/realtime-provider";
@@ -54,10 +55,10 @@ import { useCompany } from "@/lib/api/company";
 import { useSupportThreads } from "@/lib/api/support";
 import { useShortlists } from "@/lib/api/talent";
 import {
-  MEMBER_SIGN_IN,
   canBrowseCompanyRoute,
   companyNeedsOnboarding,
   homeFor,
+  MEMBER_SIGN_IN,
 } from "@/lib/auth/routes";
 import { useAuth } from "@/lib/auth-context";
 import { writeNavHint } from "@/lib/bff-api-client";
@@ -92,9 +93,14 @@ function CompanyShell({
       ? company.data?.representativeName || company.data?.companyName
       : company.data?.companyName);
   const threads = useThreads();
-  const unreadChats = threads.items.reduce((sum, t) => sum + t.unread, 0);
   const support = useSupportThreads();
-  const supportUnread = support.items.reduce((sum, t) => sum + t.unread, 0);
+  const unreadChats =
+    threads.items.reduce((sum, t) => sum + t.unread, 0) +
+    (support.items.find((t) => t.isTeam)?.unread ?? 0);
+  const supportUnread = support.items.reduce(
+    (sum, t) => sum + (t.isTeam ? 0 : t.unread),
+    0,
+  );
   const shortlists = useShortlists();
   const shortlisted = (shortlists.data?.items ?? []).reduce(
     (sum, list) => sum + list.itemsCount,

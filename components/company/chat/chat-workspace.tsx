@@ -8,6 +8,11 @@ import { Conversation, peerName } from "@/components/company/chat/conversation";
 import { UnlockChatDialog } from "@/components/company/unlock-chat-dialog";
 import { useRealtimeStatus } from "@/components/realtime/realtime-provider";
 import { ChatListSkeleton } from "@/components/shared/skeletons";
+import {
+  TeamAvatar,
+  TeamIdentity,
+  TeamThread,
+} from "@/components/support/team-chat";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
@@ -27,6 +32,7 @@ import {
   usePrefetchMessages,
   useThreads,
 } from "@/lib/api/chat";
+import { useTeamSummary } from "@/lib/api/support";
 import { formatRelative } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -47,14 +53,26 @@ export function ChatWorkspace({
   const [query, setQuery] = useState("");
   const [tab, setTab] = useState<"all" | "unread">("all");
 
-  const unreadTotal = useMemo(
-    () => threads.items.reduce((sum, t) => sum + t.unread, 0),
-    [threads.items],
-  );
-  const unreadThreads = useMemo(
-    () => threads.items.filter((t) => t.unread > 0).length,
-    [threads.items],
-  );
+  const summary = useTeamSummary();
+  const team = summary.data?.thread;
+  const teamUnread = team?.unread ?? 0;
+  const total = threads.items.length + (team ? 1 : 0);
+  const showTeam =
+    team &&
+    (tab === "all" || teamUnread > 0) &&
+    "team broadcasting".includes(query.trim().toLowerCase());
+  const unreadTotal =
+    teamUnread +
+    useMemo(
+      () => threads.items.reduce((sum, t) => sum + t.unread, 0),
+      [threads.items],
+    );
+  const unreadThreads =
+    Number(teamUnread > 0) +
+    useMemo(
+      () => threads.items.filter((t) => t.unread > 0).length,
+      [threads.items],
+    );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -76,10 +94,10 @@ export function ChatWorkspace({
           threadId && "hidden lg:flex",
         )}
       >
-        <div className="space-y-2.5 border-b border-border p-3">
+        <div className="space-y-3 border-b border-border p-4">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <h1 className="font-display text-base font-bold tracking-tight">
+              <h1 className="font-display text-xl font-bold tracking-tight">
                 Messages
               </h1>
               {unreadTotal > 0 && <Pill tone="brand">{unreadTotal} new</Pill>}
@@ -97,7 +115,7 @@ export function ChatWorkspace({
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search by talent or listing…"
+            placeholder="Search people or listings…"
             aria-label="Search conversations"
             inputSize="sm"
             icon={<Search className="h-3.5 w-3.5" aria-hidden />}
@@ -111,19 +129,19 @@ export function ChatWorkspace({
               type="button"
               onClick={() => setTab("all")}
               className={cn(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
                 tab === "all"
                   ? "bg-foreground text-background"
                   : "bg-surface-raised text-muted-foreground hover:text-foreground",
               )}
             >
-              All ({threads.items.length})
+              All ({total})
             </button>
             <button
               type="button"
               onClick={() => setTab("unread")}
               className={cn(
-                "rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+                "rounded-full px-3 py-1.5 text-xs font-medium transition-colors",
                 tab === "unread"
                   ? "bg-foreground text-background"
                   : "bg-surface-raised text-muted-foreground hover:text-foreground",
@@ -135,6 +153,40 @@ export function ChatWorkspace({
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto">
+          {summary.isError && (
+            <ErrorPanel
+              error={summary.error}
+              onRetry={() => summary.refetch()}
+            />
+          )}
+          {team && showTeam && (
+            <Link
+              href={`${base}/team` as Route}
+              aria-current={threadId === "team" ? "page" : undefined}
+              className={cn(
+                "mx-2 mt-2 flex items-center gap-3 rounded-xl border p-3 transition-colors",
+                threadId === "team"
+                  ? "border-brand/30 bg-brand/10"
+                  : "border-border bg-surface-raised/40 hover:bg-hover",
+              )}
+            >
+              <TeamAvatar />
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <TeamIdentity />
+                <p className="truncate text-xs text-muted-foreground">
+                  {team.preview}
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col items-end gap-1 text-[11px] text-muted-foreground">
+                {formatRelative(team.lastMessageAt)}
+                {teamUnread > 0 && (
+                  <span className="rounded-full bg-brand px-1.5 font-bold text-brand-foreground">
+                    {teamUnread}
+                  </span>
+                )}
+              </div>
+            </Link>
+          )}
           {threads.isLoading ? (
             <ChatListSkeleton rows={5} />
           ) : threads.error ? (
@@ -144,7 +196,7 @@ export function ChatWorkspace({
                 onRetry={() => threads.refetch()}
               />
             </div>
-          ) : filtered.length === 0 ? (
+          ) : filtered.length === 0 && !showTeam && !summary.isPending ? (
             <EmptyState
               compact
               illustration="messages"
@@ -162,7 +214,7 @@ export function ChatWorkspace({
               }
             />
           ) : (
-            <ul className="divide-y divide-border/70">
+            <ul className="space-y-1 p-2">
               {filtered.map((thread) => (
                 <li key={thread.id}>
                   <Link
@@ -171,8 +223,8 @@ export function ChatWorkspace({
                     onFocus={() => prefetchMessages(thread.id)}
                     aria-current={thread.id === threadId ? "page" : undefined}
                     className={cn(
-                      "flex gap-3 px-3 py-2.5 transition-colors hover:bg-hover",
-                      thread.id === threadId && "bg-selected",
+                      "flex gap-3 rounded-xl border border-transparent px-3 py-3.5 transition-colors hover:bg-hover",
+                      thread.id === threadId && "border-brand/20 bg-brand/10",
                     )}
                   >
                     {company ? (
@@ -306,11 +358,22 @@ export function ChatWorkspace({
 
       <section
         className={cn(
-          "min-h-0 flex-1 bg-background",
+          "min-h-0 min-w-0 flex-1 bg-background",
           !threadId && "hidden lg:flex lg:items-center lg:justify-center",
         )}
       >
-        {threadId ? (
+        {threadId === "team" ? (
+          summary.isPending ? (
+            <p className="p-4 text-sm">Loading conversation…</p>
+          ) : summary.isError ? (
+            <ErrorPanel
+              error={summary.error}
+              onRetry={() => summary.refetch()}
+            />
+          ) : (
+            <TeamThread id={team?.id} base={base} />
+          )
+        ) : threadId ? (
           <Conversation key={threadId} threadId={threadId} base={base} />
         ) : (
           <div className="mx-auto max-w-md space-y-4 p-6 text-center">
@@ -333,7 +396,7 @@ export function ChatWorkspace({
                   Active threads
                 </p>
                 <p className="mt-1 font-display text-xl font-bold tabular-nums">
-                  {threads.items.length}
+                  {total}
                 </p>
               </div>
               <div className="rounded-xl border border-border bg-card p-3">

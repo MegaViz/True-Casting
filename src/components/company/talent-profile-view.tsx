@@ -6,10 +6,10 @@
  * balanced 2-column workspace on full pages (>= 820px).
  */
 import { useState } from "react";
-import { Section } from "@/components/shared/page-parts";
-import { SocialPlatformIcon } from "@/components/shared/social-icon";
-import { VerifiedTick } from "@/components/shared/verified-tick";
-import { LinksList } from "@/components/talent/profile-links";
+import { Section } from "@/components/common/page-parts";
+import { LinksList } from "@/components/common/profile-links";
+import { SocialPlatformIcon } from "@/components/common/social-icon";
+import { VerifiedTick } from "@/components/common/verified-tick";
 import {
   ExternalLink,
   Film,
@@ -22,7 +22,6 @@ import { MediaGallery, MediaPreview } from "@/components/ui/media-viewer";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { Pill } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
 import type {
   MediaView,
   TalentMediaItem,
@@ -42,6 +41,7 @@ import {
   updatedLabel,
 } from "@/lib/talent-display";
 import { cn } from "@/lib/utils";
+import { catalogLookups, useCatalog } from "@/services/catalog";
 
 const mediaOf = (items: TalentMediaItem[]) =>
   items.map((item) => item.media).filter((m): m is MediaView => m !== null);

@@ -4,11 +4,11 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AuthHeader } from "@/components/auth/auth-header";
-import { OnboardingLayout } from "@/components/auth/onboarding-layout";
-import { BusinessProofStep } from "@/components/company/company-setup-steps";
-import { MaintenanceBanner } from "@/components/shared/account-screens";
-import { Section } from "@/components/shared/page-parts";
+import { MaintenanceBanner } from "@/components/common/account-screens";
+import { AuthHeader } from "@/components/common/auth/auth-header";
+import { OnboardingLayout } from "@/components/common/auth/onboarding-layout";
+import { BusinessProofStep } from "@/components/common/onboarding/company-setup-steps";
+import { Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 
 const STEPS = [

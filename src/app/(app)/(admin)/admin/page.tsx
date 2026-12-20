@@ -13,12 +13,12 @@ import {
   PageHeaderActions,
   PageTitle,
   Section,
-} from "@/components/shared/page-parts";
-import { AdminDashboardSkeleton } from "@/components/shared/skeletons";
+} from "@/components/common/page-parts";
+import { AdminDashboardSkeleton } from "@/components/common/skeletons";
 import {
   SlateStatCard,
   type SlateTone,
-} from "@/components/shared/slate-stat-card";
+} from "@/components/common/slate-stat-card";
 import { Button } from "@/components/ui/button";
 import {
   ArrowUpRight,
@@ -33,17 +33,17 @@ import {
 } from "@/components/ui/icons";
 import { QueryState } from "@/components/ui/query-state";
 import { change } from "@/lib/analytics";
-import {
-  useAdminDashboard,
-  useAdminReports,
-  useVerificationQueue,
-} from "@/lib/api/admin";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import { useSystemHealth } from "@/lib/api/platform";
 import type { AdminDashboard } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth-context";
 import { downloadCsv, toCsv } from "@/lib/csv";
 import { formatPaise, formatRelative, humanize, todayIst } from "@/lib/format";
+import {
+  useAdminDashboard,
+  useAdminReports,
+  useVerificationQueue,
+} from "@/services/admin";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import { useSystemHealth } from "@/services/platform";
 
 function greeting(): string {
   const hour = new Date().getHours();

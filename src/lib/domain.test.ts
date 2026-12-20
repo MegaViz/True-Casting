@@ -1,9 +1,9 @@
 import { describe, expect, it } from "@jest/globals";
-import { webPathForDeepLink } from "@/lib/api/notifications";
 import { changedKeys } from "@/lib/audit";
 import { homeFor } from "@/lib/auth/routes";
 import { termMatches } from "@/lib/moderation/terms";
 import { planParts, validateFile } from "@/lib/upload/uploader";
+import { webPathForDeepLink } from "@/services/notifications";
 
 describe("homeFor", () => {
   const base = {

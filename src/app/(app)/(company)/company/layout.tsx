@@ -28,15 +28,14 @@ const CampaignDetailDrawer = dynamic(
   { ssr: false },
 );
 
-import { MainLayout } from "@/components/layout/main-layout";
-import type { ShellConfig } from "@/components/layout/shell-config";
-import { RealtimeProvider } from "@/components/realtime/realtime-provider";
 import {
   MaintenanceBanner,
   SuspendedScreen,
-} from "@/components/shared/account-screens";
-import { ApprovalNotice } from "@/components/shared/approval-notice";
-import { SignOutConfirmDialog } from "@/components/shared/sign-out-confirm-dialog";
+} from "@/components/common/account-screens";
+import { ApprovalNotice } from "@/components/common/approval-notice";
+import { SignOutConfirmDialog } from "@/components/common/sign-out-confirm-dialog";
+import { MainLayout } from "@/components/layout/main-layout";
+import type { ShellConfig } from "@/components/layout/shell-config";
 import { Button } from "@/components/ui/button";
 import {
   Briefcase,
@@ -49,11 +48,6 @@ import {
   Wallet,
 } from "@/components/ui/icons";
 import { WorkspaceLoader } from "@/components/ui/workspace-loader";
-import { useMe } from "@/lib/api/account";
-import { useThreads } from "@/lib/api/chat";
-import { useCompany } from "@/lib/api/company";
-import { useSupportThreads } from "@/lib/api/support";
-import { useShortlists } from "@/lib/api/talent";
 import {
   canBrowseCompanyRoute,
   companyNeedsOnboarding,
@@ -63,6 +57,12 @@ import {
 import { useAuth } from "@/lib/auth-context";
 import { writeNavHint } from "@/lib/bff-api-client";
 import { mediaSrc } from "@/lib/media";
+import { RealtimeProvider } from "@/providers/realtime-provider";
+import { useMe } from "@/services/account";
+import { useThreads } from "@/services/chat";
+import { useCompany } from "@/services/company";
+import { useSupportThreads } from "@/services/support";
+import { useShortlists } from "@/services/talent";
 
 function CompanyShell({
   children,

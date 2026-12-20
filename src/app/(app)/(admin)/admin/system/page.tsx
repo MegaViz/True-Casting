@@ -29,7 +29,7 @@ import {
 } from "@/components/admin/system/overview-panel";
 import { QueuesPanel } from "@/components/admin/system/queues-panel";
 import { SystemHealthSkeleton } from "@/components/admin/system/system-skeleton";
-import { PageHeaderActions } from "@/components/shared/page-parts";
+import { PageHeaderActions } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import {
   Bug,
@@ -40,8 +40,8 @@ import {
 } from "@/components/ui/icons";
 import { QueryState } from "@/components/ui/query-state";
 import { TabBar } from "@/components/ui/tab-bar";
-import { useSystemHealth } from "@/lib/api/platform";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
+import { useUrlState } from "@/hooks/use-url-state";
+import { useSystemHealth } from "@/services/platform";
 
 const PARAMS = ["tab"] as const;
 

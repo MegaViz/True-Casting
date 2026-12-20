@@ -2,17 +2,17 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ReportDialog } from "@/components/common/report-dialog";
+import { TalentProfileSkeleton } from "@/components/common/skeletons";
 import { AddToShortlist } from "@/components/company/add-to-shortlist";
 import { InviteTalentButton } from "@/components/company/invite-talent";
 import { MessageTalentButton } from "@/components/company/message-talent";
 import { TalentProfileView } from "@/components/company/talent-profile-view";
-import { ReportDialog } from "@/components/shared/report-dialog";
-import { TalentProfileSkeleton } from "@/components/shared/skeletons";
 import { Button } from "@/components/ui/button";
 import { RightDrawer, RightDrawerContent } from "@/components/ui/drawer";
 import { ExternalLink, Flag } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/ui/query-state";
-import { useTalentProfile } from "@/lib/api/talent";
+import { useTalentProfile } from "@/services/talent";
 
 export function TalentProfileDrawer({
   talentId,

@@ -8,8 +8,8 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Field, PageTitle, Section } from "@/components/shared/page-parts";
-import { ShortlistsSkeleton } from "@/components/shared/skeletons";
+import { Field, PageTitle, Section } from "@/components/common/page-parts";
+import { ShortlistsSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
@@ -28,15 +28,15 @@ import { MediaPreview } from "@/components/ui/media-viewer";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill } from "@/components/ui/status-badge";
+import type { ShortlistSummary } from "@/lib/api/types";
+import { formatRelative } from "@/lib/format";
+import { useFieldErrors } from "@/lib/validation/use-field-errors";
 import {
   useCreateShortlist,
   useDeleteShortlist,
   useRenameShortlist,
   useShortlists,
-} from "@/lib/api/talent";
-import type { ShortlistSummary } from "@/lib/api/types";
-import { formatRelative } from "@/lib/format";
-import { useFieldErrors } from "@/lib/validation/use-field-errors";
+} from "@/services/talent";
 
 export default function ShortlistsPage() {
   const lists = useShortlists();

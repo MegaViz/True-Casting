@@ -2,21 +2,21 @@
 
 /** Representative ID (MC-24): status and upload. It does not block any feature. */
 import { useId, useState } from "react";
-import { Field, Section } from "@/components/shared/page-parts";
+import { Field, Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { FileUpload } from "@/components/ui/file-upload";
 import { Input } from "@/components/ui/input";
 import { QueryState } from "@/components/ui/query-state";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill } from "@/components/ui/status-badge";
-import {
-  useRepresentativeId,
-  useSubmitRepresentativeId,
-} from "@/lib/api/company";
 import { errorMessage } from "@/lib/api/errors";
 import type { MediaView } from "@/lib/api/types";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
 import { docLabel } from "@/lib/verification";
+import {
+  useRepresentativeId,
+  useSubmitRepresentativeId,
+} from "@/services/company";
 
 const TONE = {
   PENDING: "warning",

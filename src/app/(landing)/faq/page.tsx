@@ -4,7 +4,7 @@ import { FaqDirectory } from "@/components/faq/faq-directory";
 import { CtaBand } from "@/components/landing/marketing-kit";
 import { FAQSchema } from "@/components/seo/faq-schema";
 import { project } from "@/config/project";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { faqData } from "@/seed/demo/content/faq-data";
 
 export const metadata: Metadata = generateMetadata({

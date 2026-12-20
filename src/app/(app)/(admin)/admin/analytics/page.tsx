@@ -3,34 +3,34 @@
 /** Analytics (Admin): sticky export header action, compact filter bar, 3-col KPIs, 2-col chart & dimension breakdown. */
 import dynamic from "next/dynamic";
 import { Suspense, useId, useMemo } from "react";
+import { RequirePermission } from "@/components/admin/admin-context";
 import { AnalyticsOverview } from "@/components/admin/analytics-overview";
 import { InsightPanel } from "@/components/admin/insight-views";
-import { RequirePermission } from "@/components/admin/admin-context";
 import {
   Field,
   PageHeaderActions,
   PageTitle,
   Section,
-} from "@/components/shared/page-parts";
+} from "@/components/common/page-parts";
 import {
   AnalyticsPageSkeleton,
   BarChartSkeleton,
-} from "@/components/shared/skeletons";
+} from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { DateRangePicker } from "@/components/ui/date-picker";
 import { Download } from "@/components/ui/icons";
 import { QueryState } from "@/components/ui/query-state";
 import { OptionSelect } from "@/components/ui/select";
 import { TabBar } from "@/components/ui/tab-bar";
+import { useUrlState } from "@/hooks/use-url-state";
+import { downloadCsv, toCsv } from "@/lib/csv";
+import { formatPaise, humanize, todayIst } from "@/lib/format";
 import {
   ANALYTICS_METRICS,
   LEVEL_METRICS,
   useAnalytics,
-} from "@/lib/api/admin";
-import type { InsightView } from "@/lib/api/platform";
-import { downloadCsv, toCsv } from "@/lib/csv";
-import { formatPaise, humanize, todayIst } from "@/lib/format";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
+} from "@/services/admin";
+import type { InsightView } from "@/services/platform";
 
 const BarChart = dynamic(
   () => import("@/components/admin/bar-chart").then((m) => m.BarChart),

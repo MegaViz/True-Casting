@@ -8,8 +8,8 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthLayout } from "@/components/auth/auth-layout";
+import { AuthHeader } from "@/components/common/auth/auth-header";
 import { Button } from "@/components/ui/button";
 import { Loader2 } from "@/components/ui/icons";
 import { api } from "@/lib/api/client";

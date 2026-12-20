@@ -16,23 +16,23 @@ import {
   percent,
 } from "@/components/admin/insight-parts";
 import { LineChart } from "@/components/admin/line-chart";
-import { Section, StatCard } from "@/components/shared/page-parts";
-import { AnalyticsPageSkeleton } from "@/components/shared/skeletons";
+import { Section, StatCard } from "@/components/common/page-parts";
+import { AnalyticsPageSkeleton } from "@/components/common/skeletons";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill } from "@/components/ui/status-badge";
 import { changeLabel } from "@/lib/analytics";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import {
-  type Insights,
-  type InsightView,
-  useInsight,
-} from "@/lib/api/platform";
 import {
   formatDate,
   formatPaise,
   formatRelative,
   humanize,
 } from "@/lib/format";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import {
+  type Insights,
+  type InsightView,
+  useInsight,
+} from "@/services/platform";
 
 const Tiles = ({ children }: { children: ReactNode }) => (
   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{children}</div>

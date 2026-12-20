@@ -17,7 +17,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Field, Section } from "@/components/shared/page-parts";
+import { Field, Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -38,11 +38,7 @@ import { Spinner } from "@/components/ui/spinners";
 import { Stepper } from "@/components/ui/stepper";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { useMe } from "@/lib/api/account";
-import { useBillingCatalog } from "@/lib/api/billing";
-import { useCatalog } from "@/lib/api/catalog";
 import { errorMessage, hasCode, isApiError } from "@/lib/api/errors";
-import { useListing, usePatchListing, usePutRoles } from "@/lib/api/listings";
 import type {
   CompensationType,
   Deliverable,
@@ -61,9 +57,13 @@ import {
   toDateInput,
   todayIst,
 } from "@/lib/format";
-import { showSuccessToast } from "@/lib/shared/toast/toast-api";
+import { showSuccessToast } from "@/lib/toast/toast-api";
 import { cn } from "@/lib/utils";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
+import { useMe } from "@/services/account";
+import { useBillingCatalog } from "@/services/billing";
+import { useCatalog } from "@/services/catalog";
+import { useListing, usePatchListing, usePutRoles } from "@/services/listings";
 
 type StepId = "basics" | "requirements" | "budget";
 type Draft = Omit<ListingPatch, "version">;

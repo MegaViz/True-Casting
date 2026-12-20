@@ -10,19 +10,19 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useId, useState } from "react";
-import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { MfaChallenge as MfaChallengeStep } from "@/components/auth/mfa-challenge";
+import { AuthHeader } from "@/components/common/auth/auth-header";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { isMfaChallenge } from "@/lib/api/auth";
 import { errorMessage } from "@/lib/api/errors";
 import type { MfaChallenge } from "@/lib/api/types";
 import { homeFor, isStaffMember } from "@/lib/auth/routes";
 import { useAuth } from "@/lib/auth-context";
 import { emailFieldError } from "@/lib/utils";
+import { isMfaChallenge } from "@/services/auth";
 
 function StaffSignIn() {
   const router = useRouter();

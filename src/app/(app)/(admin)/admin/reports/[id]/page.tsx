@@ -11,14 +11,14 @@ import { useParams } from "next/navigation";
 import { useId, useState } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { PriorityPill } from "@/components/admin/priority-pill";
-import { ListingView } from "@/components/shared/listing-view";
+import { ListingView } from "@/components/common/listing-view";
 import {
   DefinitionList,
   PageHeaderActions,
   PageTitle,
   Section,
-} from "@/components/shared/page-parts";
-import { ReportDetailSkeleton } from "@/components/shared/skeletons";
+} from "@/components/common/page-parts";
+import { ReportDetailSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
@@ -34,11 +34,11 @@ import { Label } from "@/components/ui/label";
 import { QueryState } from "@/components/ui/query-state";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
-import { useAdminReport, useReportAction } from "@/lib/api/admin";
 import type { AdminReportDetail, ReportAction } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth-context";
 import { formatDateTime, humanize } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { useAdminReport, useReportAction } from "@/services/admin";
 
 function actionsFor(
   detail: AdminReportDetail,

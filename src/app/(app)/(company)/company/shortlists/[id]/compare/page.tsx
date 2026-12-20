@@ -5,21 +5,21 @@ import { useQueries } from "@tanstack/react-query";
 import type { Route } from "next";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { PageTitle, Section } from "@/components/shared/page-parts";
-import { VerifiedTick } from "@/components/shared/verified-tick";
+import { PageTitle, Section } from "@/components/common/page-parts";
+import { VerifiedTick } from "@/components/common/verified-tick";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "@/components/ui/icons";
 import { MediaPreview } from "@/components/ui/media-viewer";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill } from "@/components/ui/status-badge";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
 import { api, seg } from "@/lib/api/client";
 import { keys } from "@/lib/api/keys";
-import { useShortlist } from "@/lib/api/talent";
 import type { TalentProfile } from "@/lib/api/types";
 import { formatCount, formatPaise } from "@/lib/format";
 import { RATE_CARD_FORM } from "@/lib/rate-card";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import { useShortlist } from "@/services/talent";
 
 const MAX = 4;
 

@@ -10,9 +10,9 @@ import {
   useAdminPermissions,
 } from "@/components/admin/admin-context";
 import { AdminToolbar } from "@/components/admin/admin-ui";
-import { PageHeaderActions, PageTitle } from "@/components/shared/page-parts";
-import { useStateFilter } from "@/components/shared/state-city-fields";
-import { MemberChatDrawer } from "@/components/support/team-chat";
+import { PageHeaderActions, PageTitle } from "@/components/common/page-parts";
+import { useStateFilter } from "@/components/common/state-city-fields";
+import { MemberChatDrawer } from "@/components/common/support/team-chat";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import { DataTable } from "@/components/ui/data-table";
@@ -28,13 +28,8 @@ import { Input } from "@/components/ui/input";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
-import {
-  type AdminUserFilters,
-  EXPORT_LIMIT,
-  fetchAllPages,
-  useAdminUsers,
-} from "@/lib/api/admin";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
+import { useDebounce } from "@/hooks/use-debounce";
+import { useUrlState } from "@/hooks/use-url-state";
 import {
   compactQuery,
   useCursorPagination,
@@ -49,8 +44,13 @@ import {
   humanize,
   maskPhone,
 } from "@/lib/format";
-import { useDebounce } from "@/lib/shared/hooks/use-debounce";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
+import {
+  type AdminUserFilters,
+  EXPORT_LIMIT,
+  fetchAllPages,
+  useAdminUsers,
+} from "@/services/admin";
+import { catalogLookups, useCatalog } from "@/services/catalog";
 
 type Tab = "TALENT" | "COMPANY" | "SUSPENDED";
 

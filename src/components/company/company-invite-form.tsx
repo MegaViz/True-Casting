@@ -6,18 +6,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { AuthLayout } from "@/components/auth/auth-layout";
-import { OtpInput } from "@/components/auth/otp-input";
+import { OtpInput } from "@/components/common/auth/otp-input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { ErrorPanel } from "@/components/ui/query-state";
-import { authRequests } from "@/lib/api/auth";
 import { errorMessage } from "@/lib/api/errors";
 import { consentVersions, normalizePhone } from "@/lib/auth/phone-otp";
 import { useAuth } from "@/lib/auth-context";
 import { getDeviceId } from "@/lib/bff-api-client";
 import { validatePhone } from "@/lib/phone";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
+import { authRequests } from "@/services/auth";
 
 export function CompanyInviteForm({ token }: { token: string }) {
   const { user, loading } = useAuth();

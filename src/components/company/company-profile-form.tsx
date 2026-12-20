@@ -7,8 +7,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useId, useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
-import { Field } from "@/components/shared/page-parts";
-import { StateCityFields } from "@/components/shared/state-city-fields";
+import { Field } from "@/components/common/page-parts";
+import { StateCityFields } from "@/components/common/state-city-fields";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import { FileUpload } from "@/components/ui/file-upload";
@@ -17,12 +17,12 @@ import { Input } from "@/components/ui/input";
 import { MediaPreview } from "@/components/ui/media-viewer";
 import { OptionSelect } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { useCatalog } from "@/lib/api/catalog";
-import { useUpdateCompany } from "@/lib/api/company";
 import { isApiError } from "@/lib/api/errors";
 import type { CompanyProfile, MediaView } from "@/lib/api/types";
 import { resolveIndiaCities } from "@/lib/india-districts";
 import { normalizeWebsite, websiteProblem } from "@/lib/website";
+import { useCatalog } from "@/services/catalog";
+import { useUpdateCompany } from "@/services/company";
 
 const optionalText = (max: number) =>
   z.string().trim().max(max).optional().or(z.literal(""));

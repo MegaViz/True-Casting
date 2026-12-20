@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ListingDetailSkeleton } from "@/components/common/skeletons";
 import { FeatureListingDialog } from "@/components/company/feature-listing-dialog";
-import { ListingDetailSkeleton } from "@/components/shared/skeletons";
 import { Button } from "@/components/ui/button";
 import { RightDrawer, RightDrawerContent } from "@/components/ui/drawer";
 import {
@@ -25,13 +25,6 @@ import {
 } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import {
-  useCloseListing,
-  useCompleteListing,
-  useListing,
-  useMyListings,
-} from "@/lib/api/listings";
 import { followerRange } from "@/lib/follower-range";
 import {
   formatDate,
@@ -40,7 +33,14 @@ import {
   formatRange,
   humanize,
 } from "@/lib/format";
-import { showSuccessToast } from "@/lib/shared/toast/toast-api";
+import { showSuccessToast } from "@/lib/toast/toast-api";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import {
+  useCloseListing,
+  useCompleteListing,
+  useListing,
+  useMyListings,
+} from "@/services/listings";
 
 export function CampaignDetailDrawer({
   listingId,

@@ -3,10 +3,10 @@
 /** Dashboard blocks: live pipeline, recent activity and recommended talent. */
 import type { Route } from "next";
 import Link from "next/link";
+import { Section } from "@/components/common/page-parts";
+import { CompactListSkeleton } from "@/components/common/skeletons";
+import { VerifiedTick } from "@/components/common/verified-tick";
 import { AddToShortlist } from "@/components/company/add-to-shortlist";
-import { Section } from "@/components/shared/page-parts";
-import { CompactListSkeleton } from "@/components/shared/skeletons";
-import { VerifiedTick } from "@/components/shared/verified-tick";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ArrowUpRight } from "@/components/ui/icons";
@@ -14,10 +14,10 @@ import { MediaPreview } from "@/components/ui/media-viewer";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { Pill } from "@/components/ui/status-badge";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import { useCompanyActivity, useCompanyDashboard } from "@/lib/api/company";
-import { useTalentSearch } from "@/lib/api/talent";
 import { formatCount, formatRelative } from "@/lib/format";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import { useCompanyActivity, useCompanyDashboard } from "@/services/company";
+import { useTalentSearch } from "@/services/talent";
 
 const LINK =
   "inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-foreground";

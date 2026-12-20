@@ -1,15 +1,15 @@
 "use client";
 
-import { length } from "@truecasting/validation";
 /**
  * Offensive terms (Admin + Support): add, test, CSV bulk import, and paginated
  * terms table with search/language/severity filters and right-aligned actions.
  */
 import type { ColumnDef } from "@tanstack/react-table";
+import { length } from "@truecasting/validation";
 import { useId, useMemo, useState } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { AdminToolbar, DirtyActionBar } from "@/components/admin/admin-ui";
-import { Field, PageTitle, Section } from "@/components/shared/page-parts";
+import { Field, PageTitle, Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/data-table";
 import { Search, Trash2 } from "@/components/ui/icons";
@@ -18,15 +18,15 @@ import { OptionSelect } from "@/components/ui/select";
 import { Pill } from "@/components/ui/status-badge";
 import { Textarea } from "@/components/ui/textarea";
 import { errorMessage, isApiError } from "@/lib/api/errors";
+import type { OffensiveTerm } from "@/lib/api/types";
+import { termMatches } from "@/lib/moderation/terms";
+import { showSuccessToast } from "@/lib/toast/toast-api";
+import { useFieldErrors } from "@/lib/validation/use-field-errors";
 import {
   type TermInput,
   useOffensiveTerms,
   useTermCrud,
-} from "@/lib/api/platform";
-import type { OffensiveTerm } from "@/lib/api/types";
-import { termMatches } from "@/lib/moderation/terms";
-import { showSuccessToast } from "@/lib/shared/toast/toast-api";
-import { useFieldErrors } from "@/lib/validation/use-field-errors";
+} from "@/services/platform";
 
 const LANGS = ["en", "te", "hi", "translit"] as const;
 const MATCHES = ["WORD", "SUBSTRING", "REGEX"] as const;

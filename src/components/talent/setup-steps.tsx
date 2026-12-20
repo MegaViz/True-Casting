@@ -19,11 +19,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { HandleEditor } from "@/components/shared/handle-editor";
-import { Field } from "@/components/shared/page-parts";
-import { SocialPlatformIcon } from "@/components/shared/social-icon";
-import { StateCityFields } from "@/components/shared/state-city-fields";
-import { LinksEditor } from "@/components/talent/profile-links";
+import { HandleEditor } from "@/components/common/handle-editor";
+import { Field } from "@/components/common/page-parts";
+import { LinksEditor } from "@/components/common/profile-links";
+import { SocialPlatformIcon } from "@/components/common/social-icon";
+import { StateCityFields } from "@/components/common/state-city-fields";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Combobox } from "@/components/ui/combobox";
@@ -36,23 +36,8 @@ import { OptionSelect } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Pill } from "@/components/ui/status-badge";
 import { Textarea } from "@/components/ui/textarea";
+import { type RegisterDraftSave, useDraftSave } from "@/hooks/use-draft-save";
 import { errorMessage, isApiError } from "@/lib/api/errors";
-import {
-  useAttachMedia,
-  useConnectSocial,
-  useDisconnectSocial,
-  useGuardianConsent,
-  useMyKyc,
-  useRateSuggestions,
-  useSaveBasic,
-  useSaveCasting,
-  useSaveCategories,
-  useSaveCreator,
-  useSaveInterests,
-  useSaveRates,
-  useSaveSocial,
-  useSubmitKyc,
-} from "@/lib/api/talent-me";
 import type {
   Catalog,
   Gender,
@@ -71,9 +56,24 @@ import {
 import { resolveIndiaLanguages } from "@/lib/india-languages";
 import { mergeRateCard, RATE_CARD_FORM, rateCardToForm } from "@/lib/rate-card";
 import { isSocialPostUrl } from "@/lib/social-links";
-import { type RegisterDraftSave, useDraftSave } from "@/lib/use-draft-save";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
 import { docLabel } from "@/lib/verification";
+import {
+  useAttachMedia,
+  useConnectSocial,
+  useDisconnectSocial,
+  useGuardianConsent,
+  useMyKyc,
+  useRateSuggestions,
+  useSaveBasic,
+  useSaveCasting,
+  useSaveCategories,
+  useSaveCreator,
+  useSaveInterests,
+  useSaveRates,
+  useSaveSocial,
+  useSubmitKyc,
+} from "@/services/talent-me";
 
 const socialLink: Rule = (v: string) =>
   !v.trim() || isSocialPostUrl(v)

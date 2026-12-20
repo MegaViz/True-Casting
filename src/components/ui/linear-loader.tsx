@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { BrandLogo } from "@/components/shared/brand-logo";
+import { BrandLogo } from "@/components/common/brand-logo";
 import { cn } from "@/lib/utils";
 
 /**

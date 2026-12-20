@@ -7,12 +7,10 @@ import { length } from "@truecasting/validation";
  * every purchase (credit packs, plans, featured listings).
  */
 import { useEffect, useId, useMemo, useState } from "react";
+import { Field } from "@/components/common/page-parts";
 import { openRazorpay } from "@/components/company/razorpay-checkout";
-import { Field } from "@/components/shared/page-parts";
 import { Combobox } from "@/components/ui/combobox";
 import { Input } from "@/components/ui/input";
-import { useCatalog } from "@/lib/api/catalog";
-import { useCompany } from "@/lib/api/company";
 import type { BillingDetailsInput, Checkout } from "@/lib/api/types";
 import { resolveIndiaCities } from "@/lib/india-districts";
 import {
@@ -21,6 +19,8 @@ import {
   normalizeGstin,
 } from "@/lib/validation/identity";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
+import { useCatalog } from "@/services/catalog";
+import { useCompany } from "@/services/company";
 
 export interface BillingState {
   name: string;

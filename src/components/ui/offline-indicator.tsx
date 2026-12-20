@@ -7,8 +7,8 @@
 import { AnimatePresence, m } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Wifi, WifiOff } from "@/components/ui/icons";
-import { useOfflineContext } from "@/lib/shared/providers/offline-provider";
 import { cn } from "@/lib/utils";
+import { useOfflineContext } from "@/providers/offline-provider";
 
 /** Floating toast indicator alerting the user when network connectivity is lost or restored. */
 export function OfflineIndicator() {

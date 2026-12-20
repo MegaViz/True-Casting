@@ -34,8 +34,8 @@ import {
 } from "@/components/ui/icons";
 import { features } from "@/config/features";
 import type { PricingCatalog } from "@/lib/api/types";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { publicGet } from "@/lib/server/public-api";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
 import { getFaqsByCategories } from "@/seed/demo/content/faq-data";
 
 export const metadata: Metadata = generateMetadata({

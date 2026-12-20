@@ -15,9 +15,9 @@ import { project } from "@/config/project";
 import type { Catalog, PublicListing } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
 import { profilePath, profileUrl } from "@/lib/profile-urls";
+import { generateMetadata as buildMetadata } from "@/lib/seo/metadata-generator";
 import { publicGet, publicGetOrNotFound } from "@/lib/server/public-api";
 import { publicListingSchema } from "@/lib/server/public-schemas";
-import { generateMetadata as buildMetadata } from "@/lib/shared/seo/metadata-generator";
 
 export const revalidate = 120;
 

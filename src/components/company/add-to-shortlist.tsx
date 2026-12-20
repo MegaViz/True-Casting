@@ -18,7 +18,7 @@ import {
   useCreateShortlist,
   useShortlistItem,
   useShortlists,
-} from "@/lib/api/talent";
+} from "@/services/talent";
 
 export function AddToShortlist({
   talentId,

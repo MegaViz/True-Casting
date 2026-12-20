@@ -24,7 +24,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { authRequests, isMfaChallenge } from "@/lib/api/auth";
 import { setRequestLocale } from "@/lib/api/client";
 import type {
   PublicMember,
@@ -49,6 +48,7 @@ import {
   takeBootRefresh,
   writeNavHint,
 } from "@/lib/bff-api-client";
+import { authRequests, isMfaChallenge } from "@/services/auth";
 
 export type AuthUser = PublicMember;
 

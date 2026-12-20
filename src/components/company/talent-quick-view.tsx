@@ -3,12 +3,12 @@
 /** Talent profile at a glance, opened from a search card. */
 import type { Route } from "next";
 import Link from "next/link";
+import { DefinitionList } from "@/components/common/page-parts";
+import { TalentProfileSkeleton } from "@/components/common/skeletons";
 import { AddToShortlist } from "@/components/company/add-to-shortlist";
 import { InviteTalentButton } from "@/components/company/invite-talent";
 import { MessageTalentButton } from "@/components/company/message-talent";
 import { TalentHeader } from "@/components/company/talent-profile-view";
-import { DefinitionList } from "@/components/shared/page-parts";
-import { TalentProfileSkeleton } from "@/components/shared/skeletons";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -20,9 +20,9 @@ import {
 } from "@/components/ui/dialog";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill } from "@/components/ui/status-badge";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import { useTalentProfile } from "@/lib/api/talent";
 import { formatCount, formatPaise, humanize } from "@/lib/format";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import { useTalentProfile } from "@/services/talent";
 
 export function TalentQuickView({
   talentId,

@@ -9,16 +9,16 @@
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthLayout } from "@/components/auth/auth-layout";
-import { TwoFactorSetup } from "@/components/auth/two-factor-setup";
+import { AuthHeader } from "@/components/common/auth/auth-header";
+import { TwoFactorSetup } from "@/components/common/auth/two-factor-setup";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { authRequests } from "@/lib/api/auth";
 import { errorMessage } from "@/lib/api/errors";
 import type { MfaMethod, SecurityOverview } from "@/lib/api/types";
-import { useAuth } from "@/lib/auth-context";
 import { ADMIN_HOME, isStaffMember, STAFF_SIGN_IN } from "@/lib/auth/routes";
+import { useAuth } from "@/lib/auth-context";
+import { authRequests } from "@/services/auth";
 
 const LABEL: Record<MfaMethod, string> = {
   TOTP: "Authenticator app",

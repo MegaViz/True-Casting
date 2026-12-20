@@ -23,11 +23,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { useBillingCatalog, useCurrentSubscription } from "@/lib/api/billing";
 import { errorMessage } from "@/lib/api/errors";
-import { usePromoteListing } from "@/lib/api/listings";
 import { formatPaise } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { useBillingCatalog, useCurrentSubscription } from "@/services/billing";
+import { usePromoteListing } from "@/services/listings";
 
 export function FeatureListingDialog({
   listingId,

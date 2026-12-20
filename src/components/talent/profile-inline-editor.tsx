@@ -1,9 +1,9 @@
 "use client";
 
-import { HandleEditor } from "@/components/shared/handle-editor";
-import { Section } from "@/components/shared/page-parts";
+import { HandleEditor } from "@/components/common/handle-editor";
+import { Section } from "@/components/common/page-parts";
+import { LinksEditor } from "@/components/common/profile-links";
 import { ExtraSocialAdder } from "@/components/talent/extra-social-adder";
-import { LinksEditor } from "@/components/talent/profile-links";
 import {
   BasicStep,
   CastingStep,

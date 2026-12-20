@@ -4,11 +4,11 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import type { Applicant } from "@/lib/api/types";
 import {
   useApplicationDecision,
   useDeclineApplication,
-} from "@/lib/api/applications";
-import type { Applicant } from "@/lib/api/types";
+} from "@/services/applications";
 
 export function ApplicantActions({ applicant }: { applicant: Applicant }) {
   const shortlist = useApplicationDecision(applicant.id, "shortlist");

@@ -7,10 +7,10 @@
  */
 import { type QueryClient, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
-import { useMe } from "@/lib/api/account";
 import { keys } from "@/lib/api/keys";
 import type { ChatMessage, ChatThread } from "@/lib/api/types";
 import { getSocket, setSocketE2eeDevice } from "@/lib/realtime/socket";
+import { useMe } from "@/services/account";
 
 let webModulePromise: Promise<typeof import("./web")> | null = null;
 export function loadWebE2ee() {

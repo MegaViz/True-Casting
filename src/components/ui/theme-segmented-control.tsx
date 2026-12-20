@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Monitor, Moon, Sun } from "@/components/ui/icons";
-import { useThemeTransition } from "@/lib/shared/hooks/use-theme-transition";
+import { useThemeTransition } from "@/hooks/use-theme-transition";
 import { cn } from "@/lib/utils";
 
 /**

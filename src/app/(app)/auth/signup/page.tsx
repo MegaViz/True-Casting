@@ -20,21 +20,21 @@ import {
   useRef,
   useState,
 } from "react";
-import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthLayout } from "@/components/auth/auth-layout";
 import { MfaChallenge as MfaChallengeStep } from "@/components/auth/mfa-challenge";
-import { OnboardingLayout } from "@/components/auth/onboarding-layout";
-import { OtpInput } from "@/components/auth/otp-input";
+import { AuthHeader } from "@/components/common/auth/auth-header";
+import { GoogleButton } from "@/components/common/auth/google-button";
+import { OnboardingLayout } from "@/components/common/auth/onboarding-layout";
+import { OtpInput } from "@/components/common/auth/otp-input";
 import {
   BusinessProofStep,
   CompanyDetailsStep,
-} from "@/components/company/company-setup-steps";
+} from "@/components/common/onboarding/company-setup-steps";
 import {
   CompanyPreferencesStep,
   CompanyWorkStep,
-} from "@/components/company/company-work-steps";
-import { GoogleButton } from "@/components/features/auth/google-button";
-import { Field } from "@/components/shared/page-parts";
+} from "@/components/common/onboarding/company-work-steps";
+import { Field } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -49,8 +49,7 @@ import { Label } from "@/components/ui/label";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { FormSkeleton } from "@/components/ui/skeleton";
 import { Stepper } from "@/components/ui/stepper";
-import { authRequests, isMfaChallenge } from "@/lib/api/auth";
-import { useCompany } from "@/lib/api/company";
+import type { RegisterDraftSave } from "@/hooks/use-draft-save";
 import {
   errorMessage,
   hasCode,
@@ -71,8 +70,9 @@ import {
 import { useAuth } from "@/lib/auth-context";
 import { getDeviceId } from "@/lib/bff-api-client";
 import { validatePhone } from "@/lib/phone";
-import type { RegisterDraftSave } from "@/lib/use-draft-save";
 import { cn, emailFieldError, isValidEmail } from "@/lib/utils";
+import { authRequests, isMfaChallenge } from "@/services/auth";
+import { useCompany } from "@/services/company";
 
 type Stage =
   | "role"

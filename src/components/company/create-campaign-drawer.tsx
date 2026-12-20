@@ -19,13 +19,7 @@ import { OptionSelect } from "@/components/ui/select";
 import { Pill } from "@/components/ui/status-badge";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
 import { errorMessage, isApiError } from "@/lib/api/errors";
-import {
-  useCreateListing,
-  usePatchListingById,
-  useSubmitListingById,
-} from "@/lib/api/listings";
 import type {
   CompensationType,
   Deliverable,
@@ -43,8 +37,14 @@ import {
   rupeesToPaise,
   todayIst,
 } from "@/lib/format";
-import { showSuccessToast } from "@/lib/shared/toast/toast-api";
+import { showSuccessToast } from "@/lib/toast/toast-api";
 import { cn } from "@/lib/utils";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import {
+  useCreateListing,
+  usePatchListingById,
+  useSubmitListingById,
+} from "@/services/listings";
 
 const DELIVERABLE_OPTIONS: { value: DeliverableKind; label: string }[] = [
   { value: "IG_REEL", label: "Instagram reel" },

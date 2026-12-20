@@ -1,7 +1,7 @@
 /** Metadata-only layout for /terms; renders children unchanged. */
 import type { Metadata } from "next";
 import { project } from "@/config/project";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 
 export const metadata: Metadata = generateMetadata({
   title: "Terms of Service for Talent and Companies",

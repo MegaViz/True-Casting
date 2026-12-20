@@ -5,17 +5,17 @@
  * responsive context and keeps both inside ResponsiveLayoutProvider.
  */
 import { useMemo, useState } from "react";
+import { SignOutConfirmDialog } from "@/components/common/sign-out-confirm-dialog";
 import { DesktopLayout } from "@/components/layout/desktop-layout";
 import { MobileLayout } from "@/components/layout/mobile-layout";
 import {
   type ShellConfig,
   ShellConfigProvider,
 } from "@/components/layout/shell-config";
-import { SignOutConfirmDialog } from "@/components/shared/sign-out-confirm-dialog";
 import {
   ResponsiveLayoutProvider,
   useResponsiveLayout,
-} from "@/lib/shared/contexts/responsive-layout-context";
+} from "@/providers/responsive-layout-context";
 
 interface MainLayoutProps {
   children: React.ReactNode;

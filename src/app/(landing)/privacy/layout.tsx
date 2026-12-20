@@ -1,7 +1,7 @@
 /** Metadata-only layout for /privacy; renders children unchanged. */
 import type { Metadata } from "next";
 import { project } from "@/config/project";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 
 export const metadata: Metadata = generateMetadata({
   title: "Privacy Policy and Personal Data Rights",

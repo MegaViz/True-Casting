@@ -14,7 +14,7 @@ import {
   PageTitle,
   Section,
   StatCard,
-} from "@/components/shared/page-parts";
+} from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DataTable } from "@/components/ui/data-table";
@@ -31,18 +31,9 @@ import { Input } from "@/components/ui/input";
 import { OptionSelect } from "@/components/ui/select";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
+import { useDebounce } from "@/hooks/use-debounce";
+import { useUrlState } from "@/hooks/use-url-state";
 import { addDays } from "@/lib/analytics";
-import {
-  adminInvoicePdf,
-  EXPORT_LIMIT,
-  fetchAllPages,
-  useAdjustCredits,
-  useAdminLedger,
-  useAdminOrders,
-  useAdminUsers,
-  useBillingSummary,
-  useRefundOrder,
-} from "@/lib/api/admin";
 import {
   compactQuery,
   useCursorPagination,
@@ -56,8 +47,17 @@ import type {
 } from "@/lib/api/types";
 import { downloadCsv, toCsv } from "@/lib/csv";
 import { formatDateTime, formatPaise, humanize, todayIst } from "@/lib/format";
-import { useDebounce } from "@/lib/shared/hooks/use-debounce";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
+import {
+  adminInvoicePdf,
+  EXPORT_LIMIT,
+  fetchAllPages,
+  useAdjustCredits,
+  useAdminLedger,
+  useAdminOrders,
+  useAdminUsers,
+  useBillingSummary,
+  useRefundOrder,
+} from "@/services/admin";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 

@@ -10,9 +10,9 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { project } from "@/config/project";
 import type { Catalog, MediaView, PublicTalent } from "@/lib/api/types";
 import { profilePath, profileUrl } from "@/lib/profile-urls";
+import { generateMetadata as buildMetadata } from "@/lib/seo/metadata-generator";
 import { publicGet } from "@/lib/server/public-api";
 import { FOLLOWER_TIERS, loadPublicProfile } from "@/lib/server/public-profile";
-import { generateMetadata as buildMetadata } from "@/lib/shared/seo/metadata-generator";
 
 export const revalidate = 120;
 

@@ -11,14 +11,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthLayout } from "@/components/auth/auth-layout";
+import { AuthHeader } from "@/components/common/auth/auth-header";
 import { Button } from "@/components/ui/button";
 import { FloatingLabelInput } from "@/components/ui/floating-input";
 import { ArrowLeft, Mail } from "@/components/ui/icons";
-import { authRequests } from "@/lib/api/auth";
 import { errorMessage as apiErrorMessage } from "@/lib/api/errors";
-import { showToast } from "@/lib/shared/toast/toast-api";
+import { showToast } from "@/lib/toast/toast-api";
+import { authRequests } from "@/services/auth";
 
 const forgotPasswordSchema = z.object({
   email: z

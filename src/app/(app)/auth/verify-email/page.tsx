@@ -7,12 +7,12 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthLayout } from "@/components/auth/auth-layout";
+import { AuthHeader } from "@/components/common/auth/auth-header";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Loader2, Shield, ShieldCheck } from "@/components/ui/icons";
-import { authRequests } from "@/lib/api/auth";
 import { errorMessage } from "@/lib/api/errors";
+import { authRequests } from "@/services/auth";
 
 type Status = "verifying" | "success" | "error";
 

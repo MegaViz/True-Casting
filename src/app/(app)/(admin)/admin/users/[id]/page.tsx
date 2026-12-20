@@ -14,14 +14,14 @@ import {
   useAdminPermissions,
 } from "@/components/admin/admin-context";
 import { MemberActivityLog } from "@/components/admin/member-activity";
-import { useReauth } from "@/components/auth/reauth-dialog";
+import { useReauth } from "@/components/common/auth/reauth-dialog";
 import {
   DefinitionList,
   PageHeaderActions,
   Section,
-} from "@/components/shared/page-parts";
-import { AdminUserDetailSkeleton } from "@/components/shared/skeletons";
-import { MemberChatDrawer } from "@/components/support/team-chat";
+} from "@/components/common/page-parts";
+import { AdminUserDetailSkeleton } from "@/components/common/skeletons";
+import { MemberChatDrawer } from "@/components/common/support/team-chat";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
@@ -45,13 +45,6 @@ import { NameAvatar } from "@/components/ui/name-avatar";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
-import {
-  type UserAction,
-  useAdminUser,
-  useResetMfa,
-  useUserAction,
-} from "@/lib/api/admin";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
 import type { AdminUserDetail } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth-context";
 import {
@@ -62,6 +55,13 @@ import {
   humanize,
 } from "@/lib/format";
 import { RATE_CARD_FORM } from "@/lib/rate-card";
+import {
+  type UserAction,
+  useAdminUser,
+  useResetMfa,
+  useUserAction,
+} from "@/services/admin";
+import { catalogLookups, useCatalog } from "@/services/catalog";
 
 const ACTIONS: {
   action: UserAction;

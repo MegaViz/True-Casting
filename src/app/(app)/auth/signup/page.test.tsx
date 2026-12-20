@@ -12,16 +12,16 @@ jest.mock("next/navigation", () => ({
   usePathname: () => "/auth/signup",
 }));
 
-jest.mock("@/lib/api/auth", () => ({
+jest.mock("@/services/auth", () => ({
   authRequests: { requestOtp, verifyOtp },
   isMfaChallenge: () => false,
 }));
 
-jest.mock("@/lib/api/account", () => ({
+jest.mock("@/services/account", () => ({
   accountRequests: { updateMe: jest.fn(async () => ({ user: {} })) },
 }));
 
-jest.mock("@/lib/api/company", () => ({
+jest.mock("@/services/company", () => ({
   useCompany: () => ({ data: undefined }),
 }));
 
@@ -39,7 +39,7 @@ jest.mock("@/lib/bff-api-client", () => ({
   getDeviceId: () => "dev-1234",
 }));
 
-jest.mock("@/components/features/auth/google-button", () => ({
+jest.mock("@/components/common/auth/google-button", () => ({
   GoogleButton: () => null,
 }));
 

@@ -29,16 +29,17 @@ const TalentProfileDrawer = dynamic(
     ),
   { ssr: false },
 );
-import { VerifiedTick } from "@/components/shared/verified-tick";
+
+import { VerifiedTick } from "@/components/common/verified-tick";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Plus, Sparkles } from "@/components/ui/icons";
 import { MediaPreview } from "@/components/ui/media-viewer";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { useMe } from "@/lib/api/account";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import { useCompany, useCompanyDashboard } from "@/lib/api/company";
-import { useTalentSearch } from "@/lib/api/talent";
 import { formatCount, greeting } from "@/lib/format";
+import { useMe } from "@/services/account";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import { useCompany, useCompanyDashboard } from "@/services/company";
+import { useTalentSearch } from "@/services/talent";
 
 export default function CompanyOverviewPage() {
   const me = useMe();

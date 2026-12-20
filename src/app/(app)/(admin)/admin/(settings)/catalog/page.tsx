@@ -1,16 +1,16 @@
 "use client";
 
-import { number, pattern } from "@truecasting/validation";
 /**
  * Catalog (Admin): reference lists with en/te/hi labels, paginated tables,
  * disclosure texts, and rate benchmarks with dirty-gated right-aligned actions.
  */
 import type { ColumnDef } from "@tanstack/react-table";
+import { number, pattern } from "@truecasting/validation";
 import { Suspense, useId, useMemo, useState } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { AdminToolbar, DirtyActionBar } from "@/components/admin/admin-ui";
 import { cleanLabels, LabelsFields } from "@/components/admin/labels-fields";
-import { Field, PageTitle, Section } from "@/components/shared/page-parts";
+import { Field, PageTitle, Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DataTable } from "@/components/ui/data-table";
@@ -36,16 +36,8 @@ import { Pill } from "@/components/ui/status-badge";
 import { Switch } from "@/components/ui/switch";
 import { TabBar } from "@/components/ui/tab-bar";
 import { Textarea } from "@/components/ui/textarea";
-import { useCatalog } from "@/lib/api/catalog";
+import { useUrlState } from "@/hooks/use-url-state";
 import { errorMessage, isApiError } from "@/lib/api/errors";
-import {
-  type CatalogItemInput,
-  useAdminCatalog,
-  useBenchmarkCrud,
-  useCatalogCrud,
-  usePublishDisclosure,
-  useRateBenchmarks,
-} from "@/lib/api/platform";
 import type {
   CatalogKind,
   CatalogRow,
@@ -53,8 +45,16 @@ import type {
   RateBenchmark,
 } from "@/lib/api/types";
 import { formatPaise, rupeesToPaise } from "@/lib/format";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
+import { useCatalog } from "@/services/catalog";
+import {
+  type CatalogItemInput,
+  useAdminCatalog,
+  useBenchmarkCrud,
+  useCatalogCrud,
+  usePublishDisclosure,
+  useRateBenchmarks,
+} from "@/services/platform";
 
 const KINDS: { value: CatalogKind; label: string }[] = [
   { value: "categories", label: "Categories" },

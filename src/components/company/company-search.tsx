@@ -8,9 +8,9 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Search, X } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
-import { useCompanySearch } from "@/lib/api/talent";
+import { useDebounce } from "@/hooks/use-debounce";
 import { humanize } from "@/lib/format";
-import { useDebounce } from "@/lib/shared/hooks/use-debounce";
+import { useCompanySearch } from "@/services/talent";
 
 export function CompanySearch() {
   const router = useRouter();

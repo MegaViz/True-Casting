@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/icons";
 import { project } from "@/config/project";
 
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 
 export const metadata: Metadata = generateMetadata({
   title: "Contact and Support for Talent & Companies",

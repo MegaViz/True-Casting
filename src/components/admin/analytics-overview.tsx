@@ -4,8 +4,8 @@
 import { useState } from "react";
 import { BarChart } from "@/components/admin/bar-chart";
 import { LineChart } from "@/components/admin/line-chart";
-import { Section, StatCard } from "@/components/shared/page-parts";
-import { AnalyticsPageSkeleton } from "@/components/shared/skeletons";
+import { Section, StatCard } from "@/components/common/page-parts";
+import { AnalyticsPageSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { ErrorPanel } from "@/components/ui/query-state";
 import {
@@ -17,9 +17,9 @@ import {
   previousPeriod,
   sum,
 } from "@/lib/analytics";
-import { useAnalyticsSet } from "@/lib/api/admin";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
 import { formatDate, formatPaise, todayIst } from "@/lib/format";
+import { useAnalyticsSet } from "@/services/admin";
+import { catalogLookups, useCatalog } from "@/services/catalog";
 
 const METRICS = [
   "signups",

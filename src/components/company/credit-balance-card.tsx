@@ -5,8 +5,8 @@ import type { Route } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Coins } from "@/components/ui/icons";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useWallet } from "@/lib/api/billing";
 import { cn } from "@/lib/utils";
+import { useWallet } from "@/services/billing";
 
 export function CreditBalanceCard() {
   const wallet = useWallet();

@@ -7,7 +7,7 @@
  */
 import { createContext, type ReactNode, useContext } from "react";
 import type { LucideIcon } from "@/components/ui/icons";
-import type { PortalArea } from "@/lib/api/notifications";
+import type { PortalArea } from "@/services/notifications";
 
 export interface ShellNavItem {
   name: string;

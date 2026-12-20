@@ -3,20 +3,20 @@
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import * as React from "react";
+import { BrandLogo } from "@/components/common/brand-logo";
+import { RouteTransition } from "@/components/common/page-transition";
 import { ContentHeader } from "@/components/layout/content-header";
 import { MobileSidebar } from "@/components/layout/mobile-sidebar";
 import { useShellConfig } from "@/components/layout/shell-config";
-import { BrandLogo } from "@/components/shared/brand-logo";
-import { RouteTransition } from "@/components/shared/page-transition";
 import { Button } from "@/components/ui/button";
 /**
  * Mobile app shell: content area plus a slide-in navigation drawer.
  * The drawer implements a manual focus trap and Escape/backdrop dismissal.
  */
 import { X } from "@/components/ui/icons";
-import { getPageBottomPadding } from "@/lib/shared/config";
-import { useResponsiveLayout } from "@/lib/shared/contexts/responsive-layout-context";
+import { getPageBottomPadding } from "@/config/page-bottom-padding";
 import { cn } from "@/lib/utils";
+import { useResponsiveLayout } from "@/providers/responsive-layout-context";
 
 interface MobileLayoutProps {
   children: React.ReactNode;

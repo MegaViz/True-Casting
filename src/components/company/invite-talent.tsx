@@ -14,9 +14,9 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useBillingCatalog } from "@/lib/api/billing";
 import { errorMessage } from "@/lib/api/errors";
-import { useInviteTalent } from "@/lib/api/invitations";
+import { useBillingCatalog } from "@/services/billing";
+import { useInviteTalent } from "@/services/invitations";
 
 export function InviteTalentButton({
   talentId,

@@ -8,15 +8,15 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
-import { FeatureListingDialog } from "@/components/company/feature-listing-dialog";
-import { ListingView } from "@/components/shared/listing-view";
+import { ListingView } from "@/components/common/listing-view";
 import {
   PageHeaderActions,
   PageTitle,
   Section,
   StatCard,
-} from "@/components/shared/page-parts";
-import { ListingDetailSkeleton } from "@/components/shared/skeletons";
+} from "@/components/common/page-parts";
+import { ListingDetailSkeleton } from "@/components/common/skeletons";
+import { FeatureListingDialog } from "@/components/company/feature-listing-dialog";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
@@ -32,17 +32,17 @@ import {
 } from "@/components/ui/icons";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
-import { useMe } from "@/lib/api/account";
-import { useApplicants } from "@/lib/api/applications";
-import { useAppConfig } from "@/lib/api/catalog";
+import { formatDate } from "@/lib/format";
+import { showSuccessToast } from "@/lib/toast/toast-api";
+import { useMe } from "@/services/account";
+import { useApplicants } from "@/services/applications";
+import { useAppConfig } from "@/services/catalog";
 import {
   useCloseListing,
   useCompleteListing,
   useListing,
   useReviseListing,
-} from "@/lib/api/listings";
-import { formatDate } from "@/lib/format";
-import { showSuccessToast } from "@/lib/shared/toast/toast-api";
+} from "@/services/listings";
 
 export default function ListingOverviewPage() {
   const { id } = useParams<{ id: string }>();

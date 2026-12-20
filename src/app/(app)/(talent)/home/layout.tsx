@@ -9,14 +9,13 @@ import type { Route } from "next";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo } from "react";
-import { MainLayout } from "@/components/layout/main-layout";
-import type { ShellConfig } from "@/components/layout/shell-config";
-import { RealtimeProvider } from "@/components/realtime/realtime-provider";
 import {
   MaintenanceBanner,
   SuspendedScreen,
-} from "@/components/shared/account-screens";
-import { ApprovalNotice } from "@/components/shared/approval-notice";
+} from "@/components/common/account-screens";
+import { ApprovalNotice } from "@/components/common/approval-notice";
+import { MainLayout } from "@/components/layout/main-layout";
+import type { ShellConfig } from "@/components/layout/shell-config";
 import { TalentHeaderSearch } from "@/components/talent/talent-header-search";
 import {
   FileText,
@@ -26,10 +25,6 @@ import {
   User,
 } from "@/components/ui/icons";
 import { WorkspaceLoader } from "@/components/ui/workspace-loader";
-import { useMe } from "@/lib/api/account";
-import { useThreads } from "@/lib/api/chat";
-import { useSupportThreads } from "@/lib/api/support";
-import { useTalentMe } from "@/lib/api/talent-me";
 import {
   canBrowseTalentRoute,
   homeFor,
@@ -38,6 +33,11 @@ import {
 } from "@/lib/auth/routes";
 import { useAuth } from "@/lib/auth-context";
 import { mediaSrc } from "@/lib/media";
+import { RealtimeProvider } from "@/providers/realtime-provider";
+import { useMe } from "@/services/account";
+import { useThreads } from "@/services/chat";
+import { useSupportThreads } from "@/services/support";
+import { useTalentMe } from "@/services/talent-me";
 
 function MemberShell({ children }: { children: ReactNode }) {
   const router = useRouter();

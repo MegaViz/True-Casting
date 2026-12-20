@@ -2,7 +2,7 @@
 
 import { email as emailRule, personName } from "@truecasting/validation";
 import { useState } from "react";
-import { Field, Section } from "@/components/shared/page-parts";
+import { Field, Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { UserPlus, Users } from "@/components/ui/icons";
@@ -10,11 +10,11 @@ import { Input } from "@/components/ui/input";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { FormSkeleton } from "@/components/ui/skeleton";
 import { Pill } from "@/components/ui/status-badge";
-import { useCompanyTeam, useTeamChanges } from "@/lib/api/company";
 import { errorMessage, isApiError } from "@/lib/api/errors";
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
+import { useCompanyTeam, useTeamChanges } from "@/services/company";
 
 export function CompanyTeam({ owner }: { owner: boolean }) {
   const team = useCompanyTeam();

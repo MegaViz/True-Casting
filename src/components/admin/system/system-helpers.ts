@@ -1,6 +1,6 @@
-import type { SystemAlert, SystemHealth } from "@/lib/api/platform";
 import type { FeatureFlags } from "@/lib/api/types";
 import { humanize } from "@/lib/format";
+import type { SystemAlert, SystemHealth } from "@/services/platform";
 
 export type HealthLevel = "ok" | "warn" | "down";
 

@@ -11,16 +11,16 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthLayout } from "@/components/auth/auth-layout";
-import { Field } from "@/components/shared/page-parts";
+import { AuthHeader } from "@/components/common/auth/auth-header";
+import { Field } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { Check } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
-import { authRequests } from "@/lib/api/auth";
 import { errorMessage, isApiError } from "@/lib/api/errors";
-import { useAuth } from "@/lib/auth-context";
 import { MFA_SETUP } from "@/lib/auth/routes";
+import { useAuth } from "@/lib/auth-context";
+import { authRequests } from "@/services/auth";
 
 const schema = z
   .object({

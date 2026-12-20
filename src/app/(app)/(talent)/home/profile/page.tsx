@@ -9,11 +9,11 @@ import {
   DataSection,
   NotificationSection,
   SessionsSection,
-} from "@/components/shared/account-settings";
-import { BlockedAccounts } from "@/components/shared/blocked-accounts";
-import { ChatBackupSection } from "@/components/shared/chat-backup-section";
-import { SecuritySettings } from "@/components/shared/security-settings";
-import { ProfilePageSkeleton } from "@/components/shared/skeletons";
+} from "@/components/common/account-settings";
+import { BlockedAccounts } from "@/components/common/blocked-accounts";
+import { ChatBackupSection } from "@/components/common/chat-backup-section";
+import { SecuritySettings } from "@/components/common/security-settings";
+import { ProfilePageSkeleton } from "@/components/common/skeletons";
 import { ProfileHero } from "@/components/talent/profile-hero";
 import {
   type ProfileEditSection,
@@ -42,12 +42,6 @@ import {
 } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { TabBar, type TabItem } from "@/components/ui/tab-bar";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import {
-  useRateSuggestions,
-  useSaveAvailability,
-  useTalentMe,
-} from "@/lib/api/talent-me";
 import type {
   MediaView,
   OwnTalentProfile,
@@ -55,6 +49,12 @@ import type {
   TalentMediaItem,
 } from "@/lib/api/types";
 import { pendingCompletenessItems } from "@/lib/talent-completeness";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import {
+  useRateSuggestions,
+  useSaveAvailability,
+  useTalentMe,
+} from "@/services/talent-me";
 
 type ProfileTab =
   | "OVERVIEW"

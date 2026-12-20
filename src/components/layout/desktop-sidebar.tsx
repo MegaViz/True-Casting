@@ -9,14 +9,14 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { m, useReducedMotion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
+import { BrandLogo } from "@/components/common/brand-logo";
+import { NotificationBell } from "@/components/common/notification-bell";
+import { VerifiedTick } from "@/components/common/verified-tick";
 import {
   isNavActive,
   resolveDisplayName,
   useShellConfig,
 } from "@/components/layout/shell-config";
-import { BrandLogo } from "@/components/shared/brand-logo";
-import { NotificationBell } from "@/components/shared/notification-bell";
-import { VerifiedTick } from "@/components/shared/verified-tick";
 import {
   BookOpen,
   ChevronDown,
@@ -34,10 +34,10 @@ import {
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { SmartLink } from "@/components/ui/progress-link";
 import { project } from "@/config/project";
+import { useThemeTransition } from "@/hooks/use-theme-transition";
 import { useAuth } from "@/lib/auth-context";
-import { useResponsiveLayout } from "@/lib/shared/contexts/responsive-layout-context";
-import { useThemeTransition } from "@/lib/shared/hooks/use-theme-transition";
 import { cn } from "@/lib/utils";
+import { useResponsiveLayout } from "@/providers/responsive-layout-context";
 
 /**
  * Sidebar nav link with a shared sliding active indicator: one motion element

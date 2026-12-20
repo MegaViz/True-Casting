@@ -9,15 +9,15 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
-import { ApplicantActions } from "@/components/company/applicant-actions";
 import {
   Field,
   PageHeaderActions,
   PageTitle,
   Section,
-} from "@/components/shared/page-parts";
-import { useStateFilter } from "@/components/shared/state-city-fields";
-import { VerifiedTick } from "@/components/shared/verified-tick";
+} from "@/components/common/page-parts";
+import { useStateFilter } from "@/components/common/state-city-fields";
+import { VerifiedTick } from "@/components/common/verified-tick";
+import { ApplicantActions } from "@/components/company/applicant-actions";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -41,10 +41,8 @@ import { NameAvatar } from "@/components/ui/name-avatar";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
-import { useApplicants, useDeclineRemaining } from "@/lib/api/applications";
-import { useCsvExport, useCurrentSubscription } from "@/lib/api/billing";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import { useListing } from "@/lib/api/listings";
+import { useDebounce } from "@/hooks/use-debounce";
+import { useUrlState } from "@/hooks/use-url-state";
 import type { Applicant, ApplicationStatus } from "@/lib/api/types";
 import {
   AGE_BUCKETS,
@@ -53,9 +51,11 @@ import {
   RATE_BUCKETS,
 } from "@/lib/filter-buckets";
 import { formatCount, formatPaise, formatRelative } from "@/lib/format";
-import { useDebounce } from "@/lib/shared/hooks/use-debounce";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
 import { cn } from "@/lib/utils";
+import { useApplicants, useDeclineRemaining } from "@/services/applications";
+import { useCsvExport, useCurrentSubscription } from "@/services/billing";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import { useListing } from "@/services/listings";
 
 const STATUS_TABS: {
   value: ApplicationStatus;

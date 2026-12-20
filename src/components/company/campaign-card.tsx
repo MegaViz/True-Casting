@@ -25,20 +25,20 @@ import {
   XCircle,
 } from "@/components/ui/icons";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import {
-  useCloseListing,
-  useCompleteListing,
-  useDeleteListing,
-} from "@/lib/api/listings";
 import type {
   CompensationType,
   ListingStatus,
   ListingType,
 } from "@/lib/api/types";
 import { formatDate, formatPaise, formatRange } from "@/lib/format";
-import { showSuccessToast } from "@/lib/shared/toast/toast-api";
+import { showSuccessToast } from "@/lib/toast/toast-api";
 import { cn } from "@/lib/utils";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import {
+  useCloseListing,
+  useCompleteListing,
+  useDeleteListing,
+} from "@/services/listings";
 
 export interface CampaignCardItem {
   id: string;

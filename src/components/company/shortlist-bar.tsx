@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { MediaPreview } from "@/components/ui/media-viewer";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { OptionSelect } from "@/components/ui/select";
-import { useShortlists } from "@/lib/api/talent";
+import { useShortlists } from "@/services/talent";
 
 export function ShortlistBar() {
   const router = useRouter();

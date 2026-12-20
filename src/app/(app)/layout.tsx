@@ -5,12 +5,12 @@ import "@/app/globals.css";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import Script from "next/script";
-import { RootProviders } from "@/components/providers/root-providers";
 import {
   fontClassNames,
   metadata as rootMetadata,
   viewport as rootViewport,
 } from "@/lib/root-layout";
+import { RootProviders } from "@/providers/root-providers";
 
 export const metadata: Metadata = {
   ...rootMetadata,

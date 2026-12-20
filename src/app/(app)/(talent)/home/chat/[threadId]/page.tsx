@@ -1,7 +1,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { ChatWorkspace } from "@/components/company/chat/chat-workspace";
+import { ChatWorkspace } from "@/components/common/chat/chat-workspace";
 
 export default function ThreadPage() {
   const { threadId } = useParams<{ threadId: string }>();

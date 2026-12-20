@@ -13,7 +13,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { BrandLogo } from "@/components/shared/brand-logo";
+import { BrandLogo } from "@/components/common/brand-logo";
 import {
   BadgeCheck,
   ChevronRight,

@@ -16,11 +16,14 @@ if (process.argv[2] === "hermes") {
     configurable: true,
   });
 }
+
 import { installSubtleShim } from "./subtle-shim.ts";
+
 if (process.argv[2] === "hermes") installSubtleShim();
+
 import assert from "node:assert/strict";
-import { nobleCryptoProvider } from "ts-mls";
 import { randomUUID } from "node:crypto";
+import { nobleCryptoProvider } from "ts-mls";
 import {
   type E2eeApi,
   E2eeEngine,

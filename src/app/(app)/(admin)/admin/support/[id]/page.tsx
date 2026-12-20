@@ -14,23 +14,23 @@ import {
   PageHeaderActions,
   PageTitle,
   Section,
-} from "@/components/shared/page-parts";
-import { SupportConversation } from "@/components/support/support-conversation";
-import { SUPPORT_STATUS } from "@/components/support/support-views";
+} from "@/components/common/page-parts";
+import { SupportConversation } from "@/components/common/support/support-conversation";
+import { SUPPORT_STATUS } from "@/components/common/support/support-views";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { ArrowLeft } from "@/components/ui/icons";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
-import { useUserAction } from "@/lib/api/admin";
+import { useAuth } from "@/lib/auth-context";
+import { formatDate, humanize, maskPhone } from "@/lib/format";
+import { useUserAction } from "@/services/admin";
 import {
   useMarkSupportRead,
   useSendSupportMessage,
   useStaffSupportThread,
   useSupportAction,
-} from "@/lib/api/support";
-import { useAuth } from "@/lib/auth-context";
-import { formatDate, humanize, maskPhone } from "@/lib/format";
+} from "@/services/support";
 
 function Conversation({ id }: { id: string }) {
   const { user } = useAuth();

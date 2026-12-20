@@ -7,8 +7,8 @@ import { FullLandingPage } from "@/components/landing/full-landing-page";
 import { SiteSchema } from "@/components/seo/site-schema";
 import { features } from "@/config/features";
 import type { PricingCatalog } from "@/lib/api/types";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { publicGet } from "@/lib/server/public-api";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
 
 export const metadata: Metadata = generateMetadata({
   title: "Casting Calls & Brand Collabs in Hyderabad",

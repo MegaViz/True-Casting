@@ -2,7 +2,7 @@
 
 import type React from "react";
 import { forwardRef, useId, useState } from "react";
-import { PasswordStrengthMeter } from "@/components/features/auth/password-strength-meter";
+import { PasswordStrengthMeter } from "@/components/common/auth/password-strength-meter";
 import { Eye, EyeOff } from "@/components/ui/icons";
 import { RequiredMark } from "@/components/ui/label";
 import { cn } from "@/lib/utils";

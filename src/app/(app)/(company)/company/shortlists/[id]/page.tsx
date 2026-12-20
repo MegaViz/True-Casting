@@ -5,13 +5,13 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import { TalentHeader } from "@/components/company/talent-profile-view";
 import {
   PageHeaderActions,
   PageTitle,
   StatCard,
-} from "@/components/shared/page-parts";
-import { ShortlistDetailSkeleton } from "@/components/shared/skeletons";
+} from "@/components/common/page-parts";
+import { ShortlistDetailSkeleton } from "@/components/common/skeletons";
+import { TalentHeader } from "@/components/company/talent-profile-view";
 import { Button } from "@/components/ui/button";
 import {
   ArrowLeft,
@@ -23,9 +23,9 @@ import {
 } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { QueryState } from "@/components/ui/query-state";
-import { useCsvExport, useCurrentSubscription } from "@/lib/api/billing";
-import { useShortlist, useShortlistItem } from "@/lib/api/talent";
 import { formatRelative } from "@/lib/format";
+import { useCsvExport, useCurrentSubscription } from "@/services/billing";
+import { useShortlist, useShortlistItem } from "@/services/talent";
 
 export default function ShortlistPage() {
   const { id } = useParams<{ id: string }>();

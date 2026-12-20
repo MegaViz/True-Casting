@@ -36,7 +36,7 @@ import {
   Video,
 } from "@/components/ui/icons";
 import { TALENT_CATEGORIES } from "@/lib/landing/media";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { getFaqsByCategories } from "@/seed/demo/content/faq-data";
 
 export const metadata: Metadata = generateMetadata({

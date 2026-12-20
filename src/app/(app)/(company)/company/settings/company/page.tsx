@@ -2,16 +2,16 @@
 
 /** Company admins: brand profile, GST billing details, public page and business verification. */
 import Link from "next/link";
+import { HandleEditor } from "@/components/common/handle-editor";
+import { PageHeaderActions, Section } from "@/components/common/page-parts";
 import { CompanyProfileForm } from "@/components/company/company-profile-form";
 import { RepresentativeIdSection } from "@/components/company/representative-id";
-import { HandleEditor } from "@/components/shared/handle-editor";
-import { PageHeaderActions, Section } from "@/components/shared/page-parts";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck } from "@/components/ui/icons";
 import { FormSkeleton } from "@/components/ui/skeleton";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { useMe } from "@/lib/api/account";
-import { useCompany } from "@/lib/api/company";
+import { useMe } from "@/services/account";
+import { useCompany } from "@/services/company";
 
 export default function CompanyProfileSettingsPage() {
   const me = useMe();

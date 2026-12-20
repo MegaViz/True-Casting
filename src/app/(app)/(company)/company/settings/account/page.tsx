@@ -3,7 +3,7 @@
 import {
   AccountSection,
   NotificationSection,
-} from "@/components/shared/account-settings";
+} from "@/components/common/account-settings";
 
 export default function AccountSettingsPage() {
   return (

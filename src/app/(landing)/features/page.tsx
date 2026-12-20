@@ -38,7 +38,7 @@ import {
 } from "@/components/ui/icons";
 import { features } from "@/config/features";
 import { project } from "@/config/project";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { featuresFaqs } from "@/seed/demo/content/features-faq-data";
 
 export const metadata: Metadata = generateMetadata({

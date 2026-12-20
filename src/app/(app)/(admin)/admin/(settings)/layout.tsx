@@ -11,7 +11,7 @@ import {
   type SettingsGroup,
   type SettingsItem,
   SettingsLayout,
-} from "@/components/settings/settings-layout";
+} from "@/components/layout/settings-layout";
 import {
   Bell,
   IndianRupee,

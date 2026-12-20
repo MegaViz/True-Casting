@@ -8,7 +8,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { AdminToolbar } from "@/components/admin/admin-ui";
 import { ReviewTimer } from "@/components/admin/review-timer";
-import { PageTitle } from "@/components/shared/page-parts";
+import { PageTitle } from "@/components/common/page-parts";
 import { DataTable } from "@/components/ui/data-table";
 import {
   Building2,
@@ -21,8 +21,8 @@ import { Input } from "@/components/ui/input";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
-import { useAdminDashboard, useVerificationQueue } from "@/lib/api/admin";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
+import { useDebounce } from "@/hooks/use-debounce";
+import { useUrlState } from "@/hooks/use-url-state";
 import { useCursorPagination, usePaginationState } from "@/lib/api/hooks";
 import type {
   CompanyVerificationQueueItem,
@@ -33,9 +33,9 @@ import type {
   VerificationType,
 } from "@/lib/api/types";
 import { formatDateTime, humanize } from "@/lib/format";
-import { useDebounce } from "@/lib/shared/hooks/use-debounce";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
 import { docLabel, verificationRef } from "@/lib/verification";
+import { useAdminDashboard, useVerificationQueue } from "@/services/admin";
+import { catalogLookups, useCatalog } from "@/services/catalog";
 
 const TYPES = [
   {

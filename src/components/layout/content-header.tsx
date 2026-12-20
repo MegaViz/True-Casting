@@ -4,21 +4,21 @@ import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
-import { useShellConfig } from "@/components/layout/shell-config";
 /**
  * App header: auto-generated breadcrumbs plus right-side page actions.
  * Page actions / custom breadcrumbs are injected from the responsive-layout
  * context, normally set by the PageHeaderActions portal component.
  */
-import { NotificationBell } from "@/components/shared/notification-bell";
+import { NotificationBell } from "@/components/common/notification-bell";
+import { useShellConfig } from "@/components/layout/shell-config";
 import {
   ChevronRight,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
 } from "@/components/ui/icons";
-import { useResponsiveLayout } from "@/lib/shared/contexts/responsive-layout-context";
 import { cn } from "@/lib/utils";
+import { useResponsiveLayout } from "@/providers/responsive-layout-context";
 
 interface ContentHeaderProps {
   className?: string;

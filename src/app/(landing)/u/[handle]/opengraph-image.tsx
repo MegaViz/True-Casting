@@ -1,6 +1,6 @@
 import { project } from "@/config/project";
-import { createSpotlightOgImage, ogSize } from "@/lib/seo/og-image";
 import { isHandleShaped, normalizeHandle } from "@/lib/profile-urls";
+import { createSpotlightOgImage, ogSize } from "@/lib/seo/og-image";
 import { getPublicProfile } from "@/lib/server/public-api";
 
 export const size = ogSize;

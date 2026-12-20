@@ -14,22 +14,22 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { AuthHeader } from "@/components/auth/auth-header";
 import { AuthLayout } from "@/components/auth/auth-layout";
+import { AuthHeader } from "@/components/common/auth/auth-header";
 import { PasswordInput } from "@/components/features/auth/password-input";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Shield, ShieldCheck } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { authRequests } from "@/lib/api/auth";
 import { errorMessage as apiErrorMessage, hasCode } from "@/lib/api/errors";
 import { readResetToken } from "@/lib/auth/reset-token";
-import { showToast } from "@/lib/shared/toast/toast-api";
 import {
   buildPasswordSchema,
   PASSWORDS_MATCH_ERROR,
   passwordsMatch,
-} from "@/lib/shared/utils/password-strength";
+} from "@/lib/password-strength";
+import { showToast } from "@/lib/toast/toast-api";
+import { authRequests } from "@/services/auth";
 
 // Form validation schema
 const resetPasswordSchema = z

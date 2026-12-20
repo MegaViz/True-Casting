@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { BrandLogo } from "@/components/shared/brand-logo";
+import { BrandLogo } from "@/components/common/brand-logo";
 import { project } from "@/config/project";
 import { cn } from "@/lib/utils";
 

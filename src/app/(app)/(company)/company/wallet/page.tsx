@@ -4,13 +4,13 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { WalletNav } from "@/components/company/wallet-nav";
 import {
   PageHeaderActions,
   PageTitle,
   Section,
   StatCard,
-} from "@/components/shared/page-parts";
+} from "@/components/common/page-parts";
+import { WalletNav } from "@/components/company/wallet-nav";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DataTable } from "@/components/ui/data-table";
@@ -24,6 +24,11 @@ import {
 } from "@/components/ui/icons";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill } from "@/components/ui/status-badge";
+import { hasCode } from "@/lib/api/errors";
+import type { LedgerEntry, LedgerReason } from "@/lib/api/types";
+import { downloadCsv } from "@/lib/csv";
+import { formatDate, formatDateTime, formatPaise } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import {
   ledgerToCsv,
   useBillingCatalog,
@@ -31,12 +36,7 @@ import {
   useCurrentSubscription,
   useLedger,
   useWallet,
-} from "@/lib/api/billing";
-import { hasCode } from "@/lib/api/errors";
-import type { LedgerEntry, LedgerReason } from "@/lib/api/types";
-import { downloadCsv } from "@/lib/csv";
-import { formatDate, formatDateTime, formatPaise } from "@/lib/format";
-import { cn } from "@/lib/utils";
+} from "@/services/billing";
 
 const REASONS: Record<LedgerReason, string> = {
   SIGNUP_GRANT: "Sign-up credits",

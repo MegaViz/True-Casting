@@ -14,16 +14,15 @@ import {
   EnvironmentBadge,
   GlobalSearch,
 } from "@/components/admin/admin-header-tools";
+import {
+  MaintenanceBanner,
+  SessionErrorScreen,
+} from "@/components/common/account-screens";
 import { MainLayout } from "@/components/layout/main-layout";
 import type {
   ShellConfig,
   ShellNavItem,
 } from "@/components/layout/shell-config";
-import { RealtimeProvider } from "@/components/realtime/realtime-provider";
-import {
-  MaintenanceBanner,
-  SessionErrorScreen,
-} from "@/components/shared/account-screens";
 import {
   BadgeCheck,
   BarChart3,
@@ -38,14 +37,15 @@ import {
   Users,
 } from "@/components/ui/icons";
 import { WorkspaceLoader } from "@/components/ui/workspace-loader";
-import { useAdminDashboard, useStaffPermissions } from "@/lib/api/admin";
 import { hasCode } from "@/lib/api/errors";
-import { useSupportInbox } from "@/lib/api/support";
 import type { Permission } from "@/lib/api/types";
 import { isStaffMember, MFA_SETUP, STAFF_SIGN_IN } from "@/lib/auth/routes";
 import { useAuth } from "@/lib/auth-context";
 import { allowed } from "@/lib/permissions";
 import { useIdleTimeout } from "@/lib/shared/hooks/use-idle-timeout";
+import { RealtimeProvider } from "@/providers/realtime-provider";
+import { useAdminDashboard, useStaffPermissions } from "@/services/admin";
+import { useSupportInbox } from "@/services/support";
 
 const IDLE_MS = 30 * 60 * 1000;
 

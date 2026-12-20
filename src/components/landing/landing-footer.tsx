@@ -10,9 +10,9 @@ import Link from "next/link";
  * - Sticky bottom FooterWordmark sign-off
  */
 import type { ComponentProps } from "react";
+import { BrandLogo } from "@/components/common/brand-logo";
 import { FooterWordmark } from "@/components/landing/footer-wordmark";
 import { StoreBadges } from "@/components/landing/marketing-kit";
-import { BrandLogo } from "@/components/shared/brand-logo";
 import {
   GithubSocial,
   InstagramSocial,

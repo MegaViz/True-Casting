@@ -3,7 +3,7 @@ import { InvitationsSection } from "@/components/talent/invitations-section";
 
 const mutateAsync = jest.fn().mockResolvedValue({});
 jest.mock("next/navigation", () => ({ useRouter: () => ({}) }));
-jest.mock("@/lib/api/invitations", () => ({
+jest.mock("@/services/invitations", () => ({
   useInvitationAction: () => ({ mutateAsync }),
   useMyInvitations: () => ({
     items: [

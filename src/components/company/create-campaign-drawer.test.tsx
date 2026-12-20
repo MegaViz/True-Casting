@@ -48,7 +48,7 @@ const submitMutate = jest.fn(async (id: string) => ({
   applyBy: "2099-12-31",
 }));
 
-jest.mock("@/lib/api/catalog", () => ({
+jest.mock("@/services/catalog", () => ({
   useCatalog: () => ({
     data: {
       categories: [
@@ -71,13 +71,13 @@ jest.mock("@/lib/api/catalog", () => ({
   }),
 }));
 
-jest.mock("@/lib/api/listings", () => ({
+jest.mock("@/services/listings", () => ({
   useCreateListing: () => ({ mutateAsync: createMutate, isPending: false }),
   usePatchListingById: () => ({ mutateAsync: patchMutate, isPending: false }),
   useSubmitListingById: () => ({ mutateAsync: submitMutate, isPending: false }),
 }));
 
-jest.mock("@/lib/shared/toast/toast-api", () => ({
+jest.mock("@/lib/toast/toast-api", () => ({
   showSuccessToast: jest.fn(),
 }));
 

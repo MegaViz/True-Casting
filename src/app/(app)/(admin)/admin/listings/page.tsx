@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { Suspense, useMemo } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { AdminToolbar } from "@/components/admin/admin-ui";
-import { PageTitle } from "@/components/shared/page-parts";
+import { PageTitle } from "@/components/common/page-parts";
 import { DataTable } from "@/components/ui/data-table";
 import {
   Ban,
@@ -21,7 +21,7 @@ import {
 import { OptionSelect } from "@/components/ui/select";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
-import { useAdminListings } from "@/lib/api/admin";
+import { useUrlState } from "@/hooks/use-url-state";
 import { useCursorPagination, usePaginationState } from "@/lib/api/hooks";
 import type {
   AdminListingRow,
@@ -29,7 +29,7 @@ import type {
   ListingType,
 } from "@/lib/api/types";
 import { formatDateTime, formatRelative } from "@/lib/format";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
+import { useAdminListings } from "@/services/admin";
 
 const STATUSES = [
   {

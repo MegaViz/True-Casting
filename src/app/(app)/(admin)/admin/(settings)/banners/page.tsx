@@ -1,11 +1,11 @@
 "use client";
 
-import { length, url } from "@truecasting/validation";
 /**
  * Banners (Admin): image, placement, audience, locales, schedule and order,
  * with placement filter, pagination, and right-aligned actions.
  */
 import type { ColumnDef } from "@tanstack/react-table";
+import { length, url } from "@truecasting/validation";
 import { useId, useMemo, useState } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { AdminToolbar } from "@/components/admin/admin-ui";
@@ -13,7 +13,7 @@ import {
   Field,
   PageHeaderActions,
   PageTitle,
-} from "@/components/shared/page-parts";
+} from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DataTable } from "@/components/ui/data-table";
@@ -41,9 +41,7 @@ import { MultiSelect } from "@/components/ui/multi-select";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill } from "@/components/ui/status-badge";
 import { Switch } from "@/components/ui/switch";
-import { viewDocument } from "@/lib/api/admin";
 import { errorMessage, isApiError } from "@/lib/api/errors";
-import { useBannerCrud, useBanners } from "@/lib/api/platform";
 import type {
   BannerInput,
   BannerPlacement,
@@ -53,6 +51,8 @@ import type {
 } from "@/lib/api/types";
 import { formatDateTime, humanize } from "@/lib/format";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
+import { viewDocument } from "@/services/admin";
+import { useBannerCrud, useBanners } from "@/services/platform";
 
 const PLACEMENTS: BannerPlacement[] = [
   "TALENT_HOME",

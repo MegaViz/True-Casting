@@ -9,26 +9,26 @@
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AuthHeader } from "@/components/auth/auth-header";
-import { OnboardingLayout } from "@/components/auth/onboarding-layout";
+import { MaintenanceBanner } from "@/components/common/account-screens";
+import { AuthHeader } from "@/components/common/auth/auth-header";
+import { OnboardingLayout } from "@/components/common/auth/onboarding-layout";
 import {
   BusinessProofStep,
   CompanyDetailsStep,
-} from "@/components/company/company-setup-steps";
+} from "@/components/common/onboarding/company-setup-steps";
 import {
   CompanyPreferencesStep,
   CompanyWorkStep,
-} from "@/components/company/company-work-steps";
-import { MaintenanceBanner } from "@/components/shared/account-screens";
-import { Section } from "@/components/shared/page-parts";
-import { SignOutConfirmDialog } from "@/components/shared/sign-out-confirm-dialog";
+} from "@/components/common/onboarding/company-work-steps";
+import { Section } from "@/components/common/page-parts";
+import { SignOutConfirmDialog } from "@/components/common/sign-out-confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { FormSkeleton } from "@/components/ui/skeleton";
-import { useOnboarding } from "@/lib/api/account";
-import { useCompany } from "@/lib/api/company";
 import { MEMBER_SIGN_IN } from "@/lib/auth/routes";
 import { useAuth } from "@/lib/auth-context";
+import { useOnboarding } from "@/services/account";
+import { useCompany } from "@/services/company";
 
 type StepId = "company" | "work" | "preferences" | "verification";
 

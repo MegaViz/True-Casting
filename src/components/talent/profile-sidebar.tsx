@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SocialPlatformIcon } from "@/components/shared/social-icon";
+import { SocialPlatformIcon } from "@/components/common/social-icon";
 import type { ProfileEditSection } from "@/components/talent/profile-inline-editor";
 import { Button } from "@/components/ui/button";
 import {

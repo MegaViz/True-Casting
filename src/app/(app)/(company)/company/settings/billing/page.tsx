@@ -2,18 +2,18 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { PageTitle, Section } from "@/components/common/page-parts";
+import { ProfilePageSkeleton } from "@/components/common/skeletons";
 import {
   BillingDetailsFields,
   useBillingState,
 } from "@/components/company/billing-details";
-import { PageTitle, Section } from "@/components/shared/page-parts";
-import { ProfilePageSkeleton } from "@/components/shared/skeletons";
 import { Button } from "@/components/ui/button";
 import { Receipt } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { useCompany, useUpdateCompany } from "@/lib/api/company";
 import { errorMessage } from "@/lib/api/errors";
+import { useCompany, useUpdateCompany } from "@/services/company";
 
 export default function CompanyBillingSettingsPage() {
   const company = useCompany();

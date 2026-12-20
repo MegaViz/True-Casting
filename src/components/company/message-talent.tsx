@@ -2,7 +2,7 @@
 
 /** Start a conversation with a talent about one of the company's live listings. */
 import { useId, useState } from "react";
-import { UnlockChatDialog } from "@/components/company/unlock-chat-dialog";
+import { UnlockChatDialog } from "@/components/common/chat/unlock-chat-dialog";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { OptionSelect } from "@/components/ui/select";
-import { useMyListings } from "@/lib/api/listings";
+import { useMyListings } from "@/services/listings";
 
 export function LiveListingSelect({
   id,

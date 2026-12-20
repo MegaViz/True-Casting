@@ -3,7 +3,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { VerifiedTick } from "@/components/shared/verified-tick";
+import { VerifiedTick } from "@/components/common/verified-tick";
 import type { ProfileEditSection } from "@/components/talent/profile-inline-editor";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,7 +23,7 @@ import { NameAvatar } from "@/components/ui/name-avatar";
 import { StatusBadge } from "@/components/ui/status-badge";
 import type { OwnTalentProfile } from "@/lib/api/types";
 import { profilePath, profileUrl } from "@/lib/profile-urls";
-import { showErrorToast, showSuccessToast } from "@/lib/shared/toast/toast-api";
+import { showErrorToast, showSuccessToast } from "@/lib/toast/toast-api";
 import { cn } from "@/lib/utils";
 
 interface ProfileHeroProps {

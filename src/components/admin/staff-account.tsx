@@ -5,25 +5,25 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
 import { DirtyActionBar } from "@/components/admin/admin-ui";
-import { useReauth } from "@/components/auth/reauth-dialog";
-import { Field, Section } from "@/components/shared/page-parts";
-import { CompactListSkeleton } from "@/components/shared/skeletons";
+import { useReauth } from "@/components/common/auth/reauth-dialog";
+import { Field, Section } from "@/components/common/page-parts";
+import { CompactListSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { LogOut } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill } from "@/components/ui/status-badge";
+import { errorMessage } from "@/lib/api/errors";
+import { STAFF_SIGN_IN } from "@/lib/auth/routes";
+import { useAuth } from "@/lib/auth-context";
+import { formatDate, formatRelative, humanize } from "@/lib/format";
 import {
   useChangePassword,
   useRevokeSession,
   useSessions,
   useUpdateMe,
-} from "@/lib/api/account";
-import { errorMessage } from "@/lib/api/errors";
-import { STAFF_SIGN_IN } from "@/lib/auth/routes";
-import { useAuth } from "@/lib/auth-context";
-import { formatDate, formatRelative, humanize } from "@/lib/format";
+} from "@/services/account";
 
 export function StaffProfileSection() {
   const id = useId();

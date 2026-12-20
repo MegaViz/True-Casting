@@ -8,7 +8,6 @@
 import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FileUp, Loader2, X } from "@/components/ui/icons";
-import { useAppConfig } from "@/lib/api/catalog";
 import type { MediaKind, MediaView } from "@/lib/api/types";
 import { formatBytes } from "@/lib/format";
 import {
@@ -18,6 +17,7 @@ import {
   validateFile,
 } from "@/lib/upload/uploader";
 import { cn } from "@/lib/utils";
+import { useAppConfig } from "@/services/catalog";
 
 interface Item {
   key: string;

@@ -14,7 +14,7 @@ import {
   type SubsystemItem,
   summarizeDeliveries,
 } from "@/components/admin/system/system-helpers";
-import { PageTitle, Section } from "@/components/shared/page-parts";
+import { PageTitle, Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import {
@@ -40,9 +40,9 @@ import {
 import { Input } from "@/components/ui/input";
 import { Pill } from "@/components/ui/status-badge";
 import { TablePagination } from "@/components/ui/table-pagination";
-import type { SystemHealth } from "@/lib/api/platform";
 import { formatPaise, formatRelative, humanize } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import type { SystemHealth } from "@/services/platform";
 
 export type SystemTab = "overview" | "errors" | "queues";
 

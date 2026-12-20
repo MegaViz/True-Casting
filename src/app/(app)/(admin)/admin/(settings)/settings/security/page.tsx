@@ -4,7 +4,7 @@ import {
   StaffDevicesSection,
   StaffPasswordSection,
 } from "@/components/admin/staff-account";
-import { SecuritySettings } from "@/components/shared/security-settings";
+import { SecuritySettings } from "@/components/common/security-settings";
 
 export default function StaffSecurityPage() {
   return (

@@ -19,15 +19,16 @@ const CampaignDetailDrawer = dynamic(
     ),
   { ssr: false },
 );
-import { PageTitle } from "@/components/shared/page-parts";
-import { FeedListSkeleton } from "@/components/shared/skeletons";
-import { SlateStatCard } from "@/components/shared/slate-stat-card";
+
+import { PageTitle } from "@/components/common/page-parts";
+import { FeedListSkeleton } from "@/components/common/skeletons";
+import { SlateStatCard } from "@/components/common/slate-stat-card";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Plus } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/ui/query-state";
-import { useMyListings } from "@/lib/api/listings";
 import { cn } from "@/lib/utils";
+import { useMyListings } from "@/services/listings";
 
 type CampaignTab =
   | "ALL"

@@ -4,14 +4,14 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
+import { PageHeaderActions, PageTitle } from "@/components/common/page-parts";
+import { ListingDetailSkeleton } from "@/components/common/skeletons";
 import { ListingEditor } from "@/components/company/listing-editor";
-import { PageHeaderActions, PageTitle } from "@/components/shared/page-parts";
-import { ListingDetailSkeleton } from "@/components/shared/skeletons";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, Eye } from "@/components/ui/icons";
 import { QueryState } from "@/components/ui/query-state";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { useListing } from "@/lib/api/listings";
+import { useListing } from "@/services/listings";
 
 export default function EditListingPage() {
   const { id } = useParams<{ id: string }>();

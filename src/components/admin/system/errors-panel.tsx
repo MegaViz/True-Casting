@@ -5,7 +5,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useState } from "react";
 import { AdminToolbar } from "@/components/admin/admin-ui";
-import { DefinitionList } from "@/components/shared/page-parts";
+import { DefinitionList } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/data-table";
 import {
@@ -19,13 +19,13 @@ import { OptionSelect } from "@/components/ui/select";
 import { Pill } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
 import { useCursorPagination, usePaginationState } from "@/lib/api/hooks";
+import { formatDateTime, formatRelative } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import {
   type SystemErrorRow,
   useResolveSystemError,
   useSystemErrors,
-} from "@/lib/api/system-ops";
-import { formatDateTime, formatRelative } from "@/lib/format";
-import { cn } from "@/lib/utils";
+} from "@/services/system-ops";
 
 export function ErrorsPanel() {
   const [status, setStatus] = useState<"open" | "resolved">("open");

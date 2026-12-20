@@ -15,7 +15,7 @@ import { ProductScreen } from "@/components/landing/product-mockups";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { Bell, Globe, Smartphone, Video } from "@/components/ui/icons";
 import { project } from "@/config/project";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 
 export const metadata: Metadata = generateMetadata({
   title: "Get the App for Casting Calls & Brand Collabs",

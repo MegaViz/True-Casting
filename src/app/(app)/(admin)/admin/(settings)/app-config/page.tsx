@@ -8,16 +8,16 @@ import { email, length, pattern } from "@truecasting/validation";
 import { useEffect, useId, useMemo, useState } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { DirtyActionBar } from "@/components/admin/admin-ui";
-import { Field, PageTitle, Section } from "@/components/shared/page-parts";
+import { Field, PageTitle, Section } from "@/components/common/page-parts";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Input } from "@/components/ui/input";
 import { QueryState } from "@/components/ui/query-state";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { useAppConfig } from "@/lib/api/catalog";
-import { useAdminAppConfig, useSaveAppConfig } from "@/lib/api/platform";
 import type { FeatureFlags } from "@/lib/api/types";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
+import { useAppConfig } from "@/services/catalog";
+import { useAdminAppConfig, useSaveAppConfig } from "@/services/platform";
 
 const FLAGS: { key: keyof FeatureFlags; label: string; hint: string }[] = [
   {

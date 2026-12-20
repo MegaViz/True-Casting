@@ -4,25 +4,25 @@ import { email as emailRule, pattern } from "@truecasting/validation";
 /** Staff contact details (phone, work email with confirmation code) and email alert switches. */
 import { useEffect, useId, useState } from "react";
 import { DirtyActionBar } from "@/components/admin/admin-ui";
-import { useReauth } from "@/components/auth/reauth-dialog";
-import { Field, Section } from "@/components/shared/page-parts";
+import { useReauth } from "@/components/common/auth/reauth-dialog";
+import { Field, Section } from "@/components/common/page-parts";
 import { Input } from "@/components/ui/input";
 import { QueryState } from "@/components/ui/query-state";
 import { FormSkeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
+import { errorMessage } from "@/lib/api/errors";
+import type { NotificationCategory } from "@/lib/api/types";
+import { useFieldErrors } from "@/lib/validation/use-field-errors";
 import {
   useNotificationPreferences,
   useSaveNotificationPreferences,
-} from "@/lib/api/account";
+} from "@/services/account";
 import {
   useConfirmStaffEmail,
   useStaffProfile,
   useStartStaffEmail,
   useUpdateStaffPhone,
-} from "@/lib/api/admin";
-import { errorMessage } from "@/lib/api/errors";
-import type { NotificationCategory } from "@/lib/api/types";
-import { useFieldErrors } from "@/lib/validation/use-field-errors";
+} from "@/services/admin";
 
 const STAFF_ALERTS: { category: NotificationCategory; label: string }[] = [
   { category: "STAFF_VERIFICATION", label: "Verifications waiting for review" },

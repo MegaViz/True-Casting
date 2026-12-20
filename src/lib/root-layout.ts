@@ -10,7 +10,7 @@ import {
   Plus_Jakarta_Sans,
 } from "next/font/google";
 import { project } from "@/config/project";
-import { defaultSocialImage } from "@/lib/shared/seo/metadata-generator";
+import { defaultSocialImage } from "@/lib/seo/metadata-generator";
 import { getRequiredSiteUrl } from "@/lib/site-config";
 
 // Spotlight type system. Each family is exposed as a CSS variable consumed by

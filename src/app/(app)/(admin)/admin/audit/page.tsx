@@ -11,7 +11,7 @@ import Link from "next/link";
 import { Suspense, useMemo, useState } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { AdminToolbar } from "@/components/admin/admin-ui";
-import { PageTitle } from "@/components/shared/page-parts";
+import { PageTitle } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/data-table";
 import { DateRangePicker } from "@/components/ui/date-picker";
@@ -20,24 +20,24 @@ import { Input } from "@/components/ui/input";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
-import { EXPORT_LIMIT, fetchAllPages, useTeam } from "@/lib/api/admin";
+import { useUrlState } from "@/hooks/use-url-state";
 import {
   compactQuery,
   useCursorPagination,
   usePaginationState,
 } from "@/lib/api/hooks";
+import type { AuditLogRow, AuthEventRow } from "@/lib/api/types";
+import { changedKeys } from "@/lib/audit";
+import { downloadCsv, toCsv } from "@/lib/csv";
+import { formatDateTime, humanize, todayIst } from "@/lib/format";
+import { EXPORT_LIMIT, fetchAllPages, useTeam } from "@/services/admin";
 import {
   type AuditFilters,
   type PlatformEvent,
   useAuditLogs,
   useAuthEvents,
   usePlatformEvents,
-} from "@/lib/api/platform";
-import type { AuditLogRow, AuthEventRow } from "@/lib/api/types";
-import { changedKeys } from "@/lib/audit";
-import { downloadCsv, toCsv } from "@/lib/csv";
-import { formatDateTime, humanize, todayIst } from "@/lib/format";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
+} from "@/services/platform";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 const PARAMS = [

@@ -3,17 +3,17 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import { ApprovalNotice } from "@/components/shared/approval-notice";
-import { ListingView } from "@/components/shared/listing-view";
-import { PageHeaderActions, PageTitle } from "@/components/shared/page-parts";
-import { ReportDialog } from "@/components/shared/report-dialog";
-import { ListingDetailSkeleton } from "@/components/shared/skeletons";
+import { ApprovalNotice } from "@/components/common/approval-notice";
+import { ListingView } from "@/components/common/listing-view";
+import { PageHeaderActions, PageTitle } from "@/components/common/page-parts";
+import { ReportDialog } from "@/components/common/report-dialog";
+import { ListingDetailSkeleton } from "@/components/common/skeletons";
 import { ApplyForm } from "@/components/talent/apply-form";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Flag } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/ui/query-state";
-import { useListingDetail, useTalentMe } from "@/lib/api/talent-me";
 import { formatPaise } from "@/lib/format";
+import { useListingDetail, useTalentMe } from "@/services/talent-me";
 
 export default function MemberListingPage() {
   const { id } = useParams<{ id: string }>();

@@ -7,6 +7,8 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useState } from "react";
+import { PageTitle, Section } from "@/components/common/page-parts";
+import { BuyCreditsSkeleton } from "@/components/common/skeletons";
 import {
   BillingDetailsFields,
   openCheckout,
@@ -14,21 +16,19 @@ import {
   useBillingState,
 } from "@/components/company/billing-details";
 import { WalletNav } from "@/components/company/wallet-nav";
-import { PageTitle, Section } from "@/components/shared/page-parts";
-import { BuyCreditsSkeleton } from "@/components/shared/skeletons";
 import { Button } from "@/components/ui/button";
 import { Check, Coins, Sparkles } from "@/components/ui/icons";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
+import { errorMessage } from "@/lib/api/errors";
+import { formatPaise, humanize } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import {
   useBillingCatalog,
   useCreateOrder,
   useOrder,
   useSubscribe,
-} from "@/lib/api/billing";
-import { errorMessage } from "@/lib/api/errors";
-import { formatPaise, humanize } from "@/lib/format";
-import { cn } from "@/lib/utils";
+} from "@/services/billing";
 
 export default function BuyPage() {
   const catalog = useBillingCatalog();

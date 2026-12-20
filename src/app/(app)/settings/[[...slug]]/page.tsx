@@ -9,7 +9,7 @@ import type { Route } from "next";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { WorkspaceLoader } from "@/components/ui/workspace-loader";
-import { MEMBER_SIGN_IN, homeFor, isStaffMember } from "@/lib/auth/routes";
+import { homeFor, isStaffMember, MEMBER_SIGN_IN } from "@/lib/auth/routes";
 import { useAuth } from "@/lib/auth-context";
 
 export default function SettingsRedirect() {

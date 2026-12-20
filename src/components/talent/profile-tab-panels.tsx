@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { SocialPlatformIcon } from "@/components/shared/social-icon";
+import { SocialPlatformIcon } from "@/components/common/social-icon";
 import type { ProfileEditSection } from "@/components/talent/profile-inline-editor";
 import type { ProfileMode } from "@/components/talent/profile-sidebar";
 import { Button } from "@/components/ui/button";
@@ -38,7 +38,6 @@ import {
 import { MediaGallery } from "@/components/ui/media-viewer";
 import { Pill } from "@/components/ui/status-badge";
 import { Switch } from "@/components/ui/switch";
-import type { catalogLookups } from "@/lib/api/catalog";
 import type {
   DeliverableKind,
   MediaView,
@@ -50,6 +49,7 @@ import { RATE_CARD_FORM } from "@/lib/rate-card";
 import { safeHref } from "@/lib/safe-href";
 import { socialProfileUrl } from "@/lib/talent-display";
 import { cn } from "@/lib/utils";
+import type { catalogLookups } from "@/services/catalog";
 
 interface SharedPanelProps {
   profile: OwnTalentProfile;

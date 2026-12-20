@@ -2,10 +2,10 @@
 
 /** Small building blocks shared by the insight views. */
 import { type ReactNode, useEffect, useState } from "react";
-import { Section } from "@/components/shared/page-parts";
+import { Section } from "@/components/common/page-parts";
 import { TablePagination } from "@/components/ui/table-pagination";
-import type { CohortRow, FunnelStep } from "@/lib/api/platform";
 import { formatDate, humanize } from "@/lib/format";
+import type { CohortRow, FunnelStep } from "@/services/platform";
 
 export const count = (value: number) => value.toLocaleString("en-IN");
 export const percent = (value: number | null | undefined) =>

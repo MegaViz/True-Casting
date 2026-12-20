@@ -5,17 +5,17 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { Route } from "next";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Section } from "@/components/shared/page-parts";
+import { Section } from "@/components/common/page-parts";
 import { DataTable } from "@/components/ui/data-table";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill } from "@/components/ui/status-badge";
 import { useCursorPagination, usePaginationState } from "@/lib/api/hooks";
+import { formatDateTime, humanize } from "@/lib/format";
 import {
   ACTIVITY_KINDS,
   type MemberActivity,
   useMemberActivity,
-} from "@/lib/api/platform";
-import { formatDateTime, humanize } from "@/lib/format";
+} from "@/services/platform";
 
 export function MemberActivityLog({ memberId }: { memberId: string }) {
   const [kind, setKind] = useState("");

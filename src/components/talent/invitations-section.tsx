@@ -5,18 +5,18 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Section } from "@/components/shared/page-parts";
+import { Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { Pill } from "@/components/ui/status-badge";
 import { errorMessage } from "@/lib/api/errors";
+import { formatDate } from "@/lib/format";
 import {
   type MyInvitation,
   useInvitationAction,
   useMyInvitations,
-} from "@/lib/api/invitations";
-import { formatDate } from "@/lib/format";
+} from "@/services/invitations";
 
 function InvitationRow({ invitation }: { invitation: MyInvitation }) {
   const router = useRouter();

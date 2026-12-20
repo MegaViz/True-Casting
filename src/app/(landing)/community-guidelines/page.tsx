@@ -5,7 +5,7 @@
 import type { Metadata } from "next";
 import { LegalLayout } from "@/components/landing/legal-layout";
 import { project } from "@/config/project";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 
 export const metadata: Metadata = generateMetadata({
   title: "Community Guidelines for Talent & Companies",

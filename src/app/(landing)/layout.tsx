@@ -3,13 +3,13 @@
  */
 import "@/app/globals.css";
 import "./landing.css";
-import { RootProviders } from "@/components/providers/root-providers";
+import { LandingShell } from "@/components/landing/landing-shell";
 import {
   fontClassNames,
   metadata as rootMetadata,
   viewport as rootViewport,
 } from "@/lib/root-layout";
-import { LandingShell } from "@/components/landing/landing-shell";
+import { RootProviders } from "@/providers/root-providers";
 
 export const metadata = rootMetadata;
 export const viewport = rootViewport;

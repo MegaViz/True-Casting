@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { FeedListSkeleton } from "@/components/shared/skeletons";
-import { SlateStatCard } from "@/components/shared/slate-stat-card";
+import { FeedListSkeleton } from "@/components/common/skeletons";
+import { SlateStatCard } from "@/components/common/slate-stat-card";
 import { ApplicationDetailDrawer } from "@/components/talent/application-detail-drawer";
 import { OpportunityCard } from "@/components/talent/opportunity-card";
 import { OpportunityDrawer } from "@/components/talent/opportunity-drawer";
@@ -18,16 +18,16 @@ import {
 } from "@/components/ui/icons";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { useThreads } from "@/lib/api/chat";
+import { formatRelative, greeting, humanize } from "@/lib/format";
+import { pendingCompletenessItems } from "@/lib/talent-completeness";
+import { useThreads } from "@/services/chat";
 import {
   useFeed,
   useFeedSummary,
   useMyApplications,
   useTalentMe,
   useTalentStats,
-} from "@/lib/api/talent-me";
-import { formatRelative, greeting, humanize } from "@/lib/format";
-import { pendingCompletenessItems } from "@/lib/talent-completeness";
+} from "@/services/talent-me";
 
 function TopMatchRing({ percent }: { percent: number }) {
   const clamped = Math.max(0, Math.min(100, percent));

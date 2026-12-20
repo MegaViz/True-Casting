@@ -4,12 +4,12 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { WalletNav } from "@/components/company/wallet-nav";
 import {
   PageHeaderActions,
   PageTitle,
   StatCard,
-} from "@/components/shared/page-parts";
+} from "@/components/common/page-parts";
+import { WalletNav } from "@/components/company/wallet-nav";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/data-table";
 import {
@@ -20,11 +20,11 @@ import {
   Receipt,
 } from "@/components/ui/icons";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { invoiceDownloadUrl, useOrders } from "@/lib/api/billing";
 import { errorMessage } from "@/lib/api/errors";
 import type { Order } from "@/lib/api/types";
 import { formatDateTime, formatPaise, humanize } from "@/lib/format";
-import { showErrorToast } from "@/lib/shared/toast/toast-api";
+import { showErrorToast } from "@/lib/toast/toast-api";
+import { invoiceDownloadUrl, useOrders } from "@/services/billing";
 
 function InvoiceButton({ invoiceId }: { invoiceId: string }) {
   const [busy, setBusy] = useState(false);

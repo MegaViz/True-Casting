@@ -8,17 +8,17 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { useId, useMemo, useState } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { AdminToolbar, DirtyActionBar } from "@/components/admin/admin-ui";
-import { useReauth } from "@/components/auth/reauth-dialog";
+import { useReauth } from "@/components/common/auth/reauth-dialog";
 import {
   Field,
   PageTitle,
   Section,
   StatCard,
-} from "@/components/shared/page-parts";
+} from "@/components/common/page-parts";
 import {
   RolesSkeleton,
   TeamAccountsSkeleton,
-} from "@/components/shared/skeletons";
+} from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DataTable } from "@/components/ui/data-table";
@@ -38,6 +38,11 @@ import { Spinner } from "@/components/ui/spinners";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
 import { Switch } from "@/components/ui/switch";
 import { TabBar } from "@/components/ui/tab-bar";
+import { errorMessage } from "@/lib/api/errors";
+import type { AdminSection, StaffMember, StaffRoleRow } from "@/lib/api/types";
+import { useAuth } from "@/lib/auth-context";
+import { formatDate, formatRelative } from "@/lib/format";
+import { emailFieldError } from "@/lib/utils";
 import {
   useResetMfa,
   useSecurityPolicy,
@@ -46,12 +51,7 @@ import {
   useStaffRoles,
   useTeam,
   useTeamActions,
-} from "@/lib/api/admin";
-import { errorMessage } from "@/lib/api/errors";
-import type { AdminSection, StaffMember, StaffRoleRow } from "@/lib/api/types";
-import { useAuth } from "@/lib/auth-context";
-import { formatDate, formatRelative } from "@/lib/format";
-import { emailFieldError } from "@/lib/utils";
+} from "@/services/admin";
 
 const SECTIONS: { value: AdminSection; label: string }[] = [
   { value: "dashboard", label: "Dashboard" },

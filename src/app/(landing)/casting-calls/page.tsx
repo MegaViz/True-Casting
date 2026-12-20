@@ -25,7 +25,7 @@ import { FAQSchema } from "@/components/seo/faq-schema";
 import { JsonLd } from "@/components/seo/json-ld";
 import { ArrowRight, Coins, Filter, Video } from "@/components/ui/icons";
 import { project } from "@/config/project";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { getRequiredSiteUrl } from "@/lib/site-config";
 import { getFaqsByTag } from "@/seed/demo/content/faq-data";
 

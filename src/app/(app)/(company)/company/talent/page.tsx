@@ -18,10 +18,11 @@ const TalentProfileDrawer = dynamic(
     ),
   { ssr: false },
 );
-import { Field, PageTitle, Section } from "@/components/shared/page-parts";
-import { TalentSearchGridSkeleton } from "@/components/shared/skeletons";
-import { useStateFilter } from "@/components/shared/state-city-fields";
-import { VerifiedTick } from "@/components/shared/verified-tick";
+
+import { Field, PageTitle, Section } from "@/components/common/page-parts";
+import { TalentSearchGridSkeleton } from "@/components/common/skeletons";
+import { useStateFilter } from "@/components/common/state-city-fields";
+import { VerifiedTick } from "@/components/common/verified-tick";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Combobox } from "@/components/ui/combobox";
@@ -40,9 +41,8 @@ import { NameAvatar } from "@/components/ui/name-avatar";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill } from "@/components/ui/status-badge";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import { useCompany } from "@/lib/api/company";
-import { useTalentSearch } from "@/lib/api/talent";
+import { useDebounce } from "@/hooks/use-debounce";
+import { useUrlState } from "@/hooks/use-url-state";
 import type { TalentSearchFilters } from "@/lib/api/types";
 import { bucketOf, ENGAGEMENT_BUCKETS } from "@/lib/filter-buckets";
 import {
@@ -51,9 +51,10 @@ import {
   humanize,
   rupeesToPaise,
 } from "@/lib/format";
-import { useDebounce } from "@/lib/shared/hooks/use-debounce";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
 import { cn } from "@/lib/utils";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import { useCompany } from "@/services/company";
+import { useTalentSearch } from "@/services/talent";
 
 const KEYS = [
   "q",

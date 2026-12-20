@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { PageTitle } from "@/components/shared/page-parts";
-import { ApplicationsListSkeleton } from "@/components/shared/skeletons";
-import { SlateStatCard } from "@/components/shared/slate-stat-card";
+import { PageTitle } from "@/components/common/page-parts";
+import { ApplicationsListSkeleton } from "@/components/common/skeletons";
+import { SlateStatCard } from "@/components/common/slate-stat-card";
 import { ApplicationDetailDrawer } from "@/components/talent/application-detail-drawer";
 import { InvitationsSection } from "@/components/talent/invitations-section";
 import { OpportunityDrawer } from "@/components/talent/opportunity-drawer";
@@ -14,9 +14,9 @@ import { ArrowRight } from "@/components/ui/icons";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
-import { useMyApplications } from "@/lib/api/talent-me";
 import { formatDate, formatPaise, formatRelative } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { useMyApplications } from "@/services/talent-me";
 
 type FilterTab = "ALL" | "ACTIVE" | "SHORTLISTED" | "SELECTED" | "CLOSED";
 

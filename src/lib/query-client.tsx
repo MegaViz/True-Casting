@@ -19,8 +19,8 @@ import {
   showErrorToast,
   showSuccessToast,
   showWarningToast,
-} from "@/lib/shared/toast/toast-api";
-import "@/lib/shared/toast/mutation-meta";
+} from "@/lib/toast/toast-api";
+import "@/lib/toast/mutation-meta";
 
 const FallbackDevtools = () => null;
 

@@ -11,8 +11,8 @@ import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import * as React from "react";
-import { BrandLogo } from "@/components/shared/brand-logo";
-import { RouteTransition } from "@/components/shared/page-transition";
+import { BrandLogo } from "@/components/common/brand-logo";
+import { RouteTransition } from "@/components/common/page-transition";
 import {
   ArrowLeft,
   ChevronLeft,

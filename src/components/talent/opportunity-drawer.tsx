@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ApprovalNotice } from "@/components/shared/approval-notice";
-import { ReportDialog } from "@/components/shared/report-dialog";
-import { ListingDetailSkeleton } from "@/components/shared/skeletons";
-import { VerifiedTick } from "@/components/shared/verified-tick";
+import { ApprovalNotice } from "@/components/common/approval-notice";
+import { ReportDialog } from "@/components/common/report-dialog";
+import { ListingDetailSkeleton } from "@/components/common/skeletons";
+import { VerifiedTick } from "@/components/common/verified-tick";
 import { ApplyForm } from "@/components/talent/apply-form";
 import {
   closesInLabel,
@@ -26,12 +26,6 @@ import { MediaGallery } from "@/components/ui/media-viewer";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import {
-  useListingDetail,
-  useTalentMe,
-  useToggleSaveListing,
-} from "@/lib/api/talent-me";
 import { followerRange } from "@/lib/follower-range";
 import {
   formatDate,
@@ -39,6 +33,12 @@ import {
   formatPaise,
   humanize,
 } from "@/lib/format";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import {
+  useListingDetail,
+  useTalentMe,
+  useToggleSaveListing,
+} from "@/services/talent-me";
 
 export function OpportunityDrawer({
   listingId,

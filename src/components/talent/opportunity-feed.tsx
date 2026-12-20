@@ -3,8 +3,8 @@
 import type { Route } from "next";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { PageTitle } from "@/components/shared/page-parts";
-import { FeedListSkeleton } from "@/components/shared/skeletons";
+import { PageTitle } from "@/components/common/page-parts";
+import { FeedListSkeleton } from "@/components/common/skeletons";
 import { OpportunityCard } from "@/components/talent/opportunity-card";
 import { OpportunityDrawer } from "@/components/talent/opportunity-drawer";
 import { Button } from "@/components/ui/button";
@@ -13,11 +13,11 @@ import { Search, SlidersHorizontal, X } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { OptionSelect } from "@/components/ui/select";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import { type FeedFilters, useFeed, useSavedFeed } from "@/lib/api/talent-me";
 import type { CompensationType, Gender, SocialPlatform } from "@/lib/api/types";
 import { humanize } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import { type FeedFilters, useFeed, useSavedFeed } from "@/services/talent-me";
 
 type OpportunityTab = "ALL" | "COLLAB" | "CASTING" | "SAVED";
 

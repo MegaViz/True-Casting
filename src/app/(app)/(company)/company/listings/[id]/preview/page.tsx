@@ -8,21 +8,21 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import { ListingView } from "@/components/shared/listing-view";
+import { ListingView } from "@/components/common/listing-view";
 import {
   PageHeaderActions,
   PageTitle,
   Section,
-} from "@/components/shared/page-parts";
-import { ListingDetailSkeleton } from "@/components/shared/skeletons";
+} from "@/components/common/page-parts";
+import { ListingDetailSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { EmptyState } from "@/components/ui/empty-state";
 import { AlertTriangle, CheckCircle2, Pencil } from "@/components/ui/icons";
 import { Label } from "@/components/ui/label";
 import { QueryState } from "@/components/ui/query-state";
-import { useListingPreview, useSubmitListing } from "@/lib/api/listings";
 import { humanize } from "@/lib/format";
+import { useListingPreview, useSubmitListing } from "@/services/listings";
 
 export default function ListingPreviewPage() {
   const { id } = useParams<{ id: string }>();

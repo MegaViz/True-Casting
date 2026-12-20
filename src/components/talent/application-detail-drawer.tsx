@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ApplicationDetailSkeleton } from "@/components/shared/skeletons";
-import { VerifiedTick } from "@/components/shared/verified-tick";
+import { ApplicationDetailSkeleton } from "@/components/common/skeletons";
+import { VerifiedTick } from "@/components/common/verified-tick";
 import { Button } from "@/components/ui/button";
 import { RightDrawer, RightDrawerContent } from "@/components/ui/drawer";
 import {
@@ -21,12 +21,6 @@ import { Pill, StatusBadge } from "@/components/ui/status-badge";
 import { Textarea } from "@/components/ui/textarea";
 import { errorMessage } from "@/lib/api/errors";
 import {
-  useApplicationTimeline,
-  useRequestNegotiation,
-  useTalentApplication,
-  useWithdrawApplication,
-} from "@/lib/api/talent-me";
-import {
   formatDate,
   formatDateRange,
   formatDateTime,
@@ -35,6 +29,12 @@ import {
   rupeesToPaise,
 } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import {
+  useApplicationTimeline,
+  useRequestNegotiation,
+  useTalentApplication,
+  useWithdrawApplication,
+} from "@/services/talent-me";
 
 export function ApplicationDetailContent({
   applicationId,

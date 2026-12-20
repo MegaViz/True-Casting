@@ -31,8 +31,8 @@ import {
 import { project } from "@/config/project";
 import type { PricingCatalog } from "@/lib/api/types";
 import { formatPaise } from "@/lib/format";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { publicGet } from "@/lib/server/public-api";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
 import { getRequiredSiteUrl } from "@/lib/site-config";
 import { unlockPricingLine } from "@/lib/unlock-pricing";
 import { getFaqsByCategories } from "@/seed/demo/content/faq-data";

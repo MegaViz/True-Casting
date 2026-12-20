@@ -18,11 +18,11 @@ jest.mock("@/lib/auth-context", () => ({
   }),
 }));
 
-jest.mock("@/lib/api/catalog", () => ({
+jest.mock("@/services/catalog", () => ({
   useAppConfig: () => ({ data: { featureFlags: { phoneLogin: true } } }),
 }));
 
-jest.mock("@/components/features/auth/google-button", () => ({
+jest.mock("@/components/common/auth/google-button", () => ({
   GoogleButton: () => null,
 }));
 

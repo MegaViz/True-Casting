@@ -7,7 +7,7 @@ import { forwardRef, type MouseEvent, type ReactNode } from "react";
 import {
   type NavigationOptions,
   useNavigationProgress,
-} from "@/lib/shared/hooks/use-navigation-progress";
+} from "@/hooks/use-navigation-progress";
 
 export interface ProgressLinkProps {
   href: string;

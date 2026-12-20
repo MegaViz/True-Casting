@@ -9,14 +9,14 @@ import {
   RequirePermission,
   useAdminPermissions,
 } from "@/components/admin/admin-context";
-import { ListingView } from "@/components/shared/listing-view";
+import { ListingView } from "@/components/common/listing-view";
 import {
   DefinitionList,
   PageHeaderActions,
   PageTitle,
   Section,
-} from "@/components/shared/page-parts";
-import { ListingDetailSkeleton } from "@/components/shared/skeletons";
+} from "@/components/common/page-parts";
+import { ListingDetailSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { ArrowLeft, Check, Sparkles, Trash2, X } from "@/components/ui/icons";
@@ -24,9 +24,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
-import { useAdminListing, useListingModeration } from "@/lib/api/admin";
-import { useListingPerformance } from "@/lib/api/platform";
 import { formatDateTime } from "@/lib/format";
+import { useAdminListing, useListingModeration } from "@/services/admin";
+import { useListingPerformance } from "@/services/platform";
 
 type Action = "approve" | "reject" | "remove" | "feature";
 

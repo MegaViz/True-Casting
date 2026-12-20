@@ -8,19 +8,19 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { AdminToolbar } from "@/components/admin/admin-ui";
 import { PriorityPill } from "@/components/admin/priority-pill";
-import { PageTitle } from "@/components/shared/page-parts";
+import { PageTitle } from "@/components/common/page-parts";
 import { DataTable } from "@/components/ui/data-table";
 import { Flag, Search, ShieldAlert } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
-import { useAdminDashboard, useAdminReports } from "@/lib/api/admin";
+import { useDebounce } from "@/hooks/use-debounce";
+import { useUrlState } from "@/hooks/use-url-state";
 import { useCursorPagination, usePaginationState } from "@/lib/api/hooks";
 import type { Report, ReportStatus } from "@/lib/api/types";
 import { formatRelative, humanize } from "@/lib/format";
-import { useDebounce } from "@/lib/shared/hooks/use-debounce";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
+import { useAdminDashboard, useAdminReports } from "@/services/admin";
 
 const USER_SOURCES = "CHAT,PROFILE,LISTING";
 

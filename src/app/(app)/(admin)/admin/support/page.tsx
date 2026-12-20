@@ -7,24 +7,24 @@ import { useRouter } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { RequirePermission } from "@/components/admin/admin-context";
 import { AdminToolbar } from "@/components/admin/admin-ui";
-import { PageTitle } from "@/components/shared/page-parts";
+import { PageTitle } from "@/components/common/page-parts";
 import { DataTable } from "@/components/ui/data-table";
 import { Search } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { OptionSelect } from "@/components/ui/select";
 import { Pill } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
+import { useDebounce } from "@/hooks/use-debounce";
+import { useUrlState } from "@/hooks/use-url-state";
 import { useCursorPagination, usePaginationState } from "@/lib/api/hooks";
+import { formatRelative, humanize } from "@/lib/format";
 import {
-  SUPPORT_CATEGORIES,
   type StaffSupportThread,
+  SUPPORT_CATEGORIES,
   type SupportCategory,
   type SupportStatus,
   useSupportInbox,
-} from "@/lib/api/support";
-import { formatRelative, humanize } from "@/lib/format";
-import { useDebounce } from "@/lib/shared/hooks/use-debounce";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
+} from "@/services/support";
 
 const CATEGORY_OPTIONS = [
   { value: "", label: "All topics" },

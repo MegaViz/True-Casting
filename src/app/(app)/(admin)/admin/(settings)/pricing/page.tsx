@@ -15,8 +15,8 @@ import {
 import { RequirePermission } from "@/components/admin/admin-context";
 import { DirtyActionBar } from "@/components/admin/admin-ui";
 import { cleanLabels, LabelsFields } from "@/components/admin/labels-fields";
-import { Field, PageTitle, Section } from "@/components/shared/page-parts";
-import { PricingListSkeleton } from "@/components/shared/skeletons";
+import { Field, PageTitle, Section } from "@/components/common/page-parts";
+import { PricingListSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DatePicker } from "@/components/ui/date-picker";
@@ -46,20 +46,7 @@ import { Pill } from "@/components/ui/status-badge";
 import { Switch } from "@/components/ui/switch";
 import { TabBar } from "@/components/ui/tab-bar";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  type PackInput,
-  type PlanInput,
-  useCreditPacks,
-  usePackCrud,
-  usePlanCrud,
-  usePlans,
-  usePricingSettings,
-  usePromotionProducts,
-  useRevenueTarget,
-  useSavePricingSettings,
-  useSavePromotionProduct,
-  useSaveRevenueTarget,
-} from "@/lib/api/admin";
+import { useUrlState } from "@/hooks/use-url-state";
 import { errorMessage } from "@/lib/api/errors";
 import type {
   CreditPackRow,
@@ -75,7 +62,20 @@ import {
   rupeesToPaise,
   toDateInput,
 } from "@/lib/format";
-import { useUrlState } from "@/lib/shared/hooks/use-url-state";
+import {
+  type PackInput,
+  type PlanInput,
+  useCreditPacks,
+  usePackCrud,
+  usePlanCrud,
+  usePlans,
+  usePricingSettings,
+  usePromotionProducts,
+  useRevenueTarget,
+  useSavePricingSettings,
+  useSavePromotionProduct,
+  useSaveRevenueTarget,
+} from "@/services/admin";
 
 const CODE = /^[A-Z0-9_]{2,48}$/;
 

@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/icons";
 import { project } from "@/config/project";
 import type { LandingMediaId } from "@/lib/landing/media";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { getFaqsByCategories } from "@/seed/demo/content/faq-data";
 
 export const metadata: Metadata = generateMetadata({

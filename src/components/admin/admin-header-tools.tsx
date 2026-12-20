@@ -11,10 +11,10 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Search, X } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
-import { useAdminSearch } from "@/lib/api/admin";
+import { useDebounce } from "@/hooks/use-debounce";
 import { formatPaise, humanize } from "@/lib/format";
-import { useDebounce } from "@/lib/shared/hooks/use-debounce";
 import { cn } from "@/lib/utils";
+import { useAdminSearch } from "@/services/admin";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

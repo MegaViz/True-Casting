@@ -12,9 +12,9 @@ import type { Catalog, PublicCompany } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";
 import { profilePath, profileUrl } from "@/lib/profile-urls";
 import { safeHref } from "@/lib/safe-href";
+import { generateMetadata as buildMetadata } from "@/lib/seo/metadata-generator";
 import { publicGet } from "@/lib/server/public-api";
 import { loadPublicProfile } from "@/lib/server/public-profile";
-import { generateMetadata as buildMetadata } from "@/lib/shared/seo/metadata-generator";
 
 export const revalidate = 120;
 

@@ -14,11 +14,11 @@ import {
   useRef,
   useState,
 } from "react";
-import { AuthHeader } from "@/components/auth/auth-header";
-import { OnboardingLayout } from "@/components/auth/onboarding-layout";
-import { MaintenanceBanner } from "@/components/shared/account-screens";
-import { Section } from "@/components/shared/page-parts";
-import { SignOutConfirmDialog } from "@/components/shared/sign-out-confirm-dialog";
+import { MaintenanceBanner } from "@/components/common/account-screens";
+import { AuthHeader } from "@/components/common/auth/auth-header";
+import { OnboardingLayout } from "@/components/common/auth/onboarding-layout";
+import { Section } from "@/components/common/page-parts";
+import { SignOutConfirmDialog } from "@/components/common/sign-out-confirm-dialog";
 import {
   BasicStep,
   CastingStep,
@@ -33,12 +33,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { FormSkeleton } from "@/components/ui/skeleton";
-import { useCatalog } from "@/lib/api/catalog";
 import { keys } from "@/lib/api/keys";
-import { useTalentMe } from "@/lib/api/talent-me";
 import type { OnboardingStep } from "@/lib/api/types";
 import { MEMBER_SIGN_IN } from "@/lib/auth/routes";
 import { useAuth } from "@/lib/auth-context";
+import { useCatalog } from "@/services/catalog";
+import { useTalentMe } from "@/services/talent-me";
 
 type StepId =
   | "basic"

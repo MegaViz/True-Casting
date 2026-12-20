@@ -2,7 +2,7 @@
 
 /** English / Telugu / Hindi label inputs shared by catalog, packs and plans. */
 import { useId } from "react";
-import { Field } from "@/components/shared/page-parts";
+import { Field } from "@/components/common/page-parts";
 import { Input } from "@/components/ui/input";
 import type { LocalizedLabels } from "@/lib/api/types";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";

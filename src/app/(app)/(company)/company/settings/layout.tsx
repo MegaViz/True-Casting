@@ -5,7 +5,7 @@ import { type ReactNode, useMemo } from "react";
 import {
   type SettingsGroup,
   SettingsLayout,
-} from "@/components/settings/settings-layout";
+} from "@/components/layout/settings-layout";
 import {
   Bell,
   Building2,
@@ -15,7 +15,7 @@ import {
   Users,
   Wallet,
 } from "@/components/ui/icons";
-import { useMe } from "@/lib/api/account";
+import { useMe } from "@/services/account";
 
 export default function CompanySettingsLayout({
   children,

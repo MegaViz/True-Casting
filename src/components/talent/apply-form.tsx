@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
-import { Section } from "@/components/shared/page-parts";
+import { Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { FileUpload } from "@/components/ui/file-upload";
@@ -13,7 +13,6 @@ import { OptionSelect } from "@/components/ui/select";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
 import { Textarea } from "@/components/ui/textarea";
 import { errorMessage } from "@/lib/api/errors";
-import { useApply, useTalentMe } from "@/lib/api/talent-me";
 import type { ListingDetail } from "@/lib/api/types";
 import { castingAttachment, creatorAttachment } from "@/lib/attachments";
 import {
@@ -24,6 +23,7 @@ import {
   rupeesToPaise,
 } from "@/lib/format";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
+import { useApply, useTalentMe } from "@/services/talent-me";
 
 export function ApplyForm({
   listing,

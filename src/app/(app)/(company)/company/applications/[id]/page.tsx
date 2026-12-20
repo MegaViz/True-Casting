@@ -10,22 +10,22 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
-import {
-  TalentHeader,
-  TalentProfileView,
-} from "@/components/company/talent-profile-view";
-import { UnlockChatDialog } from "@/components/company/unlock-chat-dialog";
+import { UnlockChatDialog } from "@/components/common/chat/unlock-chat-dialog";
 import {
   DefinitionList,
   PageHeaderActions,
   PageTitle,
   Section,
-} from "@/components/shared/page-parts";
-import { ReportDialog } from "@/components/shared/report-dialog";
+} from "@/components/common/page-parts";
+import { ReportDialog } from "@/components/common/report-dialog";
 import {
   ApplicationDetailSkeleton,
   CompactListSkeleton,
-} from "@/components/shared/skeletons";
+} from "@/components/common/skeletons";
+import {
+  TalentHeader,
+  TalentProfileView,
+} from "@/components/company/talent-profile-view";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {
@@ -54,18 +54,7 @@ import {
 import { MediaPreview } from "@/components/ui/media-viewer";
 import { QueryState } from "@/components/ui/query-state";
 import { StatusBadge } from "@/components/ui/status-badge";
-import {
-  useApplication,
-  useApplicationDecision,
-  useApplicationTimeline,
-  useAudition,
-  useDeclineApplication,
-  useNegotiationDecision,
-} from "@/lib/api/applications";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
 import { errorMessage, hasCode } from "@/lib/api/errors";
-import { useListing } from "@/lib/api/listings";
-import { useBlockMember } from "@/lib/api/safety";
 import type { ApplicationDetail } from "@/lib/api/types";
 import {
   formatCount,
@@ -73,7 +62,18 @@ import {
   formatPaise,
   humanize,
 } from "@/lib/format";
-import { showErrorToast } from "@/lib/shared/toast/toast-api";
+import { showErrorToast } from "@/lib/toast/toast-api";
+import {
+  useApplication,
+  useApplicationDecision,
+  useApplicationTimeline,
+  useAudition,
+  useDeclineApplication,
+  useNegotiationDecision,
+} from "@/services/applications";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import { useListing } from "@/services/listings";
+import { useBlockMember } from "@/services/safety";
 
 export default function ApplicationPage() {
   const { id } = useParams<{ id: string }>();

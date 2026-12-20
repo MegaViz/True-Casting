@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { SocialPlatformIcon } from "@/components/shared/social-icon";
+import { SocialPlatformIcon } from "@/components/common/social-icon";
 import { Button } from "@/components/ui/button";
 import { Plus } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { OptionSelect } from "@/components/ui/select";
 import { errorMessage } from "@/lib/api/errors";
-import { useTalentLinks } from "@/lib/api/talent-me";
 import type { SocialPlatform, TalentLink } from "@/lib/api/types";
 import { linkProblem } from "@/lib/profile-links";
 import {
@@ -16,6 +15,7 @@ import {
   type ExtendedSocialPlatform,
 } from "@/lib/social-links";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
+import { useTalentLinks } from "@/services/talent-me";
 
 const PORTFOLIO_LINK_LIMIT = 10;
 

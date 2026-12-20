@@ -3,11 +3,11 @@
 /** Admin dashboard charts: sign-ups by account type, revenue by period and the monthly target. */
 import { BarChart } from "@/components/admin/bar-chart";
 import { LineChart } from "@/components/admin/line-chart";
-import { BarChartSkeleton } from "@/components/shared/skeletons";
+import { BarChartSkeleton } from "@/components/common/skeletons";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { addDays, buckets, daily, periodSignals, sum } from "@/lib/analytics";
-import { useAnalyticsSet } from "@/lib/api/admin";
 import { formatDate, formatPaise, todayIst } from "@/lib/format";
+import { useAnalyticsSet } from "@/services/admin";
 
 const METRICS = ["signups", "revenue_paise"] as const;
 

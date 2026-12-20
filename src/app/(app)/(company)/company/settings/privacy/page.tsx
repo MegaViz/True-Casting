@@ -1,8 +1,8 @@
 "use client";
 
-import { DataSection } from "@/components/shared/account-settings";
-import { BlockedAccounts } from "@/components/shared/blocked-accounts";
-import { ChatBackupSection } from "@/components/shared/chat-backup-section";
+import { DataSection } from "@/components/common/account-settings";
+import { BlockedAccounts } from "@/components/common/blocked-accounts";
+import { ChatBackupSection } from "@/components/common/chat-backup-section";
 
 export default function PrivacySettingsPage() {
   return (

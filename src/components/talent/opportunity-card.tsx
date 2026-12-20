@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { VerifiedTick } from "@/components/shared/verified-tick";
+import { VerifiedTick } from "@/components/common/verified-tick";
 import { Bookmark, BookmarkCheck, Sparkles } from "@/components/ui/icons";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { Pill } from "@/components/ui/status-badge";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
-import { useToggleSaveListing } from "@/lib/api/talent-me";
 import type { Listing } from "@/lib/api/types";
 import { formatDate, formatPaise, formatRange } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import { catalogLookups, useCatalog } from "@/services/catalog";
+import { useToggleSaveListing } from "@/services/talent-me";
 
 export function listingPayLabel(listing: Listing): string {
   const c = listing.compensation;

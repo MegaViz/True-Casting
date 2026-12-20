@@ -3,9 +3,9 @@
 /** What needs leadership's attention, most severe first. */
 import type { Route } from "next";
 import Link from "next/link";
-import { Section } from "@/components/shared/page-parts";
+import { Section } from "@/components/common/page-parts";
 import { Pill } from "@/components/ui/status-badge";
-import type { SystemAlert } from "@/lib/api/platform";
+import type { SystemAlert } from "@/services/platform";
 
 const SEVERITY = {
   critical: { tone: "danger", label: "Critical" },

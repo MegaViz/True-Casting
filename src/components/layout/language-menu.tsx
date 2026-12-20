@@ -9,9 +9,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Check, Globe } from "@/components/ui/icons";
-import { useUpdateMe } from "@/lib/api/account";
 import type { Locale } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth-context";
+import { useUpdateMe } from "@/services/account";
 
 const LANGUAGES: { code: Locale; label: string }[] = [
   { code: "en", label: "English" },

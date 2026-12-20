@@ -16,21 +16,14 @@ import {
   PageHeaderActions,
   PageTitle,
   Section,
-} from "@/components/shared/page-parts";
-import { VerificationDetailSkeleton } from "@/components/shared/skeletons";
+} from "@/components/common/page-parts";
+import { VerificationDetailSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { ArrowLeft, Check, Download, X } from "@/components/ui/icons";
 import { MediaGallery } from "@/components/ui/media-viewer";
 import { QueryState } from "@/components/ui/query-state";
 import { Pill, StatusBadge } from "@/components/ui/status-badge";
-import {
-  consentPdf,
-  useVerificationDecision,
-  useVerificationDetail,
-  viewDocument,
-} from "@/lib/api/admin";
-import { catalogLookups, useCatalog } from "@/lib/api/catalog";
 import type {
   CompanyProfile,
   VerificationDetail,
@@ -45,6 +38,13 @@ import {
 } from "@/lib/format";
 import { GSTIN_MESSAGES, gstinProblem } from "@/lib/validation/identity";
 import { docLabel } from "@/lib/verification";
+import {
+  consentPdf,
+  useVerificationDecision,
+  useVerificationDetail,
+  viewDocument,
+} from "@/services/admin";
+import { catalogLookups, useCatalog } from "@/services/catalog";
 
 const str = (value: unknown) =>
   typeof value === "string" || typeof value === "number" ? String(value) : "—";

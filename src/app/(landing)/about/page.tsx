@@ -18,7 +18,7 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Mail } from "@/components/ui/icons";
 import { project } from "@/config/project";
-import { generateMetadata } from "@/lib/shared/seo/metadata-generator";
+import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { getRequiredSiteUrl } from "@/lib/site-config";
 
 export const metadata: Metadata = generateMetadata({

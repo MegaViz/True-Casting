@@ -7,14 +7,14 @@
  * the only fallback.
  */
 import { useEffect, useId, useState } from "react";
-import { OtpInput } from "@/components/auth/otp-input";
+import { OtpInput } from "@/components/common/auth/otp-input";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { authRequests } from "@/lib/api/auth";
 import { errorMessage, hasCode } from "@/lib/api/errors";
 import type { MfaChallenge as Challenge } from "@/lib/api/types";
 import { type AuthUser, useAuth } from "@/lib/auth-context";
+import { authRequests } from "@/services/auth";
 
 export function MfaChallenge({
   challenge,

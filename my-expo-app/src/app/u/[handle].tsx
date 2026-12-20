@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 
-import { PublicProfileScreen } from '@/features/profiles/PublicProfileScreen';
+import { PublicProfileScreen } from '@/features/profiles/screens/PublicProfileScreen';
 
 /** Talent profile; https://<domain>/@handle arrives here through +native-intent. */
 export default function TalentProfileLink() {

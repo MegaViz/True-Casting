@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 
-import { PublicProfileScreen } from '@/features/profiles/PublicProfileScreen';
+import { PublicProfileScreen } from '@/features/profiles/screens/PublicProfileScreen';
 
 /** Company profile from the app link https://<domain>/c/<handle>. */
 export default function CompanyProfileLink() {

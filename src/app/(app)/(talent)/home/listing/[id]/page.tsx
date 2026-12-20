@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { ApplyForm } from "@/app/(app)/(talent)/home/components/apply-form";
 import { ApprovalNotice } from "@/components/common/approval-notice";
 import { ListingView } from "@/components/common/listing-view";
 import { PageHeaderActions, PageTitle } from "@/components/common/page-parts";
 import { ReportDialog } from "@/components/common/report-dialog";
 import { ListingDetailSkeleton } from "@/components/common/skeletons";
-import { ApplyForm } from "@/components/talent/apply-form";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Flag } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/ui/query-state";

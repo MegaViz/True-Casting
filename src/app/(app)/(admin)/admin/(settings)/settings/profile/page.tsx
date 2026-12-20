@@ -1,6 +1,6 @@
 "use client";
 
-import { StaffProfileSection } from "@/components/admin/staff-account";
+import { StaffProfileSection } from "@/app/(app)/(admin)/admin/(settings)/settings/components/staff-account";
 
 export default function StaffProfilePage() {
   return (

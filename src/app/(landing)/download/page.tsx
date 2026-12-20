@@ -10,9 +10,9 @@ import {
   PageHero,
   Section,
   StoreBadges,
-} from "@/components/landing/marketing-kit";
-import { ProductScreen } from "@/components/landing/product-mockups";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+} from "@/app/(landing)/components/marketing-kit";
+import { ProductScreen } from "@/app/(landing)/components/product-mockups";
+import { Breadcrumbs } from "@/app/(landing)/components/seo/breadcrumbs";
 import { Bell, Globe, Smartphone, Video } from "@/components/ui/icons";
 import { project } from "@/config/project";
 import { generateMetadata } from "@/lib/seo/metadata-generator";

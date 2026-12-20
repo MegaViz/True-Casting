@@ -6,9 +6,10 @@ import Link from "next/link";
 import {
   RequirePermission,
   useAdminPermissions,
-} from "@/components/admin/admin-context";
-import { AlertList } from "@/components/admin/alert-list";
-import { DashboardCharts } from "@/components/admin/dashboard-charts";
+} from "@/app/(app)/(admin)/admin/components/admin-context";
+import { AlertList } from "@/app/(app)/(admin)/admin/components/alert-list";
+import { DashboardCharts } from "@/app/(app)/(admin)/admin/components/dashboard-charts";
+import { change } from "@/app/(app)/(admin)/admin/utils/analytics";
 import {
   PageHeaderActions,
   PageTitle,
@@ -32,7 +33,6 @@ import {
   Users,
 } from "@/components/ui/icons";
 import { QueryState } from "@/components/ui/query-state";
-import { change } from "@/lib/analytics";
 import type { AdminDashboard } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth-context";
 import { downloadCsv, toCsv } from "@/lib/csv";

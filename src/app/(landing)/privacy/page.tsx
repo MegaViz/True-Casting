@@ -2,7 +2,7 @@
  * Privacy policy (/privacy, §11.7):
  * Includes the "In plain words" callout box at the top + existing template copy.
  */
-import { LegalLayout } from "@/components/landing/legal-layout";
+import { LegalLayout } from "@/app/(landing)/components/legal-layout";
 import { project } from "@/config/project";
 
 export default function PrivacyPage() {

@@ -12,9 +12,12 @@ import {
   useMemo,
   useState,
 } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { DirtyActionBar } from "@/components/admin/admin-ui";
-import { cleanLabels, LabelsFields } from "@/components/admin/labels-fields";
+import {
+  cleanLabels,
+  LabelsFields,
+} from "@/app/(app)/(admin)/admin/(settings)/components/labels-fields";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
+import { DirtyActionBar } from "@/app/(app)/(admin)/admin/components/admin-ui";
 import { Field, PageTitle, Section } from "@/components/common/page-parts";
 import { PricingListSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";

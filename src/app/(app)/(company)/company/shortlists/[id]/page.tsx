@@ -5,13 +5,13 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { TalentHeader } from "@/app/(app)/(company)/company/components/talent-profile-view";
 import {
   PageHeaderActions,
   PageTitle,
   StatCard,
 } from "@/components/common/page-parts";
 import { ShortlistDetailSkeleton } from "@/components/common/skeletons";
-import { TalentHeader } from "@/components/company/talent-profile-view";
 import { Button } from "@/components/ui/button";
 import {
   ArrowLeft,

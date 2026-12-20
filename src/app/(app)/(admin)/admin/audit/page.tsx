@@ -9,8 +9,9 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { Route } from "next";
 import Link from "next/link";
 import { Suspense, useMemo, useState } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { AdminToolbar } from "@/components/admin/admin-ui";
+import { changedKeys } from "@/app/(app)/(admin)/admin/audit/utils/audit";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
+import { AdminToolbar } from "@/app/(app)/(admin)/admin/components/admin-ui";
 import { PageTitle } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/data-table";
@@ -27,7 +28,6 @@ import {
   usePaginationState,
 } from "@/lib/api/hooks";
 import type { AuditLogRow, AuthEventRow } from "@/lib/api/types";
-import { changedKeys } from "@/lib/audit";
 import { downloadCsv, toCsv } from "@/lib/csv";
 import { formatDateTime, humanize, todayIst } from "@/lib/format";
 import { EXPORT_LIMIT, fetchAllPages, useTeam } from "@/services/admin";

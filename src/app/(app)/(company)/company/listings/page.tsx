@@ -2,21 +2,21 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
-import { CampaignCard } from "@/components/company/campaign-card";
+import { CampaignCard } from "@/app/(app)/(company)/company/components/campaign-card";
 
 const CreateCampaignDrawer = dynamic(
   () =>
-    import("@/components/company/create-campaign-drawer").then(
-      (mod) => mod.CreateCampaignDrawer,
-    ),
+    import(
+      "@/app/(app)/(company)/company/components/create-campaign-drawer"
+    ).then((mod) => mod.CreateCampaignDrawer),
   { ssr: false },
 );
 
 const CampaignDetailDrawer = dynamic(
   () =>
-    import("@/components/company/campaign-detail-drawer").then(
-      (mod) => mod.CampaignDetailDrawer,
-    ),
+    import(
+      "@/app/(app)/(company)/company/components/campaign-detail-drawer"
+    ).then((mod) => mod.CampaignDetailDrawer),
   { ssr: false },
 );
 

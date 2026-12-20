@@ -7,8 +7,8 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import { length, url } from "@truecasting/validation";
 import { useId, useMemo, useState } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { AdminToolbar } from "@/components/admin/admin-ui";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
+import { AdminToolbar } from "@/app/(app)/(admin)/admin/components/admin-ui";
 import {
   Field,
   PageHeaderActions,

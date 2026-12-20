@@ -6,8 +6,12 @@
  */
 import type { ColumnDef } from "@tanstack/react-table";
 import { Suspense, useEffect, useId, useMemo, useState } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { AdminToolbar, DirtyActionBar } from "@/components/admin/admin-ui";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
+import {
+  AdminToolbar,
+  DirtyActionBar,
+} from "@/app/(app)/(admin)/admin/components/admin-ui";
+import { addDays } from "@/app/(app)/(admin)/admin/utils/analytics";
 import {
   Field,
   PageHeaderActions,
@@ -33,7 +37,6 @@ import { StatusBadge } from "@/components/ui/status-badge";
 import { TabBar } from "@/components/ui/tab-bar";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useUrlState } from "@/hooks/use-url-state";
-import { addDays } from "@/lib/analytics";
 import {
   compactQuery,
   useCursorPagination,

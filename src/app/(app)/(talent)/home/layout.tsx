@@ -9,6 +9,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo } from "react";
+import { TalentHeaderSearch } from "@/app/(app)/(talent)/home/components/talent-header-search";
 import {
   MaintenanceBanner,
   SuspendedScreen,
@@ -16,7 +17,6 @@ import {
 import { ApprovalNotice } from "@/components/common/approval-notice";
 import { MainLayout } from "@/components/layout/main-layout";
 import type { ShellConfig } from "@/components/layout/shell-config";
-import { TalentHeaderSearch } from "@/components/talent/talent-header-search";
 import {
   FileText,
   LayoutDashboard,

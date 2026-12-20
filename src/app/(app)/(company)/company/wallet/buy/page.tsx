@@ -7,15 +7,15 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useState } from "react";
-import { PageTitle, Section } from "@/components/common/page-parts";
-import { BuyCreditsSkeleton } from "@/components/common/skeletons";
 import {
   BillingDetailsFields,
   openCheckout,
   toBillingInput,
   useBillingState,
-} from "@/components/company/billing-details";
-import { WalletNav } from "@/components/company/wallet-nav";
+} from "@/app/(app)/(company)/company/components/billing-details";
+import { WalletNav } from "@/app/(app)/(company)/company/wallet/components/wallet-nav";
+import { PageTitle, Section } from "@/components/common/page-parts";
+import { BuyCreditsSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { Check, Coins, Sparkles } from "@/components/ui/icons";
 import { QueryState } from "@/components/ui/query-state";

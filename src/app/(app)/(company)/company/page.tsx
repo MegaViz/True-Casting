@@ -3,30 +3,30 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { CampaignCard } from "@/components/company/campaign-card";
-import { RecentActivity } from "@/components/company/dashboard-sections";
+import { CampaignCard } from "@/app/(app)/(company)/company/components/campaign-card";
+import { RecentActivity } from "@/app/(app)/(company)/company/components/dashboard-sections";
 
 const CreateCampaignDrawer = dynamic(
   () =>
-    import("@/components/company/create-campaign-drawer").then(
-      (mod) => mod.CreateCampaignDrawer,
-    ),
+    import(
+      "@/app/(app)/(company)/company/components/create-campaign-drawer"
+    ).then((mod) => mod.CreateCampaignDrawer),
   { ssr: false },
 );
 
 const CampaignDetailDrawer = dynamic(
   () =>
-    import("@/components/company/campaign-detail-drawer").then(
-      (mod) => mod.CampaignDetailDrawer,
-    ),
+    import(
+      "@/app/(app)/(company)/company/components/campaign-detail-drawer"
+    ).then((mod) => mod.CampaignDetailDrawer),
   { ssr: false },
 );
 
 const TalentProfileDrawer = dynamic(
   () =>
-    import("@/components/company/talent-profile-drawer").then(
-      (mod) => mod.TalentProfileDrawer,
-    ),
+    import(
+      "@/app/(app)/(company)/company/components/talent-profile-drawer"
+    ).then((mod) => mod.TalentProfileDrawer),
   { ssr: false },
 );
 

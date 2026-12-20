@@ -1,6 +1,6 @@
 "use client";
 
-import { CompanyTeam } from "@/components/company/company-team";
+import { CompanyTeam } from "@/app/(app)/(company)/company/settings/team/components/company-team";
 import { useMe } from "@/services/account";
 
 export default function TeamSettingsPage() {

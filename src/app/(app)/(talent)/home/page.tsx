@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ApplicationDetailDrawer } from "@/app/(app)/(talent)/home/components/application-detail-drawer";
+import { OpportunityCard } from "@/app/(app)/(talent)/home/components/opportunity-card";
+import { OpportunityDrawer } from "@/app/(app)/(talent)/home/components/opportunity-drawer";
+import { pendingCompletenessItems } from "@/app/(app)/(talent)/home/utils/talent-completeness";
 import { FeedListSkeleton } from "@/components/common/skeletons";
 import { SlateStatCard } from "@/components/common/slate-stat-card";
-import { ApplicationDetailDrawer } from "@/components/talent/application-detail-drawer";
-import { OpportunityCard } from "@/components/talent/opportunity-card";
-import { OpportunityDrawer } from "@/components/talent/opportunity-drawer";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -19,7 +20,6 @@ import {
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatRelative, greeting, humanize } from "@/lib/format";
-import { pendingCompletenessItems } from "@/lib/talent-completeness";
 import { useThreads } from "@/services/chat";
 import {
   useFeed,

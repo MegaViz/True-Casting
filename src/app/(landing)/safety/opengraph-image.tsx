@@ -1,5 +1,5 @@
+import { createSpotlightOgImage, ogSize } from "@/app/(landing)/utils/og-image";
 import { project } from "@/config/project";
-import { createSpotlightOgImage, ogSize } from "@/lib/seo/og-image";
 
 export const size = ogSize;
 export const contentType = "image/png";

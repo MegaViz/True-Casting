@@ -4,12 +4,12 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { WalletNav } from "@/app/(app)/(company)/company/wallet/components/wallet-nav";
 import {
   PageHeaderActions,
   PageTitle,
   StatCard,
 } from "@/components/common/page-parts";
-import { WalletNav } from "@/components/company/wallet-nav";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/data-table";
 import {

@@ -6,13 +6,13 @@
  */
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import { AddToShortlist } from "@/app/(app)/(company)/company/components/add-to-shortlist";
+import { InviteTalentButton } from "@/app/(app)/(company)/company/components/invite-talent";
+import { MessageTalentButton } from "@/app/(app)/(company)/company/components/message-talent";
+import { TalentProfileView } from "@/app/(app)/(company)/company/components/talent-profile-view";
 import { PageHeaderActions, PageTitle } from "@/components/common/page-parts";
 import { ReportDialog } from "@/components/common/report-dialog";
 import { TalentProfileSkeleton } from "@/components/common/skeletons";
-import { AddToShortlist } from "@/components/company/add-to-shortlist";
-import { InviteTalentButton } from "@/components/company/invite-talent";
-import { MessageTalentButton } from "@/components/company/message-talent";
-import { TalentProfileView } from "@/components/company/talent-profile-view";
 import { Button } from "@/components/ui/button";
 import { QueryState } from "@/components/ui/query-state";
 import { useTalentProfile } from "@/services/talent";

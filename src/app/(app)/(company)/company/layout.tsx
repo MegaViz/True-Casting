@@ -10,21 +10,21 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useMemo, useState } from "react";
-import { CompanySearch } from "@/components/company/company-search";
-import { CreditBalanceCard } from "@/components/company/credit-balance-card";
+import { CompanySearch } from "@/app/(app)/(company)/company/components/company-search";
+import { CreditBalanceCard } from "@/app/(app)/(company)/company/components/credit-balance-card";
 
 const CreateCampaignDrawer = dynamic(
   () =>
-    import("@/components/company/create-campaign-drawer").then(
-      (mod) => mod.CreateCampaignDrawer,
-    ),
+    import(
+      "@/app/(app)/(company)/company/components/create-campaign-drawer"
+    ).then((mod) => mod.CreateCampaignDrawer),
   { ssr: false },
 );
 const CampaignDetailDrawer = dynamic(
   () =>
-    import("@/components/company/campaign-detail-drawer").then(
-      (mod) => mod.CampaignDetailDrawer,
-    ),
+    import(
+      "@/app/(app)/(company)/company/components/campaign-detail-drawer"
+    ).then((mod) => mod.CampaignDetailDrawer),
   { ssr: false },
 );
 

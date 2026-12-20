@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { PageTitle, Section } from "@/components/common/page-parts";
-import { ProfilePageSkeleton } from "@/components/common/skeletons";
 import {
   BillingDetailsFields,
   useBillingState,
-} from "@/components/company/billing-details";
+} from "@/app/(app)/(company)/company/components/billing-details";
+import { PageTitle, Section } from "@/components/common/page-parts";
+import { ProfilePageSkeleton } from "@/components/common/skeletons";
 import { Button } from "@/components/ui/button";
 import { Receipt } from "@/components/ui/icons";
 import { ErrorPanel } from "@/components/ui/query-state";

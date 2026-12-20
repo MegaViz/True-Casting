@@ -11,7 +11,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useId, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { AuthLayout } from "@/components/auth/auth-layout";
+import { AuthLayout } from "@/app/(app)/auth/components/auth-layout";
 import { AuthHeader } from "@/components/common/auth/auth-header";
 import { Field } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";

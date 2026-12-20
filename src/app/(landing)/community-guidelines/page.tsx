@@ -3,7 +3,7 @@
  * Uses the upgraded LegalLayout with all 9 sections from docs/LANDING_REDESIGN.md.
  */
 import type { Metadata } from "next";
-import { LegalLayout } from "@/components/landing/legal-layout";
+import { LegalLayout } from "@/app/(landing)/components/legal-layout";
 import { project } from "@/config/project";
 import { generateMetadata } from "@/lib/seo/metadata-generator";
 

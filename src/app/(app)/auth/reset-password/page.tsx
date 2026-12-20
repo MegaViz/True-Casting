@@ -14,15 +14,15 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { AuthLayout } from "@/components/auth/auth-layout";
+import { AuthLayout } from "@/app/(app)/auth/components/auth-layout";
+import { PasswordInput } from "@/app/(app)/auth/reset-password/components/password-input";
+import { readResetToken } from "@/app/(app)/auth/reset-password/utils/reset-token";
 import { AuthHeader } from "@/components/common/auth/auth-header";
-import { PasswordInput } from "@/components/features/auth/password-input";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Shield, ShieldCheck } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { errorMessage as apiErrorMessage, hasCode } from "@/lib/api/errors";
-import { readResetToken } from "@/lib/auth/reset-token";
 import {
   buildPasswordSchema,
   PASSWORDS_MATCH_ERROR,

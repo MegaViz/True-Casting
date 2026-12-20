@@ -1,7 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
-import { changedKeys } from "@/lib/audit";
+import { termMatches } from "@/app/(app)/(admin)/admin/(settings)/offensive-terms/utils/terms";
+import { changedKeys } from "@/app/(app)/(admin)/admin/audit/utils/audit";
 import { homeFor } from "@/lib/auth/routes";
-import { termMatches } from "@/lib/moderation/terms";
 import { planParts, validateFile } from "@/lib/upload/uploader";
 import { webPathForDeepLink } from "@/services/notifications";
 

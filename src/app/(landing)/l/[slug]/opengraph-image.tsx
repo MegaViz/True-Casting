@@ -1,4 +1,4 @@
-import { createSpotlightOgImage, ogSize } from "@/lib/seo/og-image";
+import { createSpotlightOgImage, ogSize } from "@/app/(landing)/utils/og-image";
 import { publicGetOrNotFound } from "@/lib/server/public-api";
 import { publicListingSchema } from "@/lib/server/public-schemas";
 

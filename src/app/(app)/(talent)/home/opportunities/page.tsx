@@ -1,8 +1,8 @@
 "use client";
 
 import { Suspense } from "react";
+import { OpportunityFeed } from "@/app/(app)/(talent)/home/opportunities/components/opportunity-feed";
 import { FeedListSkeleton } from "@/components/common/skeletons";
-import { OpportunityFeed } from "@/components/talent/opportunity-feed";
 
 export default function TalentOpportunitiesPage() {
   return (

@@ -20,8 +20,15 @@ import {
   useRef,
   useState,
 } from "react";
-import { AuthLayout } from "@/components/auth/auth-layout";
-import { MfaChallenge as MfaChallengeStep } from "@/components/auth/mfa-challenge";
+import { AuthLayout } from "@/app/(app)/auth/components/auth-layout";
+import { MfaChallenge as MfaChallengeStep } from "@/app/(app)/auth/components/mfa-challenge";
+import { PhoneInput } from "@/app/(app)/auth/components/phone-input";
+import { validatePhone } from "@/app/(app)/auth/utils/phone";
+import {
+  consentVersions,
+  DEV_OTP_CODE,
+  normalizePhone,
+} from "@/app/(app)/auth/utils/phone-otp";
 import { AuthHeader } from "@/components/common/auth/auth-header";
 import { GoogleButton } from "@/components/common/auth/google-button";
 import { OnboardingLayout } from "@/components/common/auth/onboarding-layout";
@@ -46,7 +53,6 @@ import {
 } from "@/components/ui/icons";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { PhoneInput } from "@/components/ui/phone-input";
 import { FormSkeleton } from "@/components/ui/skeleton";
 import { Stepper } from "@/components/ui/stepper";
 import type { RegisterDraftSave } from "@/hooks/use-draft-save";
@@ -58,18 +64,12 @@ import {
 } from "@/lib/api/errors";
 import type { AccountType, MfaChallenge, PublicMember } from "@/lib/api/types";
 import {
-  consentVersions,
-  DEV_OTP_CODE,
-  normalizePhone,
-} from "@/lib/auth/phone-otp";
-import {
   companyNeedsOnboarding,
   homeFor,
   isStaffMember,
 } from "@/lib/auth/routes";
 import { useAuth } from "@/lib/auth-context";
 import { getDeviceId } from "@/lib/bff-api-client";
-import { validatePhone } from "@/lib/phone";
 import { cn, emailFieldError, isValidEmail } from "@/lib/utils";
 import { authRequests, isMfaChallenge } from "@/services/auth";
 import { useCompany } from "@/services/company";

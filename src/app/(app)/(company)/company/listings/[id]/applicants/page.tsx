@@ -9,6 +9,13 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Suspense, useMemo, useState } from "react";
+import { ApplicantActions } from "@/app/(app)/(company)/company/listings/[id]/applicants/components/applicant-actions";
+import {
+  AGE_BUCKETS,
+  bucketOf,
+  FOLLOWER_BUCKETS,
+  RATE_BUCKETS,
+} from "@/app/(app)/(company)/company/utils/filter-buckets";
 import {
   Field,
   PageHeaderActions,
@@ -17,7 +24,6 @@ import {
 } from "@/components/common/page-parts";
 import { useStateFilter } from "@/components/common/state-city-fields";
 import { VerifiedTick } from "@/components/common/verified-tick";
-import { ApplicantActions } from "@/components/company/applicant-actions";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -44,12 +50,6 @@ import { TabBar } from "@/components/ui/tab-bar";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useUrlState } from "@/hooks/use-url-state";
 import type { Applicant, ApplicationStatus } from "@/lib/api/types";
-import {
-  AGE_BUCKETS,
-  bucketOf,
-  FOLLOWER_BUCKETS,
-  RATE_BUCKETS,
-} from "@/lib/filter-buckets";
 import { formatCount, formatPaise, formatRelative } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { useApplicants, useDeclineRemaining } from "@/services/applications";

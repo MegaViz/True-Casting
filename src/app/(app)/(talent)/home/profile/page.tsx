@@ -2,6 +2,24 @@
 
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
+import { ProfileHero } from "@/app/(app)/(talent)/home/profile/components/profile-hero";
+import {
+  type ProfileEditSection,
+  ProfileInlineEditor,
+  resolveProfileSection,
+} from "@/app/(app)/(talent)/home/profile/components/profile-inline-editor";
+import {
+  type ProfileMode,
+  ProfileSidebar,
+} from "@/app/(app)/(talent)/home/profile/components/profile-sidebar";
+import {
+  CastingOverviewPanel,
+  CreatorOverviewPanel,
+  PortfolioTabPanel,
+  PreferencesTabPanel,
+  RatesTabPanel,
+} from "@/app/(app)/(talent)/home/profile/components/profile-tab-panels";
+import { pendingCompletenessItems } from "@/app/(app)/(talent)/home/utils/talent-completeness";
 import {
   AccountSection,
   AvailabilitySection,
@@ -14,23 +32,6 @@ import { BlockedAccounts } from "@/components/common/blocked-accounts";
 import { ChatBackupSection } from "@/components/common/chat-backup-section";
 import { SecuritySettings } from "@/components/common/security-settings";
 import { ProfilePageSkeleton } from "@/components/common/skeletons";
-import { ProfileHero } from "@/components/talent/profile-hero";
-import {
-  type ProfileEditSection,
-  ProfileInlineEditor,
-  resolveProfileSection,
-} from "@/components/talent/profile-inline-editor";
-import {
-  type ProfileMode,
-  ProfileSidebar,
-} from "@/components/talent/profile-sidebar";
-import {
-  CastingOverviewPanel,
-  CreatorOverviewPanel,
-  PortfolioTabPanel,
-  PreferencesTabPanel,
-  RatesTabPanel,
-} from "@/components/talent/profile-tab-panels";
 import {
   Film,
   IndianRupee,
@@ -48,7 +49,6 @@ import type {
   RateSuggestions,
   TalentMediaItem,
 } from "@/lib/api/types";
-import { pendingCompletenessItems } from "@/lib/talent-completeness";
 import { catalogLookups, useCatalog } from "@/services/catalog";
 import {
   useRateSuggestions,

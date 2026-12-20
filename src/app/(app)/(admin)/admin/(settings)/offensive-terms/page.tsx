@@ -7,8 +7,12 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import { length } from "@truecasting/validation";
 import { useId, useMemo, useState } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { AdminToolbar, DirtyActionBar } from "@/components/admin/admin-ui";
+import { termMatches } from "@/app/(app)/(admin)/admin/(settings)/offensive-terms/utils/terms";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
+import {
+  AdminToolbar,
+  DirtyActionBar,
+} from "@/app/(app)/(admin)/admin/components/admin-ui";
 import { Field, PageTitle, Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { DataTable } from "@/components/ui/data-table";
@@ -19,7 +23,6 @@ import { Pill } from "@/components/ui/status-badge";
 import { Textarea } from "@/components/ui/textarea";
 import { errorMessage, isApiError } from "@/lib/api/errors";
 import type { OffensiveTerm } from "@/lib/api/types";
-import { termMatches } from "@/lib/moderation/terms";
 import { showSuccessToast } from "@/lib/toast/toast-api";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
 import {

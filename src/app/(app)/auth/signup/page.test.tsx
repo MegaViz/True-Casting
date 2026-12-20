@@ -29,7 +29,7 @@ jest.mock("@/lib/auth-context", () => ({
   useAuth: () => ({ user: null, loading: false, applySession: jest.fn() }),
 }));
 
-jest.mock("@/lib/auth/phone-otp", () => ({
+jest.mock("@/app/(app)/auth/utils/phone-otp", () => ({
   DEV_OTP_CODE: "",
   normalizePhone: (p: string) => `+91${p}`,
   consentVersions: async () => ({ termsVersion: "1", privacyVersion: "1" }),

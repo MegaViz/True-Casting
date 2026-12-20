@@ -4,10 +4,13 @@
  */
 import type { Metadata } from "next";
 import { type CSSProperties, Suspense } from "react";
-import { ContactForm } from "@/components/landing/contact-form";
-import { LandingMedia } from "@/components/landing/landing-media";
-import { DisplayHeading, Eyebrow } from "@/components/landing/marketing-kit";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
+import { LandingMedia } from "@/app/(landing)/components/landing-media";
+import {
+  DisplayHeading,
+  Eyebrow,
+} from "@/app/(landing)/components/marketing-kit";
+import { Breadcrumbs } from "@/app/(landing)/components/seo/breadcrumbs";
+import { ContactForm } from "@/app/(landing)/contact/components/contact-form";
 import {
   ArrowRight,
   HelpCircle,

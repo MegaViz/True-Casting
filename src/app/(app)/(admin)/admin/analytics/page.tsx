@@ -3,9 +3,9 @@
 /** Analytics (Admin): sticky export header action, compact filter bar, 3-col KPIs, 2-col chart & dimension breakdown. */
 import dynamic from "next/dynamic";
 import { Suspense, useId, useMemo } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { AnalyticsOverview } from "@/components/admin/analytics-overview";
-import { InsightPanel } from "@/components/admin/insight-views";
+import { AnalyticsOverview } from "@/app/(app)/(admin)/admin/analytics/components/analytics-overview";
+import { InsightPanel } from "@/app/(app)/(admin)/admin/analytics/components/insight-views";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
 import {
   Field,
   PageHeaderActions,
@@ -33,7 +33,10 @@ import {
 import type { InsightView } from "@/services/platform";
 
 const BarChart = dynamic(
-  () => import("@/components/admin/bar-chart").then((m) => m.BarChart),
+  () =>
+    import("@/app/(app)/(admin)/admin/components/bar-chart").then(
+      (m) => m.BarChart,
+    ),
   {
     ssr: false,
     loading: () => <BarChartSkeleton />,

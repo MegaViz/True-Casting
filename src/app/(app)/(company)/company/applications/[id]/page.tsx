@@ -10,6 +10,10 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useState } from "react";
+import {
+  TalentHeader,
+  TalentProfileView,
+} from "@/app/(app)/(company)/company/components/talent-profile-view";
 import { UnlockChatDialog } from "@/components/common/chat/unlock-chat-dialog";
 import {
   DefinitionList,
@@ -22,10 +26,6 @@ import {
   ApplicationDetailSkeleton,
   CompactListSkeleton,
 } from "@/components/common/skeletons";
-import {
-  TalentHeader,
-  TalentProfileView,
-} from "@/components/company/talent-profile-view";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {

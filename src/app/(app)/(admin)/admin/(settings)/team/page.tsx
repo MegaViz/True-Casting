@@ -6,8 +6,11 @@
  */
 import type { ColumnDef } from "@tanstack/react-table";
 import { useId, useMemo, useState } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { AdminToolbar, DirtyActionBar } from "@/components/admin/admin-ui";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
+import {
+  AdminToolbar,
+  DirtyActionBar,
+} from "@/app/(app)/(admin)/admin/components/admin-ui";
 import { useReauth } from "@/components/common/auth/reauth-dialog";
 import {
   Field,

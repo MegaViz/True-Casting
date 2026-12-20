@@ -8,6 +8,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
+import { FeatureListingDialog } from "@/app/(app)/(company)/company/components/feature-listing-dialog";
 import { ListingView } from "@/components/common/listing-view";
 import {
   PageHeaderActions,
@@ -16,7 +17,6 @@ import {
   StatCard,
 } from "@/components/common/page-parts";
 import { ListingDetailSkeleton } from "@/components/common/skeletons";
-import { FeatureListingDialog } from "@/components/company/feature-listing-dialog";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import {

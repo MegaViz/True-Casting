@@ -3,8 +3,8 @@
  */
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { FullLandingPage } from "@/components/landing/full-landing-page";
-import { SiteSchema } from "@/components/seo/site-schema";
+import { FullLandingPage } from "@/app/(landing)/components/home/full-landing-page";
+import { SiteSchema } from "@/app/(landing)/components/home/site-schema";
 import { features } from "@/config/features";
 import type { PricingCatalog } from "@/lib/api/types";
 import { generateMetadata } from "@/lib/seo/metadata-generator";

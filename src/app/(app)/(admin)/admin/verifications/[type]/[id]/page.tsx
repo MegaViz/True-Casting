@@ -9,8 +9,8 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { ReviewBanner } from "@/components/admin/review-timer";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
+import { ReviewBanner } from "@/app/(app)/(admin)/admin/verifications/components/review-timer";
 import {
   DefinitionList,
   PageHeaderActions,

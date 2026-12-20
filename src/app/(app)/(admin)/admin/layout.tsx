@@ -9,11 +9,13 @@
 import type { Route } from "next";
 import { usePathname, useRouter } from "next/navigation";
 import { type ReactNode, useCallback, useEffect, useMemo } from "react";
-import { AdminPermissionsProvider } from "@/components/admin/admin-context";
+import { AdminPermissionsProvider } from "@/app/(app)/(admin)/admin/components/admin-context";
 import {
   EnvironmentBadge,
   GlobalSearch,
-} from "@/components/admin/admin-header-tools";
+} from "@/app/(app)/(admin)/admin/components/admin-header-tools";
+import { useIdleTimeout } from "@/app/(app)/(admin)/admin/hooks/use-idle-timeout";
+import { allowed } from "@/app/(app)/(admin)/admin/utils/permissions";
 import {
   MaintenanceBanner,
   SessionErrorScreen,
@@ -41,8 +43,6 @@ import { hasCode } from "@/lib/api/errors";
 import type { Permission } from "@/lib/api/types";
 import { isStaffMember, MFA_SETUP, STAFF_SIGN_IN } from "@/lib/auth/routes";
 import { useAuth } from "@/lib/auth-context";
-import { allowed } from "@/lib/permissions";
-import { useIdleTimeout } from "@/lib/shared/hooks/use-idle-timeout";
 import { RealtimeProvider } from "@/providers/realtime-provider";
 import { useAdminDashboard, useStaffPermissions } from "@/services/admin";
 import { useSupportInbox } from "@/services/support";

@@ -6,7 +6,7 @@
  */
 import type { Metadata, Route } from "next";
 import Link from "next/link";
-import { JsonLd } from "@/components/seo/json-ld";
+import { JsonLd } from "@/app/(landing)/components/seo/json-ld";
 import { project } from "@/config/project";
 import type { Catalog, PublicCompany } from "@/lib/api/types";
 import { formatDate } from "@/lib/format";

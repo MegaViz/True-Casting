@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { InvitationsSection } from "@/app/(app)/(talent)/home/applications/components/invitations-section";
+import { ApplicationDetailDrawer } from "@/app/(app)/(talent)/home/components/application-detail-drawer";
+import { OpportunityDrawer } from "@/app/(app)/(talent)/home/components/opportunity-drawer";
 import { PageTitle } from "@/components/common/page-parts";
 import { ApplicationsListSkeleton } from "@/components/common/skeletons";
 import { SlateStatCard } from "@/components/common/slate-stat-card";
-import { ApplicationDetailDrawer } from "@/components/talent/application-detail-drawer";
-import { InvitationsSection } from "@/components/talent/invitations-section";
-import { OpportunityDrawer } from "@/components/talent/opportunity-drawer";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { ArrowRight } from "@/components/ui/icons";

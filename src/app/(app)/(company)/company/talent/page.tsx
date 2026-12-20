@@ -8,17 +8,21 @@ import type { Route } from "next";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { type ReactNode, Suspense, useEffect, useMemo, useState } from "react";
-import { AddToShortlist } from "@/components/company/add-to-shortlist";
-import { ShortlistBar } from "@/components/company/shortlist-bar";
+import { AddToShortlist } from "@/app/(app)/(company)/company/components/add-to-shortlist";
+import { ShortlistBar } from "@/app/(app)/(company)/company/talent/components/shortlist-bar";
 
 const TalentProfileDrawer = dynamic(
   () =>
-    import("@/components/company/talent-profile-drawer").then(
-      (mod) => mod.TalentProfileDrawer,
-    ),
+    import(
+      "@/app/(app)/(company)/company/components/talent-profile-drawer"
+    ).then((mod) => mod.TalentProfileDrawer),
   { ssr: false },
 );
 
+import {
+  bucketOf,
+  ENGAGEMENT_BUCKETS,
+} from "@/app/(app)/(company)/company/utils/filter-buckets";
 import { Field, PageTitle, Section } from "@/components/common/page-parts";
 import { TalentSearchGridSkeleton } from "@/components/common/skeletons";
 import { useStateFilter } from "@/components/common/state-city-fields";
@@ -44,7 +48,6 @@ import { Pill } from "@/components/ui/status-badge";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useUrlState } from "@/hooks/use-url-state";
 import type { TalentSearchFilters } from "@/lib/api/types";
-import { bucketOf, ENGAGEMENT_BUCKETS } from "@/lib/filter-buckets";
 import {
   formatCount,
   formatPaise,

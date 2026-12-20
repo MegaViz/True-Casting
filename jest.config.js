@@ -17,7 +17,6 @@ const tsJest = (jsx) => [
 ];
 
 const moduleNameMapper = {
-  "^@/seed/(.*)$": "<rootDir>/seed/$1",
   "^@/(.*)$": "<rootDir>/src/$1",
   "^@truecasting/validation$": "<rootDir>/packages/validation/src/index.ts",
 };

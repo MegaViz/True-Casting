@@ -9,8 +9,8 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useId, useState } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { PriorityPill } from "@/components/admin/priority-pill";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
+import { PriorityPill } from "@/app/(app)/(admin)/admin/reports/components/priority-pill";
 import { ListingView } from "@/components/common/listing-view";
 import {
   DefinitionList,

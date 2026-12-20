@@ -5,16 +5,17 @@
  * Negotiation, Chat, Safety, Company tools, Admin review), Features FAQ, CTA.
  */
 import type { Metadata } from "next";
-import { FAQSection } from "@/components/faq/faq-section";
+import { FAQSection } from "@/app/(landing)/components/faq-section";
 import {
   CtaBand,
   FeatureCard,
   PageHero,
   Section,
   SectionHeader,
-} from "@/components/landing/marketing-kit";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { FAQSchema } from "@/components/seo/faq-schema";
+} from "@/app/(landing)/components/marketing-kit";
+import { Breadcrumbs } from "@/app/(landing)/components/seo/breadcrumbs";
+import { FAQSchema } from "@/app/(landing)/components/seo/faq-schema";
+import { featuresFaqs } from "@/app/(landing)/features/content/features-faq-data";
 import {
   BadgeCheck,
   Bell,
@@ -39,7 +40,6 @@ import {
 import { features } from "@/config/features";
 import { project } from "@/config/project";
 import { generateMetadata } from "@/lib/seo/metadata-generator";
-import { featuresFaqs } from "@/seed/demo/content/features-faq-data";
 
 export const metadata: Metadata = generateMetadata({
   title: "Casting and Brand Collaboration Features",

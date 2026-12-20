@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CompanyInviteForm } from "@/components/company/company-invite-form";
+import { CompanyInviteForm } from "@/app/(app)/auth/company/accept/components/company-invite-form";
 
 export const metadata: Metadata = {
   title: "Join a company workspace",

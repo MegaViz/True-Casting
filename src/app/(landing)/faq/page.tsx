@@ -1,11 +1,11 @@
 /** FAQ page (/faq, §11.4): shared 29 categorized FAQs with search, tabs, and FAQPage JSON-LD. */
 import type { Metadata } from "next";
-import { FaqDirectory } from "@/components/faq/faq-directory";
-import { CtaBand } from "@/components/landing/marketing-kit";
-import { FAQSchema } from "@/components/seo/faq-schema";
+import { CtaBand } from "@/app/(landing)/components/marketing-kit";
+import { FAQSchema } from "@/app/(landing)/components/seo/faq-schema";
+import { faqData } from "@/app/(landing)/content/faq-data";
+import { FaqDirectory } from "@/app/(landing)/faq/components/faq-directory";
 import { project } from "@/config/project";
 import { generateMetadata } from "@/lib/seo/metadata-generator";
-import { faqData } from "@/seed/demo/content/faq-data";
 
 export const metadata: Metadata = generateMetadata({
   title: "FAQ for Talent, Companies and Guardians",

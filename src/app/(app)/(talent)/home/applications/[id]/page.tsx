@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { ApplicationDetailContent } from "@/app/(app)/(talent)/home/components/application-detail-drawer";
 import { PageHeaderActions, PageTitle } from "@/components/common/page-parts";
-import { ApplicationDetailContent } from "@/components/talent/application-detail-drawer";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "@/components/ui/icons";
 

@@ -7,8 +7,8 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FAQSection } from "@/components/faq/faq-section";
-import { LandingMedia } from "@/components/landing/landing-media";
+import { FAQSection } from "@/app/(landing)/components/faq-section";
+import { LandingMedia } from "@/app/(landing)/components/landing-media";
 import {
   CtaBand,
   Eyebrow,
@@ -16,10 +16,11 @@ import {
   PrimaryLink,
   Section,
   SectionHeader,
-} from "@/components/landing/marketing-kit";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { FAQSchema } from "@/components/seo/faq-schema";
-import { JsonLd } from "@/components/seo/json-ld";
+} from "@/app/(landing)/components/marketing-kit";
+import { Breadcrumbs } from "@/app/(landing)/components/seo/breadcrumbs";
+import { FAQSchema } from "@/app/(landing)/components/seo/faq-schema";
+import { JsonLd } from "@/app/(landing)/components/seo/json-ld";
+import { getFaqsByCategories } from "@/app/(landing)/content/faq-data";
 import {
   ArrowRight,
   CheckCircle2,
@@ -35,7 +36,6 @@ import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { publicGet } from "@/lib/server/public-api";
 import { getRequiredSiteUrl } from "@/lib/site-config";
 import { unlockPricingLine } from "@/lib/unlock-pricing";
-import { getFaqsByCategories } from "@/seed/demo/content/faq-data";
 
 export const metadata: Metadata = generateMetadata({
   title: "Pricing and Chat Credits for Hiring Talent",

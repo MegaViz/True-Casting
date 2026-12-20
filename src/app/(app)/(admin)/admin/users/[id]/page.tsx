@@ -12,8 +12,8 @@ import { type ReactNode, useId, useState } from "react";
 import {
   RequirePermission,
   useAdminPermissions,
-} from "@/components/admin/admin-context";
-import { MemberActivityLog } from "@/components/admin/member-activity";
+} from "@/app/(app)/(admin)/admin/components/admin-context";
+import { MemberActivityLog } from "@/app/(app)/(admin)/admin/users/[id]/components/member-activity";
 import { useReauth } from "@/components/common/auth/reauth-dialog";
 import {
   DefinitionList,

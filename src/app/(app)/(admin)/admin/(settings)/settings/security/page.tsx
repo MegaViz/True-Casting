@@ -3,7 +3,7 @@
 import {
   StaffDevicesSection,
   StaffPasswordSection,
-} from "@/components/admin/staff-account";
+} from "@/app/(app)/(admin)/admin/(settings)/settings/components/staff-account";
 import { SecuritySettings } from "@/components/common/security-settings";
 
 export default function StaffSecurityPage() {

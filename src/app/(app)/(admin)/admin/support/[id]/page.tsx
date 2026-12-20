@@ -8,7 +8,7 @@ import { useCallback, useState } from "react";
 import {
   RequirePermission,
   useAdminPermissions,
-} from "@/components/admin/admin-context";
+} from "@/app/(app)/(admin)/admin/components/admin-context";
 import {
   DefinitionList,
   PageHeaderActions,

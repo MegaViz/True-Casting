@@ -6,9 +6,9 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FAQSection } from "@/components/faq/faq-section";
-import { CompaniesHero } from "@/components/landing/companies-hero";
-import { LandingMedia } from "@/components/landing/landing-media";
+import { CompaniesHero } from "@/app/(landing)/companies/components/companies-hero";
+import { FAQSection } from "@/app/(landing)/components/faq-section";
+import { LandingMedia } from "@/app/(landing)/components/landing-media";
 import {
   CompareTable,
   CtaBand,
@@ -21,9 +21,10 @@ import {
   StatusPill,
   StepTimeline,
   StickyMobileCta,
-} from "@/components/landing/marketing-kit";
-import { ProductScreen } from "@/components/landing/product-mockups";
-import { FAQSchema } from "@/components/seo/faq-schema";
+} from "@/app/(landing)/components/marketing-kit";
+import { ProductScreen } from "@/app/(landing)/components/product-mockups";
+import { FAQSchema } from "@/app/(landing)/components/seo/faq-schema";
+import { getFaqsByCategories } from "@/app/(landing)/content/faq-data";
 import {
   ArrowRight,
   BadgeCheck,
@@ -36,7 +37,6 @@ import { features } from "@/config/features";
 import type { PricingCatalog } from "@/lib/api/types";
 import { generateMetadata } from "@/lib/seo/metadata-generator";
 import { publicGet } from "@/lib/server/public-api";
-import { getFaqsByCategories } from "@/seed/demo/content/faq-data";
 
 export const metadata: Metadata = generateMetadata({
   title: "Hire Actors, Creators & Crew in Hyderabad",

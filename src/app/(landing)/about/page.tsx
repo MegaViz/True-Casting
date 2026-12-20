@@ -4,7 +4,7 @@
  * Where we're starting (absorbs "Made in Hyderabad"), Press and partnerships card, CTA.
  */
 import type { Metadata } from "next";
-import { LandingMedia } from "@/components/landing/landing-media";
+import { LandingMedia } from "@/app/(landing)/components/landing-media";
 import {
   CtaBand,
   DisplayHeading,
@@ -13,9 +13,9 @@ import {
   Section,
   SectionHeader,
   SplitFeature,
-} from "@/components/landing/marketing-kit";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { JsonLd } from "@/components/seo/json-ld";
+} from "@/app/(landing)/components/marketing-kit";
+import { Breadcrumbs } from "@/app/(landing)/components/seo/breadcrumbs";
+import { JsonLd } from "@/app/(landing)/components/seo/json-ld";
 import { Mail } from "@/components/ui/icons";
 import { project } from "@/config/project";
 import { generateMetadata } from "@/lib/seo/metadata-generator";

@@ -4,13 +4,13 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { WalletNav } from "@/app/(app)/(company)/company/wallet/components/wallet-nav";
 import {
   PageHeaderActions,
   PageTitle,
   Section,
   StatCard,
 } from "@/components/common/page-parts";
-import { WalletNav } from "@/components/company/wallet-nav";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { DataTable } from "@/components/ui/data-table";

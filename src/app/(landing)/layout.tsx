@@ -3,7 +3,7 @@
  */
 import "@/app/globals.css";
 import "./landing.css";
-import { LandingShell } from "@/components/landing/landing-shell";
+import { LandingShell } from "@/app/(landing)/components/shell/landing-shell";
 import {
   fontClassNames,
   metadata as rootMetadata,

@@ -5,8 +5,8 @@
  * Safety FAQ (5) with FAQPage schema, Last updated note, and direct safety team contact.
  */
 import type { Metadata } from "next";
-import { FAQSection } from "@/components/faq/faq-section";
-import { LandingMedia } from "@/components/landing/landing-media";
+import { FAQSection } from "@/app/(landing)/components/faq-section";
+import { LandingMedia } from "@/app/(landing)/components/landing-media";
 import {
   CtaBand,
   FeatureCard,
@@ -15,11 +15,13 @@ import {
   SectionHeader,
   SplitFeature,
   StepTimeline,
-} from "@/components/landing/marketing-kit";
-import { ProductScreen } from "@/components/landing/product-mockups";
-import { SafetyTipsAccordion } from "@/components/landing/safety-tips-accordion";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { FAQSchema } from "@/components/seo/faq-schema";
+} from "@/app/(landing)/components/marketing-kit";
+import { ProductScreen } from "@/app/(landing)/components/product-mockups";
+import { Breadcrumbs } from "@/app/(landing)/components/seo/breadcrumbs";
+import { FAQSchema } from "@/app/(landing)/components/seo/faq-schema";
+import { getFaqsByCategories } from "@/app/(landing)/content/faq-data";
+import { SafetyTipsAccordion } from "@/app/(landing)/safety/components/safety-tips-accordion";
+import type { LandingMediaId } from "@/app/(landing)/utils/media";
 import {
   FileCheck2,
   IdCard,
@@ -29,9 +31,7 @@ import {
   XCircle,
 } from "@/components/ui/icons";
 import { project } from "@/config/project";
-import type { LandingMediaId } from "@/lib/landing/media";
 import { generateMetadata } from "@/lib/seo/metadata-generator";
-import { getFaqsByCategories } from "@/seed/demo/content/faq-data";
 
 export const metadata: Metadata = generateMetadata({
   title: "Casting Safety, Verification and Reporting",

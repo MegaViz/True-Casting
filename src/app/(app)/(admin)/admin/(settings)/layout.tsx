@@ -6,7 +6,8 @@
  * the main admin sidebar; the route group keeps their /admin/x URLs).
  */
 import { type ReactNode, useMemo } from "react";
-import { useAdminPermissions } from "@/components/admin/admin-context";
+import { useAdminPermissions } from "@/app/(app)/(admin)/admin/components/admin-context";
+import { allowed } from "@/app/(app)/(admin)/admin/utils/permissions";
 import {
   type SettingsGroup,
   type SettingsItem,
@@ -24,7 +25,6 @@ import {
   UsersRound,
 } from "@/components/ui/icons";
 import type { Permission } from "@/lib/api/types";
-import { allowed } from "@/lib/permissions";
 
 const PERSONAL: SettingsItem[] = [
   {

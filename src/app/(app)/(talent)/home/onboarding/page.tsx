@@ -14,11 +14,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { MaintenanceBanner } from "@/components/common/account-screens";
-import { AuthHeader } from "@/components/common/auth/auth-header";
-import { OnboardingLayout } from "@/components/common/auth/onboarding-layout";
-import { Section } from "@/components/common/page-parts";
-import { SignOutConfirmDialog } from "@/components/common/sign-out-confirm-dialog";
 import {
   BasicStep,
   CastingStep,
@@ -29,7 +24,12 @@ import {
   RatesStep,
   RolesStep,
   type StepProps,
-} from "@/components/talent/setup-steps";
+} from "@/app/(app)/(talent)/home/components/setup-steps";
+import { MaintenanceBanner } from "@/components/common/account-screens";
+import { AuthHeader } from "@/components/common/auth/auth-header";
+import { OnboardingLayout } from "@/components/common/auth/onboarding-layout";
+import { Section } from "@/components/common/page-parts";
+import { SignOutConfirmDialog } from "@/components/common/sign-out-confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { ErrorPanel } from "@/components/ui/query-state";
 import { FormSkeleton } from "@/components/ui/skeleton";

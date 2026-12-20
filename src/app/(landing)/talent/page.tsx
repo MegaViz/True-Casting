@@ -6,8 +6,8 @@
  */
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FAQSection } from "@/components/faq/faq-section";
-import { LandingMedia } from "@/components/landing/landing-media";
+import { FAQSection } from "@/app/(landing)/components/faq-section";
+import { LandingMedia } from "@/app/(landing)/components/landing-media";
 import {
   CtaBand,
   FeatureCard,
@@ -17,11 +17,13 @@ import {
   SplitFeature,
   StatusPill,
   StickyMobileCta,
-} from "@/components/landing/marketing-kit";
-import { ProductScreen } from "@/components/landing/product-mockups";
-import { Reveal } from "@/components/landing/scroll-reveal";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { FAQSchema } from "@/components/seo/faq-schema";
+} from "@/app/(landing)/components/marketing-kit";
+import { ProductScreen } from "@/app/(landing)/components/product-mockups";
+import { Reveal } from "@/app/(landing)/components/scroll-reveal";
+import { Breadcrumbs } from "@/app/(landing)/components/seo/breadcrumbs";
+import { FAQSchema } from "@/app/(landing)/components/seo/faq-schema";
+import { getFaqsByCategories } from "@/app/(landing)/content/faq-data";
+import { TALENT_CATEGORIES } from "@/app/(landing)/utils/media";
 import {
   ArrowRight,
   BadgeCheck,
@@ -35,9 +37,7 @@ import {
   ShieldCheck,
   Video,
 } from "@/components/ui/icons";
-import { TALENT_CATEGORIES } from "@/lib/landing/media";
 import { generateMetadata } from "@/lib/seo/metadata-generator";
-import { getFaqsByCategories } from "@/seed/demo/content/faq-data";
 
 export const metadata: Metadata = generateMetadata({
   title: "Free Casting Calls & Brand Collabs for Talent",

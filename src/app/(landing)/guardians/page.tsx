@@ -4,8 +4,8 @@
  * IMG-GRD-02 film-set band, Minors FAQ, and guardian contact card.
  */
 import type { Metadata } from "next";
-import { FAQSection } from "@/components/faq/faq-section";
-import { LandingMedia } from "@/components/landing/landing-media";
+import { FAQSection } from "@/app/(landing)/components/faq-section";
+import { LandingMedia } from "@/app/(landing)/components/landing-media";
 import {
   CtaBand,
   FeatureCard,
@@ -13,9 +13,10 @@ import {
   Section,
   SectionHeader,
   StepTimeline,
-} from "@/components/landing/marketing-kit";
-import { Breadcrumbs } from "@/components/seo/breadcrumbs";
-import { FAQSchema } from "@/components/seo/faq-schema";
+} from "@/app/(landing)/components/marketing-kit";
+import { Breadcrumbs } from "@/app/(landing)/components/seo/breadcrumbs";
+import { FAQSchema } from "@/app/(landing)/components/seo/faq-schema";
+import { getFaqsByCategories } from "@/app/(landing)/content/faq-data";
 import {
   BadgeCheck,
   EyeOff,
@@ -25,7 +26,6 @@ import {
 } from "@/components/ui/icons";
 import { project } from "@/config/project";
 import { generateMetadata } from "@/lib/seo/metadata-generator";
-import { getFaqsByCategories } from "@/seed/demo/content/faq-data";
 
 export const metadata: Metadata = generateMetadata({
   title: "Casting for Child Artists: A Guardian Guide",

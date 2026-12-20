@@ -5,9 +5,9 @@ import type { ColumnDef } from "@tanstack/react-table";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { AdminToolbar } from "@/components/admin/admin-ui";
-import { ReviewTimer } from "@/components/admin/review-timer";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
+import { AdminToolbar } from "@/app/(app)/(admin)/admin/components/admin-ui";
+import { ReviewTimer } from "@/app/(app)/(admin)/admin/verifications/components/review-timer";
 import { PageTitle } from "@/components/common/page-parts";
 import { DataTable } from "@/components/ui/data-table";
 import {

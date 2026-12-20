@@ -2,10 +2,10 @@
 
 /** Company admins: brand profile, GST billing details, public page and business verification. */
 import Link from "next/link";
+import { CompanyProfileForm } from "@/app/(app)/(company)/company/settings/company/components/company-profile-form";
+import { RepresentativeIdSection } from "@/app/(app)/(company)/company/settings/company/components/representative-id";
 import { HandleEditor } from "@/components/common/handle-editor";
 import { PageHeaderActions, Section } from "@/components/common/page-parts";
-import { CompanyProfileForm } from "@/components/company/company-profile-form";
-import { RepresentativeIdSection } from "@/components/company/representative-id";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck } from "@/components/ui/icons";
 import { FormSkeleton } from "@/components/ui/skeleton";

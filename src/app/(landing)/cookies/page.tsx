@@ -1,7 +1,7 @@
 /**
  * Cookie policy (/cookies, §11.7).
  */
-import { LegalLayout } from "@/components/landing/legal-layout";
+import { LegalLayout } from "@/app/(landing)/components/legal-layout";
 import { project } from "@/config/project";
 
 export default function CookiePolicyPage() {

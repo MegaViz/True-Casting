@@ -19,16 +19,16 @@ import { Suspense } from "react";
 import {
   RequirePermission,
   useAdminPermissions,
-} from "@/components/admin/admin-context";
-import { ErrorsPanel } from "@/components/admin/system/errors-panel";
+} from "@/app/(app)/(admin)/admin/components/admin-context";
+import { ErrorsPanel } from "@/app/(app)/(admin)/admin/system/components/errors-panel";
 import {
   OverviewPanel,
   SystemHeaderMeta,
   type SystemTab,
   SystemTitleShell,
-} from "@/components/admin/system/overview-panel";
-import { QueuesPanel } from "@/components/admin/system/queues-panel";
-import { SystemHealthSkeleton } from "@/components/admin/system/system-skeleton";
+} from "@/app/(app)/(admin)/admin/system/components/overview-panel";
+import { QueuesPanel } from "@/app/(app)/(admin)/admin/system/components/queues-panel";
+import { SystemHealthSkeleton } from "@/app/(app)/(admin)/admin/system/components/system-skeleton";
 import { PageHeaderActions } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import {

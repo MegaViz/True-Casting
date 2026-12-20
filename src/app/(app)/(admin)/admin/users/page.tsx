@@ -8,8 +8,8 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import {
   RequirePermission,
   useAdminPermissions,
-} from "@/components/admin/admin-context";
-import { AdminToolbar } from "@/components/admin/admin-ui";
+} from "@/app/(app)/(admin)/admin/components/admin-context";
+import { AdminToolbar } from "@/app/(app)/(admin)/admin/components/admin-ui";
 import { PageHeaderActions, PageTitle } from "@/components/common/page-parts";
 import { useStateFilter } from "@/components/common/state-city-fields";
 import { MemberChatDrawer } from "@/components/common/support/team-chat";

@@ -7,9 +7,15 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import { number, pattern } from "@truecasting/validation";
 import { Suspense, useId, useMemo, useState } from "react";
-import { RequirePermission } from "@/components/admin/admin-context";
-import { AdminToolbar, DirtyActionBar } from "@/components/admin/admin-ui";
-import { cleanLabels, LabelsFields } from "@/components/admin/labels-fields";
+import {
+  cleanLabels,
+  LabelsFields,
+} from "@/app/(app)/(admin)/admin/(settings)/components/labels-fields";
+import { RequirePermission } from "@/app/(app)/(admin)/admin/components/admin-context";
+import {
+  AdminToolbar,
+  DirtyActionBar,
+} from "@/app/(app)/(admin)/admin/components/admin-ui";
 import { Field, PageTitle, Section } from "@/components/common/page-parts";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";

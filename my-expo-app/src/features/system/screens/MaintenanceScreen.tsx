@@ -2,7 +2,7 @@ import { Wrench } from '@/components/icons';
 import { useTranslation } from 'react-i18next';
 
 import { useAppConfig } from '@/api/account';
-import { SystemMessage } from '@/components/system/SystemMessage';
+import { SystemMessage } from '@/features/system/components/SystemMessage';
 import { Button } from '@/components/ui';
 
 export default function Maintenance() {

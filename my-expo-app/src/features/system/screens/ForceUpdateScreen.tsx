@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
 import { useAppConfig } from '@/api/account';
-import { SystemMessage } from '@/components/system/SystemMessage';
+import { SystemMessage } from '@/features/system/components/SystemMessage';
 import { Button } from '@/components/ui';
 import { env } from '@/config/env';
 import { appStoreUrl } from '@/lib/storeLinks';

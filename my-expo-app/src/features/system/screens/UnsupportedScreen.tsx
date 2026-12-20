@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { SignOutSheet } from '@/components/common/SignOutSheet';
-import { SystemMessage } from '@/components/system/SystemMessage';
+import { SystemMessage } from '@/features/system/components/SystemMessage';
 import { Button } from '@/components/ui';
 
 /** Staff accounts work in the admin web panel, not in the app. */

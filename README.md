@@ -106,26 +106,42 @@ Open http://localhost:3000. With `ADMIN_ON_MAIN_HOST=true` the admin panel is at
 | `npm test` | Jest unit tests |
 | `npm run test:e2ee` | E2EE engine self-tests (WebCrypto, noble, Hermes providers) |
 | `npm run bundle:budget` | Per-route JS budget check (after a build) |
-| `npm run sync:project` / `check:project` | Copy or verify `config/project.ts` in the API |
+| `npm run sync:project` / `check:project` | Copy or verify `src/config/project.ts` in the API |
 
-## 🗂️ Project Structure
+## 🗂️ Folder Structure & Conventions
+
+The web app lives in `src/`. Config files, `public/`, `packages/` (shared with mobile), `docs/`, `context/` and all AI-context markdown stay at the repo root.
 
 ```text
-app/
-├─ (landing)/          Marketing pages, OpenGraph images
-├─ (app)/
-│  ├─ auth/            Sign-in, sign-up, 2FA, reset, staff sign-in
-│  ├─ (talent)/        Talent workspace
-│  ├─ (company)/       Company workspace
-│  └─ (admin)/         Admin panel
-└─ api/                BFF proxy (/api/auth, /api/v1) and /api/health
-components/            UI by surface: admin, auth, company, talent, landing, layout, ui…
-lib/                   API client, auth, realtime, E2EE, validation, utilities
-config/                Project and feature configuration
-packages/              Shared validation schemas (web + mobile) and design tokens
-proxy.ts               Host routing, security headers and CSP
-public/                Static assets
+src/
+├─ app/            Routes only. page.tsx / layout.tsx stay thin.
+│  ├─ (landing)/   Public site (own root layout)
+│  └─ (app)/       auth/, (talent)/home, (company)/company, (admin)/admin (own root layout)
+├─ components/     Used by 2+ surfaces only: ui/ (primitives), layout/ (app shell), common/ (composites)
+├─ services/       One module per API domain: typed calls + TanStack Query hooks
+├─ lib/            API client (lib/api), auth, e2ee, realtime, server-only BFF code (lib/server), utilities
+├─ providers/      React context/state providers
+├─ hooks/          Shared hooks
+├─ store/          Zustand stores
+├─ config/         project.ts (brand source of truth), feature flags
+├─ types/          Shared types
+└─ proxy.ts        Next 16 proxy (host routing, CSP, headers)
 ```
+
+**Where does new code go?** Put it in the *nearest route folder that contains every page using it*:
+
+1. Used by one page → `that-page/components/` (also `hooks/`, `utils/`, `content/`, `types.ts`).
+2. Used by several pages of one surface → that surface's root, for example `src/app/(app)/(company)/company/components/`.
+3. Used by 2+ surfaces (for example company **and** talent) → `src/components/common/` (or `ui/` for a primitive, `layout/` for shell pieces).
+4. When a page-local file gains a second user elsewhere, move it up (`git mv`) to the next level. Search with `git grep` before deciding.
+
+**Rules**
+- Import with `@/…` (maps to `src/`); no `../` across folders.
+- Files and folders are kebab-case; components export PascalCase names; hooks `use-x.ts` → `useX`.
+- Tests sit beside their subject: `*.test.ts` (logic, node) and `*.test.tsx` (components, jsdom).
+- Never name a non-route file `page`, `layout`, `loading`, `error`, `not-found`, `template`, `default`, `route`, `icon`, `opengraph-image`, `sitemap`, `robots` or `manifest` inside `src/app/`: Next treats those names as special.
+- There is deliberately no `src/app/layout.tsx`: each route group owns its `<html>`.
+- API calls go through `src/services/*` hooks, never `fetch` in components.
 
 ## 📚 Docs
 

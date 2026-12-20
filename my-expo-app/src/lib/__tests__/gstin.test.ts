@@ -1,4 +1,4 @@
-import { gstinProblem, normalizeGstin } from '../gstin';
+import { gstinProblem, normalizeGstin } from '@/lib/gstin';
 
 describe('gstin', () => {
   it('normalizes spaces, hyphens and case', () => {

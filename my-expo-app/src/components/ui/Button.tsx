@@ -17,7 +17,7 @@ import Animated, {
 
 import { ArrowRight } from '@/components/icons';
 import { colors, fonts, gradients, radius, springs } from '@/theme';
-import { AppText } from './AppText';
+import { AppText } from '@/components/ui/AppText';
 
 type Variant = 'primary' | 'outline' | 'dark' | 'ghost';
 type Size = 'lg' | 'md' | 'sm';

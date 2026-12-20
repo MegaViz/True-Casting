@@ -7,9 +7,9 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import { api, seg } from './client';
-import { compactQuery, useCursorList } from './hooks';
-import type { Page } from './types';
+import { api, seg } from '@/api/client';
+import { compactQuery, useCursorList } from '@/api/hooks';
+import type { Page } from '@/api/types';
 
 export type SupportCategory =
   'ACCOUNT' | 'PAYMENT' | 'VERIFICATION' | 'TECHNICAL' | 'APPEAL' | 'OTHER';

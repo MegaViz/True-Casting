@@ -1,7 +1,0 @@
-"use client";
-
-import { SupportInboxView } from "@/components/support/support-views";
-
-export default function SupportPage() {
-  return <SupportInboxView base="/home" />;
-}

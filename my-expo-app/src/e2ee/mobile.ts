@@ -12,8 +12,8 @@ import { nobleCryptoProvider } from 'ts-mls';
 
 import { api } from '@/api/client';
 
-import { type DecryptFailure, type E2eeApi, E2eeEngine, type E2eeStore } from './engine';
-import { installSubtleShim } from './subtle-shim';
+import { type DecryptFailure, type E2eeApi, E2eeEngine, type E2eeStore } from '@/e2ee/engine';
+import { installSubtleShim } from '@/e2ee/subtle-shim';
 
 const KEY_NAME = 'tc.e2ee.storeKey';
 

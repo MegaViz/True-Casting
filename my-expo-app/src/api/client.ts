@@ -9,9 +9,9 @@ import * as Crypto from 'expo-crypto';
 import { cachedDeviceId, getDeviceId } from '@/auth/device';
 import { tokens } from '@/auth/tokens';
 import { env } from '@/config/env';
-import { ApiError, type ApiErrorBody, SESSION_END_CODES } from './errors';
-import { parseContract, sessionSchema } from './schemas';
-import type { SessionPayload } from './types';
+import { ApiError, type ApiErrorBody, SESSION_END_CODES } from '@/api/errors';
+import { parseContract, sessionSchema } from '@/api/schemas';
+import type { SessionPayload } from '@/api/types';
 
 export type QueryValue = string | number | boolean | null | undefined;
 export type Query = Record<string, QueryValue | QueryValue[]>;

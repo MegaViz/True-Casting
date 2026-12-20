@@ -3,8 +3,14 @@ import type { StyleProp, ViewStyle } from 'react-native';
 
 import type { MediaKind, MediaView } from '@/api/types';
 import { UploadTile } from '@/components/ui';
-import { chooseSource, pickDocument, pickImage, pickVideo, type PickedFile } from './pickers';
-import { useUpload } from './useUpload';
+import {
+  chooseSource,
+  pickDocument,
+  pickImage,
+  pickVideo,
+  type PickedFile,
+} from '@/upload/pickers';
+import { useUpload } from '@/upload/useUpload';
 
 export type SlotSource = 'image' | 'selfie' | 'video' | 'document';
 

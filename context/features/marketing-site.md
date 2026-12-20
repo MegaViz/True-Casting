@@ -1,15 +1,15 @@
 ---
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 status: stable
 ---
 ## Purpose
 Public, indexable website: landing page, audience pages (talent, companies, brand collabs, casting calls, guardians), features, pricing, safety, community guidelines, FAQ, about, contact, download, legal pages, and public listing share pages (`/l/[slug]`) with Open Graph and Twitter images. Also AI/SEO surfaces (`llms.txt`, JSON-LD, sitemap).
 
 ## User Flow
-Visitors browse static/ISR pages, read pricing (fetched from `GET /public/pricing`, revalidate 300 s), send the contact form (`POST /public/contact`), open a shared listing page (`/l/<slug>`, from `GET /public/listings/:slug`) with crawlable related listing links and app-link handoff (`/.well-known/apple-app-site-association`, `assetlinks.json`), and sign up or sign in through `/auth/*` CTAs. Cookie consent banner/preferences (`components/cookie-*.tsx`, `CookieConsentProvider`) gate non-essential cookies.
+Visitors browse static/ISR pages, read pricing (fetched from `GET /public/pricing`, revalidate 300 s), send the contact form (`POST /public/contact`), open a shared listing page (`/l/<slug>`, from `GET /public/listings/:slug`) with crawlable related listing links and app-link handoff (`/.well-known/apple-app-site-association`, `assetlinks.json`), and sign up or sign in through `/auth/*` CTAs. Cookie consent banner/preferences (`src/components/cookie-*.tsx`, `CookieConsentProvider`) gate non-essential cookies.
 
 ## API Endpoints Touched
-`GET /public/pricing`, `GET /public/listings/:slug`, `GET /public/listings/index/shares`, `GET /public/banners` (WEB_LANDING placement), `POST /public/contact`, `GET /public/catalog` (server reads in `lib/server/public-api.ts`). Web routes: `/`, `/about`, `/brand-collabs`, `/casting-calls`, `/community-guidelines`, `/companies`, `/contact`, `/cookies`, `/download`, `/faq`, `/features`, `/guardians`, `/l/[slug]`, `/pricing`, `/privacy`, `/safety`, `/talent`, `/terms` (the homepage uses the shared social preview and nested pages generate their own social images), plus `robots.ts`, `sitemap.ts`, `manifest.ts`.
+`GET /public/pricing`, `GET /public/listings/:slug`, `GET /public/listings/index/shares`, `GET /public/banners` (WEB_LANDING placement), `POST /public/contact`, `GET /public/catalog` (server reads in `src/lib/server/public-api.ts`). Web routes: `/`, `/about`, `/brand-collabs`, `/casting-calls`, `/community-guidelines`, `/companies`, `/contact`, `/cookies`, `/download`, `/faq`, `/features`, `/guardians`, `/l/[slug]`, `/pricing`, `/privacy`, `/safety`, `/talent`, `/terms` (the homepage uses the shared social preview and nested pages generate their own social images), plus `robots.ts`, `sitemap.ts`, `manifest.ts`.
 
 ## DB Models/Tables Touched
 None directly (reads through the API): `CreditPack`, `Plan`, `PricingSetting` (pricing page), `Listing` (share pages), `Banner`.
@@ -18,9 +18,9 @@ None directly (reads through the API): `CreditPack`, `Plan`, `PricingSetting` (p
 `NEXT_PUBLIC_FEATURE_MARKETING_SITE=false` redirects `/` to sign-in; `NEXT_PUBLIC_FEATURE_COMPANY_WEB_ACCESS` toggles the company web-access note on `/companies`; `NEXT_PUBLIC_FEATURE_PUBLIC_ROADMAP` shows the "coming later" block on `/features` (hidden until client sign-off). Pricing copy must match the pricing catalog from the API.
 
 ## Related File Paths
-- Routes: `app/(landing)/**` (own `layout.tsx` and `error.tsx`), `app/{robots,sitemap,manifest}.ts`, `app/.well-known/**`.
-- Components: `components/landing/` (full-landing-page, navbar, footer, hero, home-sections, how-it-works, safety, contact-form, companies-hero, marketing-kit, motion, scroll-reveal, landing media provider, legal layout); styles in `app/(landing)/landing.css`, `components/faq/`, `components/seo/` (`JsonLd`, `Breadcrumbs`, `FAQSchema`, `SiteSchema`), `components/cookie-*.tsx`.
-- Libs: `lib/landing/` (media registry/scanner), `lib/seo/og-image.tsx`, `lib/shared/seo/{metadata-generator,schema-generator}.ts`, `lib/site-config.ts`, `lib/server/public-api.ts`, `config/{project,features}.ts`, `seed/demo/content/` (FAQ content), `public/{llms.txt,llms-full.txt,ai.txt,humans.txt,images/landing,badges,brand}`.
+- Routes: `src/app/(landing)/**` (own `layout.tsx` and `error.tsx`), `src/app/{robots,sitemap,manifest}.ts`, `src/app/.well-known/**`.
+- Components: `src/components/landing/` (full-landing-page, navbar, footer, hero, home-sections, how-it-works, safety, contact-form, companies-hero, marketing-kit, motion, scroll-reveal, landing media provider, legal layout); styles in `src/app/(landing)/landing.css`, `src/components/faq/`, `src/components/seo/` (`JsonLd`, `Breadcrumbs`, `FAQSchema`, `SiteSchema`), `src/components/cookie-*.tsx`.
+- Libs: `src/lib/landing/` (media registry/scanner), `src/app/(landing)/utils/og-image.tsx`, `src/lib/shared/seo/{metadata-generator,schema-generator}.ts`, `src/lib/site-config.ts`, `src/lib/server/public-api.ts`, `src/config/{project,features}.ts`, `seed/demo/content/` (FAQ content), `public/{llms.txt,llms-full.txt,ai.txt,humans.txt,images/landing,badges,brand}`.
 - Docs: `docs/LANDING_REDESIGN.md`, `docs/MARKETING_BLUEPRINT.md`, `docs/assets/image-log.md`, `PRODUCT.md`, `DESIGN.md`.
 
 ## Known Issues / Edge Cases

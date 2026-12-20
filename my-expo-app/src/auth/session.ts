@@ -13,8 +13,8 @@ import type { PublicMember, SessionPayload } from '@/api/types';
 import { env } from '@/config/env';
 import i18n from '@/i18n';
 import { clearMemberStorage, prefs } from '@/lib/storage';
-import { getDeviceId } from './device';
-import { tokens } from './tokens';
+import { getDeviceId } from '@/auth/device';
+import { tokens } from '@/auth/tokens';
 
 type Status = 'loading' | 'signedOut' | 'signedIn';
 

@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 status: stable
 ---
 # Architecture
@@ -40,14 +40,14 @@ Global guards run in this order (`app.module.ts`): `TrustedOriginGuard` (origin 
 - Refresh token: opaque, hashed at rest, rotated on every use with reuse detection (replay revokes the whole family). Web: HttpOnly cookie via BFF; mobile: body + secure store (`X-Client: mobile`).
 - Talent and companies sign in with **phone OTP** (or email/password where enabled); staff use email + password + TOTP (`STAFF_MFA_REQUIRED` in production), staff idle timeout 30 min.
 - Passwords: Argon2id, lockout after 5 failures / 15 min, anti-enumeration responses.
-- Web token lives only in memory (`lib/bff-api-client.ts`), refreshed under a Web Lock and broadcast across tabs. Never store tokens in `localStorage`/`sessionStorage`.
+- Web token lives only in memory (`src/lib/bff-api-client.ts`), refreshed under a Web Lock and broadcast across tabs. Never store tokens in `localStorage`/`sessionStorage`.
 
 ## Web (Next.js 16)
 
-- No root `app/layout.tsx`; each group owns `<html>`: `(landing)` (marketing, own layout) and `(app)` (auth + signed-in surfaces; `force-dynamic` so the per-request CSP nonce from `proxy.ts` reaches scripts; `data-surface="app"`).
-- `proxy.ts`: host routing (`admin.<domain>` serves `/admin`; `/admin` on the main host is 404 unless `ADMIN_ON_MAIN_HOST=true`), CSP with nonce, security headers, noindex on private surfaces.
-- BFF (`app/api/auth/[...path]`, `app/api/v1/[...path]` → `lib/server/backend-proxy.ts`): rejects cookie-bearing mutations from foreign origins (`CSRF_ORIGIN_BLOCKED`), signs client IP (`X-TC-Client-IP`, `X-TC-Ts`, `X-TC-Sig` with `BFF_SHARED_SECRET`), adds `X-Client: web`, 20 s timeout, passes API error bodies through.
-- Data layer: `lib/api/*` typed client + TanStack Query hooks + `keys.ts`; UI error copy from `lib/api/errors.ts` (switch on `code`, never on message).
+- No root `src/app/layout.tsx`; each group owns `<html>`: `(landing)` (marketing, own layout) and `(app)` (auth + signed-in surfaces; `force-dynamic` so the per-request CSP nonce from `src/proxy.ts` reaches scripts; `data-surface="app"`).
+- `src/proxy.ts`: host routing (`admin.<domain>` serves `/admin`; `/admin` on the main host is 404 unless `ADMIN_ON_MAIN_HOST=true`), CSP with nonce, security headers, noindex on private surfaces.
+- BFF (`src/app/api/auth/[...path]`, `src/app/api/v1/[...path]` → `src/lib/server/backend-proxy.ts`): rejects cookie-bearing mutations from foreign origins (`CSRF_ORIGIN_BLOCKED`), signs client IP (`X-TC-Client-IP`, `X-TC-Ts`, `X-TC-Sig` with `BFF_SHARED_SECRET`), adds `X-Client: web`, 20 s timeout, passes API error bodies through.
+- Data layer: `src/lib/api/*` typed client + TanStack Query hooks + `keys.ts`; UI error copy from `src/lib/api/errors.ts` (switch on `code`, never on message).
 - Layout guards by account type/role live in the `layout.tsx` of `(talent)/member`, `(company)/company`, `(admin)/admin`.
 
 ## Background jobs

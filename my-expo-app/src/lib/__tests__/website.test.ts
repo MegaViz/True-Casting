@@ -1,4 +1,4 @@
-import { normalizeWebsite, validWebsite } from '../website';
+import { normalizeWebsite, validWebsite } from '@/lib/website';
 
 it('preserves a social handle and normalizes a bare domain', () => {
   expect(normalizeWebsite(' @studio.one ')).toBe('@studio.one');

@@ -14,8 +14,8 @@ import {
 
 import { ChevronDown, Eye, EyeOff } from '@/components/icons';
 import { colors, fonts, radius } from '@/theme';
-import { AppText } from './AppText';
-import { ScalePressable } from './Motion';
+import { AppText } from '@/components/ui/AppText';
+import { ScalePressable } from '@/components/ui/Motion';
 
 /** `true` only colours the border; a string also shows the message under the field. */
 type FieldErrorValue = boolean | string | undefined;

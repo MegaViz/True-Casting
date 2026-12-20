@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-09
+last_updated: 2026-12-20
 status: stable
 ---
 ## Purpose
@@ -22,15 +22,15 @@ Pricing settings drive credit economics (unlock cost, refund window, signup cred
 
 ## Related File Paths
 - API: `nestjs-backend/src/modules/catalog/` (`catalog.controller.ts`, `catalog.service.ts`, `catalog.admin.ts`, `pricing.service.ts`), `src/modules/content/content.controller.ts` (banners, contact form), `src/core/config/feature-flags.service.ts`, `src/scripts/reference-data.ts`, `src/scripts/india-districts.ts`, `src/core/i18n/`.
-- Web: `lib/api/catalog.ts`, `lib/india-districts.ts`, `lib/india-languages.ts`, `components/shared/state-city-fields.tsx`, `app/(app)/(admin)/admin/pricing/`, `components/admin/labels-fields.tsx`, `config/features.ts` (web-only `NEXT_PUBLIC_FEATURE_*` flags: `marketingSite`, `companyWebAccess`, `publicRoadmap`).
-- Mobile: `my-expo-app/src/api/` (catalog/app-config hooks), `app/(system)/{maintenance,force-update,unsupported}.tsx`.
+- Web: `src/services/catalog.ts`, `src/lib/india-districts.ts`, `src/lib/india-languages.ts`, `src/components/common/state-city-fields.tsx`, `src/app/(app)/(admin)/admin/pricing/`, `src/app/(app)/(admin)/admin/(settings)/components/labels-fields.tsx`, `src/config/features.ts` (web-only `NEXT_PUBLIC_FEATURE_*` flags: `marketingSite`, `companyWebAccess`, `publicRoadmap`).
+- Mobile: `my-expo-app/src/api/` (catalog/app-config hooks), `src/app/(system)/{maintenance,force-update,unsupported}.tsx`.
 
 ## Known Issues / Edge Cases
 - `PUT /admin/app-config` with `null` clears a setting (its row is deleted). `feature_flags` is replaced as a whole: send the stored overrides plus the change. Screens: `/admin/app-config`, `/admin/banners`, `/admin/catalog`, `/admin/offensive-terms`.
 - Never delete catalog rows referenced by profiles/listings; set `active=false`.
 - Codes are stable identifiers stored in arrays on profiles/listings; only labels change.
 - `te`/`hi` labels fall back to `en` if missing.
-- Frontend flags in `config/features.ts` are build-time inlined; keep them aligned with backend flags by hand.
+- Frontend flags in `src/config/features.ts` are build-time inlined; keep them aligned with backend flags by hand.
 
 ## Figma gap implementation
 

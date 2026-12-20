@@ -1,7 +1,7 @@
-import { resolveIndiaCities } from '../indiaDistricts';
-import { resolveIndiaLanguages } from '../indiaLanguages';
-import { isSocialPostUrl } from '../socialLinks';
-import { websiteProblem } from '../website';
+import { resolveIndiaCities } from '@/lib/indiaDistricts';
+import { resolveIndiaLanguages } from '@/lib/indiaLanguages';
+import { isSocialPostUrl } from '@/lib/socialLinks';
+import { websiteProblem } from '@/lib/website';
 
 describe('onboarding parity helpers', () => {
   it('orders Hindi, Telugu, and Tamil first and falls back when catalog languages are empty', () => {

@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-10
+last_updated: 2026-12-20
 status: stable
 ---
 
@@ -20,11 +20,11 @@ Every form on web (marketing, talent, company, admin) and mobile checks fields a
 | Piece | Where | Notes |
 | --- | --- | --- |
 | Rules and form hook factory | `packages/validation/src/index.ts` (`@truecasting/validation`) | Import-free on purpose: web and mobile each resolve their own `node_modules`. Rules: `email`, `indianMobile`, `password` (same policy as `nestjs-backend/src/config/password.config.ts`), `passwordChecks`, `matches`, `personName`, `length`, `url`, `number`, `date`, `pattern`; any `(value) => string \| undefined` is a rule. |
-| Web hook | `lib/validation/use-field-errors.ts` | `useFieldErrors(spec, values)` → `errors`, `required(k)`, `touch(k)`, `field(k)` (`{ error, onBlur }`), `validate()`, `setServerErrors(apiError.fieldErrors)`, `reset()`. |
+| Web hook | `src/lib/validation/use-field-errors.ts` | `useFieldErrors(spec, values)` → `errors`, `required(k)`, `touch(k)`, `field(k)` (`{ error, onBlur }`), `validate()`, `setServerErrors(apiError.fieldErrors)`, `reset()`. |
 | Mobile hook | `my-expo-app/src/lib/useFieldErrors.ts` | Same API. |
-| Web label | `components/ui/label.tsx` (`Label required`, `RequiredMark`) | Used by `Field` (`components/shared/page-parts.tsx`), `FloatingLabelInput`, `PasswordInput`, `ConfirmDialog` reasons. A legacy trailing `*` in label text renders as the same mark. |
+| Web label | `src/components/ui/label.tsx` (`Label required`, `RequiredMark`) | Used by `Field` (`src/components/common/page-parts.tsx`), `FloatingLabelInput`, `PasswordInput`, `ConfirmDialog` reasons. A legacy trailing `*` in label text renders as the same mark. |
 | Mobile label | `my-expo-app/src/components/ui/TextField.tsx` (`FieldLabel required`, `FieldError`) | `TextField`, `SelectField`, `DateField` take `required` and `error` (a string shows the message under the field; `true` only colours the border). |
-| Web error map | `lib/api/errors.ts` (`errorMessage`, `codeForStatus`) | Status → code for bodies without one (400/401/403/404/408/409/413/422/429/502–504/5xx). Runtime errors (`TypeError` etc.) never reach the UI: they are logged and the fallback is shown. `lib/api-error.ts` (toast extractor) delegates to it. Error toasts hide the stack-trace panel in production. |
+| Web error map | `src/lib/api/errors.ts` (`errorMessage`, `codeForStatus`) | Status → code for bodies without one (400/401/403/404/408/409/413/422/429/502–504/5xx). Runtime errors (`TypeError` etc.) never reach the UI: they are logged and the fallback is shown. `src/lib/api-error.ts` (toast extractor) delegates to it. Error toasts hide the stack-trace panel in production. |
 | Mobile error map | `my-expo-app/src/api/errors.ts` | Server messages are localised (te/hi), so generic status copy (`STATUS_MESSAGES`) is used only when the response had no message. |
 | API messages | `nestjs-backend/src/core/errors/zod-messages.ts` | Global Zod error map installed in `createHttpApp`: "Display name must be at least 3 characters." instead of Zod defaults. Messages a schema sets itself still win. |
 | API envelope | `nestjs-backend/src/common/filters/all-exceptions.filter.ts` | Nest/Fastify built-in text ("Cannot GET /x", body-parser errors) is logged, never returned: `statusFallback` gives catalogue copy. Guard-thrown envelopes now get `requestId`/`timestamp` like every other error. In production every 5xx whose code is not in the catalogue returns the generic message. |
@@ -44,8 +44,8 @@ None.
 ## Related File Paths
 
 - `packages/validation/src/index.ts`, `packages/validation/src/index.test.ts`
-- `lib/validation/use-field-errors.ts` (+ test), `lib/api/errors.ts` (+ test), `lib/api-error.ts`, `components/toast/toast-content.tsx`
-- `components/ui/label.tsx`, `components/ui/input.tsx`, `components/ui/floating-input.tsx`, `components/shared/page-parts.tsx`
+- `src/lib/validation/use-field-errors.ts` (+ test), `src/lib/api/errors.ts` (+ test), `src/lib/api-error.ts`, `src/components/common/toast/toast-content.tsx`
+- `src/components/ui/label.tsx`, `src/components/ui/input.tsx`, `src/app/(app)/auth/forgot-password/components/floating-input.tsx`, `src/components/common/page-parts.tsx`
 - `my-expo-app/src/lib/useFieldErrors.ts`, `my-expo-app/src/components/ui/TextField.tsx`, `my-expo-app/src/api/errors.ts`
 - Wiring: root `tsconfig.json` and `jest.config.js`; `my-expo-app/tsconfig.json` (path + include), `my-expo-app/metro.config.js` (`watchFolders`, `nodeModulesPaths`), `my-expo-app/package.json` jest (`moduleNameMapper`, `moduleDirectories`)
 - `nestjs-backend/src/core/errors/zod-messages.ts` (+ test), `nestjs-backend/src/bootstrap/http-app.ts`, `nestjs-backend/src/common/filters/all-exceptions.filter.ts`, `nestjs-backend/src/core/errors/codes.ts`

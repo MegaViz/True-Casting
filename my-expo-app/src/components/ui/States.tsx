@@ -15,9 +15,9 @@ import { useTranslation } from 'react-i18next';
 import { errorMessage } from '@/api/errors';
 import { CloudOff, Inbox, RotateCcw, type LucideIcon } from '@/components/icons';
 import { colors, fonts, radius } from '@/theme';
-import { AppText } from './AppText';
-import { Button } from './Button';
-import { FadeInView } from './Motion';
+import { AppText } from '@/components/ui/AppText';
+import { Button } from '@/components/ui/Button';
+import { FadeInView } from '@/components/ui/Motion';
 
 export function LoadingState({ label, style }: { label?: string; style?: StyleProp<ViewStyle> }) {
   return (

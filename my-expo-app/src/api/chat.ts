@@ -7,9 +7,9 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import { api, seg } from './client';
-import { useCursorList } from './hooks';
-import { keys } from './keys';
+import { api, seg } from '@/api/client';
+import { useCursorList } from '@/api/hooks';
+import { keys } from '@/api/keys';
 import type {
   AgreedTerms,
   AgreedTermsInput,
@@ -19,7 +19,7 @@ import type {
   ListingType,
   MediaView,
   Page,
-} from './types';
+} from '@/api/types';
 
 export interface MessagesPage {
   items: ChatMessage[];

@@ -1,4 +1,9 @@
-import { formatNationalPhone, sanitizeNationalDigits, toE164Phone, validatePhone } from '../phone';
+import {
+  formatNationalPhone,
+  sanitizeNationalDigits,
+  toE164Phone,
+  validatePhone,
+} from '@/lib/phone';
 
 describe('phone helpers', () => {
   it('formats Indian numbers in 5+5 groups', () => {

@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 status: stable
 ---
 ## Purpose
@@ -24,8 +24,8 @@ Free for talent. Eligibility checks in order (`applications.service.ts` `assertC
 
 ## Related File Paths
 - API: `nestjs-backend/src/modules/applications/` (`applications.controller.ts`, `applications.service.ts`, `applications.transitions.ts`, `applications.processor.ts`, `dto/`).
-- Web: `app/(app)/(talent)/member/{applications,listing}/**`, `app/(app)/(company)/company/{applications,listings/[id]/applicants}/**`, `lib/api/applications.ts`.
-- Mobile: `my-expo-app/app/apply/[listingId].tsx`, `app/application/[id].tsx`, `app/(talent)/applications.tsx`, `app/company/application/[id].tsx`, `src/features/applications/` (`AuditionSteps.tsx`, `Timeline.tsx`).
+- Web: `src/app/(app)/(talent)/member/{applications,listing}/**`, `src/app/(app)/(company)/company/{applications,listings/[id]/applicants}/**`, `src/services/applications.ts`.
+- Mobile: `my-expo-app/app/apply/[listingId].tsx`, `src/app/application/[id].tsx`, `src/app/(talent)/applications.tsx`, `src/app/company/application/[id].tsx`, `src/features/applications/` (`AuditionSteps.tsx`, `Timeline.tsx`).
 - Tests: `nestjs-backend/test/marketplace.e2e.test.ts`, `src/modules/domain-rules.test.ts`.
 
 ## Known Issues / Edge Cases
@@ -40,4 +40,4 @@ Companies can filter applicants by verification, city, language, followers, age,
 
 ## December 12 retest
 
-Talent decline requires explicit confirmation naming the listing (web `ConfirmDialog` in `components/talent/invitations-section.tsx` and mobile `Alert.alert` in `my-expo-app/src/features/talent/Invitations.tsx`). Cancel leaves the invitation pending; if declining fails on web, `ConfirmDialog` remains open showing the error inside the dialog. Confirm calls the existing decline endpoint.
+Talent decline requires explicit confirmation naming the listing (web `ConfirmDialog` in `src/app/(app)/(talent)/home/applications/components/invitations-section.tsx` and mobile `Alert.alert` in `my-expo-app/src/features/talent/Invitations.tsx`). Cancel leaves the invitation pending; if declining fails on web, `ConfirmDialog` remains open showing the error inside the dialog. Confirm calls the existing decline endpoint.

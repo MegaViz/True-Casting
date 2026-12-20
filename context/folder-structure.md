@@ -1,57 +1,55 @@
 ---
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 status: stable
 ---
 # Folder structure
 
-Monorepo-by-folders (no workspace tool): web app at the root, API in `nestjs-backend/`, mobile app in `my-expo-app/`. Each has its own `package.json` and `node_modules`.
+Monorepo-by-folders (no workspace tool): web app at the root (sources under `src/`), API in `nestjs-backend/`, mobile app in `my-expo-app/`. Each has its own `package.json` and `node_modules`.
 
 ```
 True-Casting/
-├─ app/                         Next.js 16 App Router (web)
-│  ├─ layout-less root: no app/layout.tsx; each route group owns its <html>
-│  ├─ (landing)/                Public marketing site (own layout, static/ISR) + opengraph-image per page
-│  │  └─ l/[slug]/              Public share page of a live listing
-│  ├─ (app)/                    Signed-in + auth surfaces (layout is force-dynamic for CSP nonce)
-│  │  ├─ auth/                  sign-in, signup, forgot/reset password, verify-email, staff/{page,mfa-setup,accept}
-│  │  ├─ (talent)/home/         Talent area (/home): home feeds, opportunities, applications, chat, listing/[id], onboarding, profile, settings, support
-│  │  ├─ (company)/company/     Company portal: listings, applicants, talent search, shortlists, chat, wallet, notifications, settings, onboarding
-│  │  └─ (admin)/admin/         Admin panel: users, verifications, listings, reports, payments, pricing, analytics, team, account
-│  ├─ api/auth/[...path]        BFF proxy to API auth routes
-│  ├─ api/v1/[...path]          BFF proxy to API v1 routes
-│  ├─ api/health                Web health check
-│  ├─ .well-known/              apple-app-site-association, assetlinks.json (app links)
-│  ├─ globals.css               Tailwind 4 entry + design tokens (@theme inline)
-│  └─ global-error.tsx, global-not-found.tsx, manifest.ts, robots.ts, sitemap.ts
-├─ components/                  React components
-│  ├─ ui/                       Design-system primitives (button, dialog, select, table, tabs, ...)
-│  ├─ layout/                   App shell (sidebar, header, mobile drawer); nav in shell-config.tsx
-│  ├─ shared/                   Cross-surface pieces (listing view, report dialog, account settings, notifications view)
-│  ├─ admin/ company/ talent/   Surface-specific components (company/chat = chat workspace)
-│  ├─ landing/                  Marketing sections, navbar, footer, media provider
-│  ├─ auth/ features/auth/      Auth layout, OTP input, password input/strength
-│  ├─ providers/ realtime/      Theme, cookie consent, root providers; Socket.io provider
-│  ├─ toast/ seo/ faq/          Toasts, JSON-LD/breadcrumbs, FAQ
-│  └─ cookie-consent-banner.tsx, cookie-preferences-dialog.tsx
-├─ lib/                         Web logic (no JSX except a few providers)
-│  ├─ api/                      Typed API client, ApiError map, query keys, per-domain hooks, response types
-│  ├─ auth/                     routes.ts (route constants), phone-otp.ts
-│  ├─ server/                   BFF proxy, origin check + IP signing (bff-security), public API reads
-│  ├─ realtime/ upload/         Socket.io client; direct-to-storage uploader
-│  ├─ landing/ seo/ shared/     Landing media helpers, OG images, hooks/stores/toast/utils
-│  ├─ validation/ moderation/   Identity validation; offensive-term helpers
-│  └─ auth-context.tsx, bff-api-client.ts, permissions.ts, phone.ts, format.ts, media.ts, root-layout.ts, site-config.ts
-├─ config/                      project.ts (brand identity, colors, domains), features.ts (NEXT_PUBLIC_FEATURE_* flags)
+├─ src/
+│  ├─ app/                      Next.js 16 App Router (web)
+│  │  ├─ layout-less root: no src/app/layout.tsx; each route group owns its <html>
+│  │  ├─ (landing)/             Public marketing site (own layout, static/ISR) + opengraph-image per page, colocated components/, content/, utils/
+│  │  │  └─ l/[slug]/           Public share page of a live listing
+│  │  ├─ (app)/                 Signed-in + auth surfaces (layout is force-dynamic for CSP nonce) + components/
+│  │  │  ├─ auth/               sign-in, signup, forgot/reset password, verify-email, staff/{page,mfa-setup,accept}, colocated components/ & utils/
+│  │  │  ├─ (talent)/home/      Talent area (/home): home feeds, opportunities, applications, chat, listing/[id], onboarding, profile, settings, support, colocated components/ & utils/
+│  │  │  ├─ (company)/company/  Company portal: listings, applicants, talent search, shortlists, chat, wallet, notifications, settings, onboarding, colocated components/ & utils/
+│  │  │  └─ (admin)/admin/      Admin panel: users, verifications, listings, reports, payments, pricing, analytics, team, account, system, colocated components/, hooks/ & utils/
+│  │  ├─ api/auth/[...path]     BFF proxy to API auth routes
+│  │  ├─ api/v1/[...path]       BFF proxy to API v1 routes
+│  │  ├─ api/health             Web health check
+│  │  ├─ .well-known/           apple-app-site-association, assetlinks.json (app links)
+│  │  ├─ globals.css            Tailwind 4 entry + design tokens (@theme inline)
+│  │  └─ global-error.tsx, global-not-found.tsx, manifest.ts, robots.ts, sitemap.ts
+│  ├─ components/               Used by 2+ surfaces only
+│  │  ├─ ui/                    Design-system primitives (button, dialog, select, table, tabs, icons/, ...)
+│  │  ├─ layout/                App shell (sidebar, header, mobile drawer, settings-layout); nav in shell-config.tsx
+│  │  └─ common/                Cross-surface composites (auth/, chat/, cookie-consent/, onboarding/, support/, toast/, account screens, listing view, skeletons, ...)
+│  ├─ services/                 Per-domain API modules + TanStack Query hooks (account, admin, applications, auth, billing, catalog, chat, company, invitations, listings, notifications, platform, safety, support, system-ops, talent, talent-me)
+│  ├─ providers/                Root providers, theme, motion, cookie consent, web-vitals, realtime, offline, responsive layout
+│  ├─ hooks/                    Shared hooks (use-debounce, use-draft-save, use-navigation-progress, use-offline-detection, use-theme-transition, use-url-state)
+│  ├─ store/                    Zustand stores (toast-store.ts)
+│  ├─ lib/                      Web logic (no JSX except a few helpers)
+│  │  ├─ api/                   Typed API client, ApiError map, query keys, shared hooks, response types
+│  │  ├─ auth/                  routes.ts (route constants), session-scope.ts
+│  │  ├─ e2ee/                  MLS end-to-end encryption engine + self-test (plain node)
+│  │  ├─ server/                BFF proxy, origin check + IP signing (bff-security), public API reads, public-profile
+│  │  ├─ realtime/ upload/      Socket.io client; direct-to-storage uploader
+│  │  ├─ seo/ toast/ validation/ Metadata generator, toast utilities, identity validation
+│  │  └─ auth-context.tsx, bff-api-client.ts, format.ts, media.ts, password-strength.ts, root-layout.ts, site-config.ts, ...
+│  ├─ config/                   project.ts (brand identity, colors, domains), features.ts (NEXT_PUBLIC_FEATURE_* flags), page-bottom-padding.ts
+│  ├─ types/                    Shared web types
+│  └─ proxy.ts                  Next 16 proxy: admin host routing, CSP nonce, security headers, noindex
 ├─ packages/ui-tokens/          Compact density CSS tokens (tokens.css)
 ├─ packages/validation/         Import-free field rules + form hook factory shared by web and mobile (@truecasting/validation)
-├─ proxy.ts                     Next 16 proxy: admin host routing, CSP nonce, security headers, noindex
 ├─ e2e/, playwright.config.ts   Playwright smoke suite (public pages, signed-out redirects, headers)
 ├─ test/, jest.setup.dom.ts     Jest helpers for the jsdom component-test project
 ├─ next.config.ts               Next config
 ├─ public/                      Static assets, brand marks, images, llms.txt/ai.txt/humans.txt
-├─ seed/demo/                   Marketing FAQ/content seed data used by the web app
-├─ scripts/                     sync-project-config.mjs (copies config/project.ts into the API)
-├─ types/                       Shared web types
+├─ scripts/                     sync-project-config.mjs (copies src/config/project.ts into the API), check-anti-slop.mjs, bundle-budget.mjs
 ├─ nixpacks.toml, vercel.json   Web deployment configs
 ├─ docs/                        Human docs: API.md, ERRORS.md, REALTIME.md, WEB.md, PROJECT_SPEC.md, adr/, plans/, runbooks/ (incl. production postgresql.conf), postman/
 ├─ figma-designs/               Figma exports (design reference)
@@ -76,9 +74,13 @@ True-Casting/
 │  └─ test/                     e2e suites + harness (embedded/real Postgres + Redis)
 │
 ├─ my-expo-app/                 Expo (React Native) app for talent and companies
-│  ├─ app/                      expo-router routes: (public), (system), (talent) tabs, company/(tabs), onboarding/{talent,company}, apply, application, chat, listing, l/[slug], settings, notifications
-│  ├─ src/                      api, auth, components, config, features, i18n (te/hi), lib, navigation, realtime, state, theme, upload
-│  ├─ e2e/, android/            E2E tests; native project
+│  ├─ src/
+│  │  ├─ app/                   expo-router thin route wrappers: (public), (system), (talent) tabs, company/(tabs), onboarding/{talent,company}, apply, application, chat, listing, l/[slug], settings, support, notifications, c/[handle], u/[handle]
+│  │  ├─ features/              12 domain slices (auth, system, listings, applications, chat, talent-profile, onboarding, settings, support, notifications, profiles, company) with screens/, components/, hooks/, services/, utils/, index.ts
+│  │  ├─ components/            ui/ (presentational), layout/ (chrome & frames), common/ (shared domain composites), icons.ts
+│  │  └─ api, auth, navigation, e2ee, realtime, upload, i18n (te/hi), lib, hooks, store, theme, config, assets, __tests__
+│  ├─ assets/                   app icons and splash referenced by app.config.ts
+│  ├─ e2e/, android/            Maestro E2E flows; generated native project (gitignored)
 │  └─ app.config.ts, eas.json   Expo + EAS build config
 │
 └─ .github/workflows/
@@ -87,6 +89,5 @@ True-Casting/
 ```
 
 Notes
-- Working tree note (2026-11-28): the `app/(app)/` wrapper and `app/(landing)/page.tsx` are new and uncommitted; old paths `app/(admin|company|talent)/` are deleted in the working tree.
 - Generated/ignored: `.next/`, `node_modules/`, `nestjs-backend/dist/`, `*.tsbuildinfo`.
 - Large binaries at repo root (`True Casting.pdf`, `True_Casting_Project_Document_v1.0.pdf`) are the product documents; do not read them wholesale.

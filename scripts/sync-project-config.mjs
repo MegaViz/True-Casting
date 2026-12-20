@@ -1,5 +1,5 @@
 /**
- * Copies config/project.ts (project identity, the brand source of truth)
+ * Copies src/config/project.ts (project identity, the brand source of truth)
  * verbatim into each backend's src/config/project.ts with a GENERATED banner.
  *
  *   node scripts/sync-project-config.mjs          # write copies
@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE = path.join(rootDir, "config", "project.ts");
+const SOURCE = path.join(rootDir, "src", "config", "project.ts");
 const BACKENDS = ["nestjs-backend"];
 
 const BANNER = `// -----------------------------------------------------------------------------
@@ -40,7 +40,7 @@ for (const backend of BACKENDS) {
   }
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, expected, "utf8");
-  console.log(`Synced config/project.ts -> ${path.relative(rootDir, dest)}`);
+  console.log(`Synced src/config/project.ts -> ${path.relative(rootDir, dest)}`);
 }
 
 if (check && stale > 0) {

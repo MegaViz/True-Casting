@@ -23,7 +23,7 @@ describe('encrypted storage (MOB-01)', () => {
   it('uses an AES-256 store keyed from the secure store, and drops the plaintext one', () => {
     jest.isolateModules(() => {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      require('../storage');
+      require('@/lib/storage');
     });
     const encrypted = mockCreated.find((c) => c.id === 'true-casting-v2');
     expect(encrypted?.encryptionType).toBe('AES-256');
@@ -34,10 +34,10 @@ describe('encrypted storage (MOB-01)', () => {
 
   it('reuses the key on the next launch and keeps device preferences', () => {
     const first = mockCreated.find((c) => c.id === 'true-casting-v2')?.encryptionKey;
-    let storage: typeof import('../storage').storage | undefined;
+    let storage: typeof import('@/lib/storage').storage | undefined;
     jest.isolateModules(() => {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      storage = require('../storage').storage;
+      storage = require('@/lib/storage').storage;
     });
     expect(mockCreated.filter((c) => c.id === 'true-casting-v2').at(-1)?.encryptionKey).toBe(first);
     expect(storage?.getString('pref.language')).toBe('te');
@@ -51,10 +51,10 @@ describe('encrypted storage (MOB-01)', () => {
       });
 
       jest.doMock('expo', () => ({ isRunningInExpoGo: () => true }));
-      let expoGoStorage: typeof import('../storage').storage | undefined;
+      let expoGoStorage: typeof import('@/lib/storage').storage | undefined;
       jest.isolateModules(() => {
         // eslint-disable-next-line @typescript-eslint/no-require-imports
-        expoGoStorage = require('../storage').storage;
+        expoGoStorage = require('@/lib/storage').storage;
       });
       expoGoStorage?.set('k', 'v');
       expect(expoGoStorage?.getString('k')).toBe('v');
@@ -63,7 +63,7 @@ describe('encrypted storage (MOB-01)', () => {
       jest.doMock('expo', () => ({ isRunningInExpoGo: () => false }));
       jest.isolateModules(() => {
         // eslint-disable-next-line @typescript-eslint/no-require-imports
-        require('../storage');
+        require('@/lib/storage');
       });
       expect(warnSpy).toHaveBeenCalledTimes(1);
     } finally {

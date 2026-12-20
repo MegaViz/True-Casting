@@ -1,9 +1,9 @@
 /** Talent side: own profile and onboarding, KYC, feeds, listing detail, apply, applications. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { api, newId, seg } from './client';
-import { compactQuery, useCursorList } from './hooks';
-import { keys } from './keys';
+import { api, newId, seg } from '@/api/client';
+import { compactQuery, useCursorList } from '@/api/hooks';
+import { keys } from '@/api/keys';
 import type {
   ApplicationStatus,
   Banner,
@@ -24,7 +24,7 @@ import type {
   TalentApplicationDetail,
   TalentLink,
   TalentLinkKind,
-} from './types';
+} from '@/api/types';
 
 // ─── Own profile ────────────────────────────────────────────────────────────
 

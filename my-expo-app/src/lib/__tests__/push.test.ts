@@ -7,10 +7,10 @@ describe('push notifications', () => {
     });
     jest.doMock('expo-notifications', mockNotifications);
 
-    let push!: typeof import('../push');
+    let push!: typeof import('@/lib/push');
     jest.isolateModules(() => {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
-      push = require('../push');
+      push = require('@/lib/push');
     });
 
     expect(push.pushEnabled()).toBe(false);

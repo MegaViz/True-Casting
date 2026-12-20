@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 status: in-progress
 ---
 # Plan: forgot password, email OTP 2FA and authenticator 2FA
@@ -49,7 +49,7 @@ Reuse these:
 | TOTP | `otplib` 13.6.0 (installed) |
 | Email | `email.send` payload with `codeEnc` and `ctaEnc`, `NoticeEmail` template |
 | Web QR code | `qrcode` 1.5.4 (installed) |
-| Code input | Web `components/auth/otp-input.tsx`, mobile `src/features/auth/OtpBoxes.tsx` |
+| Code input | Web `src/components/common/auth/otp-input.tsx`, mobile `src/features/auth/OtpBoxes.tsx` |
 | Mobile screenshot blocking, clipboard, SVG | `expo-screen-capture`, `expo-clipboard`, `react-native-svg` (installed) |
 
 ---
@@ -115,7 +115,7 @@ Found by reading the code, except S9, which was also reproduced by running `otpl
 | T9 | `authVersion` and `sessionVersion` only work if everyone takes locks in the same order | **Lock the `Member` row first, then session rows.** `anonymise` does it the other way round today: fix it |
 | T10 | Old and new API processes run together during a deploy | Schema changes only add. Read the method with `mfaMethodOf(member)` = `mfaMethod ?? (mfaTotpSecretEnc ? "TOTP" : null)`, because old code sets no method |
 | T11 | Two e2e tests pin today's behaviour: "has no email-code fallback" (`auth.e2e.test.ts`) and the `admin-data.e2e.test.ts` email change | Keep the meaning of the first: email codes are refused for TOTP accounts. Update both deliberately |
-| T12 | The working tree holds uncommitted admin work in files this plan edits (`admin/layout.tsx`, `lib/api/admin.ts`, `lib/api/types.ts`, `audit/`, `app-config/`, `context/*`) | Have the owner commit it before Phase 1 |
+| T12 | The working tree holds uncommitted admin work in files this plan edits (`admin/layout.tsx`, `src/services/admin.ts`, `src/lib/api/types.ts`, `audit/`, `app-config/`, `context/*`) | Have the owner commit it before Phase 1 |
 | T13 | Login codes and reset emails are sent by the worker | If the worker stops, EMAIL accounts cannot sign in. Use a separate queue so notification bursts cannot delay codes |
 | T14 | Guardrails: never migrate the database in `nestjs-backend/.env` | Use embedded PostgreSQL (e2e) or a local database. E2e needs Redis 6.2+ |
 
@@ -271,7 +271,7 @@ Mounted on both `/api/auth` and `/api/v1/auth`. Every mutation: strict zod DTO, 
 | POST | `/admin/users/:id/mfa-reset` | `Admin` only | Reauth, `{ reason }` |
 | GET | `/admin/auth-events` | `Admin` + `audit.read` | Keyset cursor. Filters: type, member, IP, date |
 
-New error codes, all in `core/errors/codes.ts`, `docs/ERRORS.md`, `lib/api/errors.ts`, `my-expo-app/src/api/errors.ts`. None is a 401 (T1):
+New error codes, all in `core/errors/codes.ts`, `docs/ERRORS.md`, `src/lib/api/errors.ts`, `my-expo-app/src/api/errors.ts`. None is a 401 (T1):
 
 | Code | Status | Copy |
 | --- | --- | --- |
@@ -314,7 +314,7 @@ Do them in order. Each phase ends green: type check, lint, format check, unit an
 
 - **0.1** Owner commits the pending admin work (T12) and confirms D1, D3, D5, D6.
 - **0.2** Record a clean baseline run of all checks in `context/setup.md` before changing code.
-- **0.3** Read the Next.js 16 guide in `node_modules/next/dist/docs/` before editing `proxy.ts` (AGENTS.md).
+- **0.3** Read the Next.js 16 guide in `node_modules/next/dist/docs/` before editing `src/proxy.ts` (AGENTS.md).
 
 ### Phase 1: foundations
 
@@ -348,7 +348,7 @@ Done when: the race tests R1 to R4 (section 7) fail on the old code and pass on 
   5. After commit: `sessions.revokeMember`.
 - **3.5** `changePassword` and email change also delete outstanding reset tokens (S10).
 - **3.6** Staff invite: link to `${ADMIN_URL}/auth/staff/accept`, use `ctaEnc` (S12, S13).
-- **3.7** `proxy.ts`: `Referrer-Policy: no-referrer` for `/auth/reset-password`, `/auth/verify-email` and `/auth/staff/accept`.
+- **3.7** `src/proxy.ts`: `Referrer-Policy: no-referrer` for `/auth/reset-password`, `/auth/verify-email` and `/auth/staff/accept`.
 - **3.8** `POST /auth/check-account`: stop answering for `email`. No client calls this endpoint today, so nothing breaks. Username availability stays.
 
 ### Phase 4: 2FA core
@@ -390,12 +390,12 @@ Done when: the race tests R1 to R4 (section 7) fail on the old code and pass on 
 
 ### Phase 8: web, talent and company
 
-- **8.1** `lib/api/types.ts`, `lib/api/auth.ts`, `lib/auth-context.tsx`: challenge fields, `SignInResult` from OTP and Google calls, new endpoints. Session persistence rules do not change: challenges and secrets stay in memory.
-- **8.2** Shared components in `components/auth/`:
+- **8.1** `src/lib/api/types.ts`, `src/services/auth.ts`, `src/lib/auth-context.tsx`: challenge fields, `SignInResult` from OTP and Google calls, new endpoints. Session persistence rules do not change: challenges and secrets stay in memory.
+- **8.2** Shared components in `src/components/auth/`:
   - `mfa-challenge.tsx`: code entry by method, resend countdown, recovery code option, start over.
   - `reauth-dialog.tsx` and `useReauth()`: run the action, on `REAUTH_REQUIRED` open the dialog, then retry once.
   - `two-factor-setup.tsx`: QR and key or email code, then recovery codes with copy, download and "I saved them". Extract from `auth/staff/mfa-setup/page.tsx`, do not copy it.
-- **8.3** `components/shared/account-settings.tsx`: new "Sign-in and security" section (email, password if one exists, two-factor status, switch, new codes, disable, codes left). The deletion dialog uses reauth when `deletionFactor` is `REAUTH` (T5).
+- **8.3** `src/components/common/account-settings.tsx`: new "Sign-in and security" section (email, password if one exists, two-factor status, switch, new codes, disable, codes left). The deletion dialog uses reauth when `deletionFactor` is `REAUTH` (T5).
 - **8.4** `auth/sign-in/page.tsx`: show the challenge after password, phone or Google. Show the staff hint only for staff. Today every challenge is treated as staff.
 - **8.5** `auth/signup/page.tsx`: handle a challenge too, because Google or a known number can sign in an existing member there.
 - **8.6** `auth/forgot-password`: same neutral copy for every outcome. Today the toast and panel say an email was sent. Show rate-limit and network errors honestly, as they say nothing about the account.
@@ -413,9 +413,9 @@ Done when: the race tests R1 to R4 (section 7) fail on the old code and pass on 
 ### Phase 10: mobile
 
 - **10.1** `src/api/client.ts`: T1. `src/api/errors.ts`: new codes. `src/api/account.ts` and `types.ts`: endpoints and challenge types. `completeSignIn` must only ever receive a session.
-- **10.2** `src/features/auth/flow.ts`: `challenge` in memory. New `app/(public)/two-factor.tsx`: method code, resend, recovery code. Reached from `verify.tsx`, `PhoneAuth.tsx` and `role.tsx`. Use `autoComplete="one-time-code"` for TOTP and email. `sms-otp` is for SMS only.
-- **10.3** `app/(public)/email-sign-in.tsx` and `forgot-password.tsx` (D5), linked from the sign-in screen.
-- **10.4** `app/settings/security.tsx`: same states and actions as web, with `ReauthSheet`. `app/settings/delete.tsx`: use reauth when `deletionFactor` is `REAUTH`, and support `PASSWORD` accounts, which cannot delete in the app today (T5).
+- **10.2** `src/features/auth/flow.ts`: `challenge` in memory. New `src/app/(public)/two-factor.tsx`: method code, resend, recovery code. Reached from `verify.tsx`, `PhoneAuth.tsx` and `role.tsx`. Use `autoComplete="one-time-code"` for TOTP and email. `sms-otp` is for SMS only.
+- **10.3** `src/app/(public)/email-sign-in.tsx` and `forgot-password.tsx` (D5), linked from the sign-in screen.
+- **10.4** `src/app/settings/security.tsx`: same states and actions as web, with `ReauthSheet`. `src/app/settings/delete.tsx`: use reauth when `deletionFactor` is `REAUTH`, and support `PASSWORD` accounts, which cannot delete in the app today (T5).
 - **10.5** TOTP setup on one phone: "Open authenticator app" (`otpauth://`, handle no app installed), copy key, and a QR for a second device. Add `qrcode` 1.5.4 (the version web uses) and draw `QRCode.create()` with `react-native-svg`. Block screenshots on secret and recovery code screens. Offer Share and Copy for codes.
 - **10.6** `src/navigation/guard.ts`: allow `/settings/security` in the same cases as the other settings screens. Translations in `src/i18n/hi.json` and `te.json` (English strings are the keys).
 - **10.7** Raise the app version. It becomes the minimum version in rollout step 4.
@@ -496,7 +496,7 @@ Backend e2e, new file `nestjs-backend/test/auth-security.e2e.test.ts`. Use `harn
 | Deletion | With EMAIL, TOTP and no 2FA |
 | Regression | Existing auth, identity, admin-data, company-team and realtime suites |
 
-Unit: `mfa.rules.test.ts`, `auth-events` type list, policies. Web: `lib/auth` challenge handling and reset-token parsing. Mobile: client does not resend on `MFA_CODE_INVALID` (T1), challenge is never stored as a session, guard routes, QR rendering. Maestro: sign in with 2FA.
+Unit: `mfa.rules.test.ts`, `auth-events` type list, policies. Web: `src/lib/auth` challenge handling and reset-token parsing. Mobile: client does not resend on `MFA_CODE_INVALID` (T1), challenge is never stored as a session, guard routes, QR rendering. Maestro: sign in with 2FA.
 
 Manual check on staging: Google Authenticator, Microsoft Authenticator and 1Password. QR and manual key. Real email delivery to Gmail and Outlook. iOS and Android code autofill. Screen reader on the code input. Hindi and Telugu copy.
 
@@ -551,7 +551,7 @@ Built in one pass on branch `main`, on top of `4633be4` (the owner had already c
 
 | Phase | Result |
 | --- | --- |
-| 0 | T12 done by the owner. Baseline recorded in `setup.md`. The Next.js 16 docs were **not** read before the one-line `Referrer-Policy` change in `proxy.ts` (it uses no Next API beyond the existing code) |
+| 0 | T12 done by the owner. Baseline recorded in `setup.md`. The Next.js 16 docs were **not** read before the one-line `Referrer-Policy` change in `src/proxy.ts` (it uses no Next API beyond the existing code) |
 | 1 | Migration `20261210000100_auth_security`, error codes, rate-limit policies, `auth` queue (`auth.email`, `auth.reset_request`, `notAfter`), `AuthEventsService` (+ 180-day purge), `ADMIN_URL`, `RESEND_API_KEY` required in live production, anonymise fix (S17, T9), email copy in en/hi/te |
 | 2 | `issueSession` in one transaction with a member row share lock (S1, S2); `SessionService` tombstones, `SET NX` if no tombstone, `revokeOthers`, prefix `sess:v3:` (S6); lockout counts before checking, same for unknown identifiers, refuses when Redis is down (S8) |
 | 3 | Neutral reset request with no lookup, worker sends (S7, S10, S18); fragment link, `Referrer-Policy`; `resetPassword` order of 3.4; staff invite link and encrypted CTA (S12, S13); `check-account` answers username only |

@@ -1,5 +1,5 @@
 import type { AppConfig, MeResponse, OnboardingStep } from '@/api/types';
-import { areaOf, guardRedirect, isBelow } from '../guard';
+import { areaOf, guardRedirect, isBelow } from '@/navigation/guard';
 
 function me(accountType: 'TALENT' | 'COMPANY', step: OnboardingStep, deletion = false): MeResponse {
   return {

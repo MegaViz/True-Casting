@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 status: stable
 ---
 ## Purpose
@@ -8,7 +8,7 @@ Back-office for staff and the founders' view of the platform: leadership alerts,
 ## User Flow
 
 Users with `users.read` and `support.manage` can open the right-side message drawer from the talent, company or suspended table and the member overview. Staff share one private thread per member. Opening an empty drawer sends nothing. Member details group profile data under Overview with shortcuts to records.
-- Staff sign in at `/auth/staff` (email + password + TOTP), served on `admin.<domain>` in production (`proxy.ts` maps `/x` → `/admin/x`; locally `ADMIN_ON_MAIN_HOST=true`, or on `*.vercel.app` when `NEXT_PUBLIC_ADMIN_URL` is unset and `ADMIN_ON_MAIN_HOST` is not `"false"`). Sessions are short (10-min access, 12-h refresh, 30-min idle sign-out via `useIdleTimeout`).
+- Staff sign in at `/auth/staff` (email + password + TOTP), served on `admin.<domain>` in production (`src/proxy.ts` maps `/x` → `/admin/x`; locally `ADMIN_ON_MAIN_HOST=true`, or on `*.vercel.app` when `NEXT_PUBLIC_ADMIN_URL` is unset and `ADMIN_ON_MAIN_HOST` is not `"false"`). Sessions are short (10-min access, 12-h refresh, 30-min idle sign-out via `useIdleTimeout`).
 - The UI asks `GET /admin/me/permissions` and renders only the sections the staff role holds: dashboard, verifications, listings, reports, users, payments, pricing, analytics, team, settings (account page).
 - **Roles:** `Admin` (Super Admin) has every permission. `Support` is the Trust & Safety Moderator preset. Admins create **custom staff roles** (`StaffRole.sections[]`) and invite staff by email (`/admin/team/invites`, accept at `/auth/staff/accept`, MFA setup on first login). `team.manage` is never delegated through a role.
 - Day-to-day: review verifications ([verification-and-kyc](verification-and-kyc.md)), approve/reject/remove listings ([listings](listings.md)), work the reports queue and act on users ([safety-and-moderation](safety-and-moderation.md)), view orders/payments/credit ledger and refund/adjust ([credits-and-billing](credits-and-billing.md)), edit pricing/catalog/banners ([catalog-and-config](catalog-and-config.md)).
@@ -27,17 +27,17 @@ Permission-based, not plan-based: `common/auth/permissions.ts` maps sections to 
 
 ## Related File Paths
 
-`components/support/team-chat.tsx`, `lib/api/support.ts`, `components/company/chat/chat-workspace.tsx`, `nestjs-backend/src/modules/support/`.
+`src/components/common/support/team-chat.tsx`, `src/services/support.ts`, `src/components/common/chat/chat-workspace.tsx`, `nestjs-backend/src/modules/support/`.
 - API: `nestjs-backend/src/modules/admin/` (`admin.controller.ts`, `admin.service.ts`, `insights.{controller,service,rules}.ts`, `system.service.ts`), `src/core/observability/telemetry.service.ts`, `src/common/auth/permissions.ts`, `src/core/audit/audit.writer.ts`, `src/modules/auth/staff-invites/`, `src/modules/platform/platform.processor.ts` (metrics rollup), `src/scripts/seed-admin.ts`.
-- Web: `app/(app)/(admin)/admin/**` (`layout.tsx` + pages for account, analytics, app-config, audit, banners, catalog, listings, offensive-terms, payments, pricing, reports, support, system, team, users, verifications), `components/admin/` (`admin-ui.tsx`, `insight-views.tsx`, `insight-parts.tsx`, `alert-list.tsx`, `member-activity.tsx`, `admin-context.tsx`, `admin-header-tools.tsx`, `bar-chart.tsx`, `labels-fields.tsx`, `priority-pill.tsx`, `staff-settings.tsx`, `system/*`), `components/ui/{data-table,table-pagination}.tsx`, `lib/api/{admin,platform,hooks}.ts`, `lib/permissions.ts`, `lib/shared/hooks/use-idle-timeout.ts`, `proxy.ts`, `lib/auth/routes.ts`.
+- Web: `src/app/(app)/(admin)/admin/**` (`layout.tsx` + pages for account, analytics, app-config, audit, banners, catalog, listings, offensive-terms, payments, pricing, reports, support, system, team, users, verifications), `src/components/admin/` (`admin-ui.tsx`, `insight-views.tsx`, `insight-parts.tsx`, `alert-list.tsx`, `member-activity.tsx`, `admin-context.tsx`, `admin-header-tools.tsx`, `bar-chart.tsx`, `labels-fields.tsx`, `priority-pill.tsx`, `staff-settings.tsx`, `system/*`), `src/components/ui/{data-table,table-pagination}.tsx`, `src/lib/api/{admin,platform,hooks}.ts`, `src/app/(app)/(admin)/admin/utils/permissions.ts`, `src/app/(app)/(admin)/admin/hooks/use-idle-timeout.ts`, `src/proxy.ts`, `src/lib/auth/routes.ts`.
 - Tests: `nestjs-backend/test/admin-platform.e2e.test.ts`, `test/admin-insights.e2e.test.ts`, `src/modules/admin/insights.test.ts`,
-  `src/core/observability/telemetry.test.ts`, `lib/permissions.test.ts`.
+  `src/core/observability/telemetry.test.ts`, `src/app/(app)/(admin)/admin/utils/permissions.test.ts`.
 
 ## Known Issues / Edge Cases
 
 - The open JOB filter includes `OUTBOX_PARKED` incidents with the event ID and type. Resolving an incident acknowledges it. The outbox row stays parked and its payload stays private.
 - Gap list and definitions of every figure: `docs/ADMIN_PANEL_AUDIT.md`.
-- Two-factor controls: the team page shows each person's method and lock, "Reset two-factor" (reason required, never your own, Super Admin only) and the "Require two-factor for Super Admins" switch (`PUT /admin/security-policy`; shown on and disabled when `STAFF_MFA_REQUIRED` forces it). The user detail page shows a member's method and lets a Super Admin reset it. Audit has a "Sign-in and security" tab over `/admin/auth-events` (180 days, CSV export). Settings uses `components/shared/security-settings.tsx`; staff contact changes go through `useReauth`.
+- Two-factor controls: the team page shows each person's method and lock, "Reset two-factor" (reason required, never your own, Super Admin only) and the "Require two-factor for Super Admins" switch (`PUT /admin/security-policy`; shown on and disabled when `STAFF_MFA_REQUIRED` forces it). The user detail page shows a member's method and lets a Super Admin reset it. Audit has a "Sign-in and security" tab over `/admin/auth-events` (180 days, CSV export). Settings uses `src/components/common/security-settings.tsx`; staff contact changes go through `useReauth`.
 - Activity is measured from the first day `member_activity_days` was written; earlier usage is never estimated and unmeasurable retention cells are null, not 0.
 - The Prisma pg adapter sends and reads dates as UTC wall time, so the database session must run in UTC. `system/health` raises a critical alert otherwise. Compare `Member."createdAt"` (timestamp without zone) with `${date}::timestamp`.
 - Error messages are scrubbed (`scrubMessage`) before storage; never store raw messages or event payloads for the panel.
@@ -55,6 +55,6 @@ The dashboard and analytics use live SQL aggregations across source tables (`sig
 
 ## Admin UI conventions (2026-11-30)
 
-- **Right-aligned actions & dirty-gated editing:** Action buttons (`Cancel` + `Save changes`, row actions, toolbar reset/export buttons, dialog footers) align on the right. Configuration and editable forms (`app-config`, `pricing` settings & revenue target, `team` role editor & invite form, `account` profile/password/contact, `payments` credit adjustment, `catalog` disclosures/benchmarks, `offensive-terms` add/bulk import) use `DirtyActionBar` (`components/admin/admin-ui.tsx`) so `Cancel` and `Save changes` appear on the right only when unsaved edits exist.
-- **Aligned toolbars & pagination:** `AdminToolbar` keeps search/filter controls on a single row (`Input.wrapperClassName` prevents `w-full` stretching). All admin data tables and large reference lists (`verifications`, `listings`, `reports`, `users`, `payments`, `support`, `audit`, `system` errors/jobs, `team`, `catalog`, `offensive-terms`, `banners`, `member-activity`, `FigureTable`) use `TablePagination` (`10 / 25 / 50 / 100` rows-per-page selector + Prev/Next) backed by `useCursorPagination` (`lib/api/hooks.ts`) or `DataTable` `paginate`.
+- **Right-aligned actions & dirty-gated editing:** Action buttons (`Cancel` + `Save changes`, row actions, toolbar reset/export buttons, dialog footers) align on the right. Configuration and editable forms (`app-config`, `pricing` settings & revenue target, `team` role editor & invite form, `account` profile/password/contact, `payments` credit adjustment, `catalog` disclosures/benchmarks, `offensive-terms` add/bulk import) use `DirtyActionBar` (`src/app/(app)/(admin)/admin/components/admin-ui.tsx`) so `Cancel` and `Save changes` appear on the right only when unsaved edits exist.
+- **Aligned toolbars & pagination:** `AdminToolbar` keeps search/filter controls on a single row (`Input.wrapperClassName` prevents `w-full` stretching). All admin data tables and large reference lists (`verifications`, `listings`, `reports`, `users`, `payments`, `support`, `audit`, `system` errors/jobs, `team`, `catalog`, `offensive-terms`, `banners`, `member-activity`, `FigureTable`) use `TablePagination` (`10 / 25 / 50 / 100` rows-per-page selector + Prev/Next) backed by `useCursorPagination` (`src/lib/api/hooks.ts`) or `DataTable` `paginate`.
 - **Realtime & polling:** Verification, report, and admin dashboard lists invalidate on `admin.queue` socket events (no short-interval polling), while `/admin/system/{health,errors}` and `/admin/queues` keep a 5-minute fallback interval.

@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 status: stable
 ---
 # Code quality
@@ -10,30 +10,30 @@ status: stable
 2. **Every new endpoint**: keep the default global JWT guard (no `@Public()` unless genuinely public); `@Roles(...)` for staff-only; `@AccountType(...)` for talent/company-only; a zod DTO via `ZBody/ZQuery/ZParam`; a `@RateLimit('<policy>')`; `@RequireTrustedOrigin()` on state-changing routes; `@Idempotent` on money or unlock operations. Then update [api-routes.md](api-routes.md) and `docs/API.md`.
 3. Register new Nest modules **only** in `nestjs-backend/src/app.module.ts` (worker-side processors in `processors.module.ts`).
 4. Change the schema only with `npm run db:migrate` in `nestjs-backend/` against a local DB; raw SQL goes in the migration; `prisma migrate diff` stays empty. Update [schema.md](schema.md).
-5. Brand name/domains/colors come from `config/project.ts` (`project.*`) and CSS tokens, never hardcoded. After editing, `npm run sync:project`.
+5. Brand name/domains/colors come from `src/config/project.ts` (`project.*`) and CSS tokens, never hardcoded. After editing, `npm run sync:project`.
 6. No tokens or personal data in `localStorage`/`sessionStorage`.
 7. TypeScript strict; no new `any`; no dead code or unused imports; no `console` (Biome warns; the API has a logger util `shared/utils/logger.util`).
 8. Marketing copy: no invented testimonials, logos or usage numbers.
 9. Clients (web, mobile, admin) match `figma-designs/` exactly; no extra screens or flows.
-10. UI error text is chosen by API error `code` (`lib/api/errors.ts`, `my-expo-app/src/api/errors.ts`), never by parsing messages.
+10. UI error text is chosen by API error `code` (`src/lib/api/errors.ts`, `my-expo-app/src/api/errors.ts`), never by parsing messages.
 
 ## Naming and layout
 
 | Area | Convention |
 | --- | --- |
-| Web files | kebab-case: `workspace-shell.tsx`, `use-debounce.ts`; React components PascalCase exports; hooks `useX`; tests `name.test.ts` beside code in `lib/` |
-| Web imports | `@/…` alias (also `@components/*`, `@lib/*`, `@shared/*`); organize imports is on (Biome) |
-| Web routes | Under route groups: public in `app/(landing)`, signed-in in `app/(app)/(talent\|company\|admin)/…`; `page.tsx` thin, logic in `components/<surface>/` and `lib/api/*` hooks |
+| Web files | kebab-case: `workspace-shell.tsx`, `use-debounce.ts`; React components PascalCase exports; hooks `useX`; tests `name.test.ts(x)` beside code |
+| Web imports | `@/…` alias → `src/…`; organize imports is on (Biome) |
+| Web routes | Under route groups: public in `src/app/(landing)`, signed-in in `src/app/(app)/(talent\|company\|admin)/…`; `page.tsx` thin; page-local UI in `that-page/components/`, surface-wide UI in the surface root `components/`, cross-surface UI in `src/components/common/`, API hooks in `src/services/*` |
 | API files | `modules/<domain>/<domain>.{module,controller,service,processor,admin}.ts`, DTOs in `dto/`, pure rules in `*.rules.ts` / `*.policy.ts` / `*.transitions.ts`; tests `*.test.ts` (unit, in `src`) and `test/*.e2e.test.ts` |
 | API data | Prisma models PascalCase mapped to snake_case tables via `@@map`; money in paise (integers); localized catalogs as `labels` JSON `{en,te,hi}` |
 | Errors | Throw `DomainError(code)`; add the code to `core/errors` and `docs/ERRORS.md`; keep the response envelope |
-| Mobile files | PascalCase component files (`Button.tsx`), expo-router files lower-case in `app/`, feature code in `src/features/<name>` |
-| Folder-per-feature | Backend: one module folder per domain. Web: data hooks in `lib/api/<domain>.ts`, shared pieces in `components/shared`, surface pieces in `components/<surface>`. Mobile: `src/features/<name>` + `src/api/<domain>.ts` |
+| Mobile files | PascalCase component files (`Button.tsx`), Expo Router routes in `src/app/` are 2-line wrappers, feature code in `src/features/<name>/{screens,components,hooks,services,utils}` with `index.ts` barrel; boundaries enforced by ESLint |
+| Folder-per-feature | Backend: one module folder per domain. Web: API hooks in `src/services/<domain>.ts`, cross-surface pieces in `src/components/common`, surface pieces in `<surface>/components`, page-local pieces in `<page>/components`. Mobile: `src/features/<name>` + `src/api/<domain>.ts` |
 
 ## Patterns to follow
 
-- Smallest correct change in the right layer; reuse `components/ui`, `components/shared`, `lib/api` hooks and existing services before adding new ones.
-- Fetch with the typed client and TanStack Query hooks (`lib/api/hooks.ts`, `keys.ts`, `useCursorList` for cursor lists); invalidate by key after mutations.
+- Smallest correct change in the right layer; reuse `src/components/ui`, `src/components/common`, `src/services` hooks and existing services before adding new ones.
+- Fetch with the typed client and TanStack Query hooks (`src/lib/api/hooks.ts`, `keys.ts`, `useCursorList` for cursor lists); invalidate by key after mutations.
 - Backend side effects (notifications, emails, credits) go through the outbox/queues (`core/queue`), handlers idempotent; never call providers inline in a request.
 - Optimistic concurrency: profile and listing rows carry `version`.
 - Append-only tables (ledger, audit, application events) are written, never updated.
@@ -44,7 +44,7 @@ status: stable
 
 - Web + API: **Biome** (`npm run lint`, `npm run format`); config at repo root `biome.json` (2-space indent; warnings for `noConsole`, `noExplicitAny`, unused imports/variables, cognitive complexity > 15; `useImportType` off in `nestjs-backend/**`).
 - Mobile: ESLint + Prettier (`npm run lint` runs both).
-- Web lint scope: `app components lib config seed next.config.ts proxy.ts`; API lint scope: `src`.
+- Web lint scope: `src next.config.ts e2e playwright.config.ts`; API lint scope: `src`.
 
 Web frontend conventions and the checks that enforce them: [`docs/FRONTEND_STANDARDS.md`](../docs/FRONTEND_STANDARDS.md).
 

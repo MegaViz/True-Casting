@@ -21,7 +21,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { colors, durations, easings, shadows, springs } from '@/theme';
-import { AppText } from './AppText';
+import { AppText } from '@/components/ui/AppText';
 
 interface Props {
   visible: boolean;

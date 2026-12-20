@@ -1,5 +1,11 @@
-import { appConfig, me, session } from '../__fixtures__/mobileContracts';
-import { appConfigSchema, meSchema, parseContract, sessionSchema, signInSchema } from '../schemas';
+import { appConfig, me, session } from '@/api/__fixtures__/mobileContracts';
+import {
+  appConfigSchema,
+  meSchema,
+  parseContract,
+  sessionSchema,
+  signInSchema,
+} from '@/api/schemas';
 
 it('accepts the session, me and app-config responses', () => {
   expect(parseContract(sessionSchema, session(1))).toEqual(session(1));

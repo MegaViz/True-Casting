@@ -1,9 +1,9 @@
 /** Company side: profile, verification, listings, applicants, talent search, shortlists, wallet. */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { api, seg } from './client';
-import { compactQuery, useCursorList } from './hooks';
-import { keys } from './keys';
+import { api, seg } from '@/api/client';
+import { compactQuery, useCursorList } from '@/api/hooks';
+import { keys } from '@/api/keys';
 import type {
   Applicant,
   ApplicantsPage,
@@ -32,7 +32,7 @@ import type {
   TalentSearchPage,
   TalentSearchResult,
   Wallet,
-} from './types';
+} from '@/api/types';
 
 // ─── Profile and verification ───────────────────────────────────────────────
 

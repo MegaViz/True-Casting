@@ -1,4 +1,4 @@
-import type { AppConfig, MeResponse, PublicMember } from '../types';
+import type { AppConfig, MeResponse, PublicMember } from '@/api/types';
 
 export const member: PublicMember = {
   id: 'member-1',

@@ -6,7 +6,7 @@ import {
   rupees,
   rupeeRange,
   toPaise,
-} from '../format';
+} from '@/lib/format';
 
 describe('formatters', () => {
   it('uses Indian digit grouping and rupees from paise', () => {

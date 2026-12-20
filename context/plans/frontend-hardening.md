@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 status: in-progress
 ---
 # Web frontend hardening plan
@@ -22,7 +22,7 @@ Open, needing a decision: 2.12 (presence cookie), 2.13 (error endpoint), 3.7 (pr
 - One concern per step; each step is one reviewable commit (`type(scope): summary`, per `context/code-quality.md`).
 - No UI or behaviour change unless the step says "visible change" and names the bug it fixes.
 - Every step runs: `npm run type-check`, `npm run lint`, `npx biome format <touched files>`, `npm test`, `npm run build`, `npm run bundle:budget`. Once step 1.1 lands, CI runs the same list.
-- Tests for everything touched. Unit tests for logic in `lib/`; component tests once step 1.2 lands.
+- Tests for everything touched. Unit tests for logic in `src/lib/`; component tests once step 1.2 lands.
 - Format only the files the step edits (never a folder-wide `--write`).
 - Update the matching `context/features/*.md` file in the same step (AGENTS.md rule 2).
 - Next 16 APIs are checked against `node_modules/next/dist/docs/` before use.
@@ -39,8 +39,8 @@ Open, needing a decision: 2.12 (presence cookie), 2.13 (error endpoint), 3.7 (pr
 | Step | Findings | Change | Tests / proof | Approval |
 |---|---|---|---|---|
 | 1.1 | D1, D3 | `.github/workflows/ci-web.yml`: `npm ci`, type-check, lint, format:check, check:slop, test, build, bundle:budget on push + PR. Add `format:check` and `test` to `npm run check`. | Green run on a branch | none |
-| 1.2 | Q1 (a) | Second Jest project: `jsdom`, `*.test.tsx` under `components/` and `app/`, RTL setup file. Existing node project unchanged. | One smoke render test | **new devDeps**: `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `jest-environment-jsdom` |
-| 1.3 | R1 | Remove the stale `useMemo` in `app/(app)/(talent)/home/layout.tsx` (React Compiler memoises). **Visible change (bug fix):** the search field keeps typed text and submits it. | RTL test: type, assert value and pushed URL; browser before/after | none |
+| 1.2 | Q1 (a) | Second Jest project: `jsdom`, `*.test.tsx` under `src/components/` and `src/app/`, RTL setup file. Existing node project unchanged. | One smoke render test | **new devDeps**: `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `jest-environment-jsdom` |
+| 1.3 | R1 | Remove the stale `useMemo` in `src/app/(app)/(talent)/home/layout.tsx` (React Compiler memoises). **Visible change (bug fix):** the search field keeps typed text and submits it. | RTL test: type, assert value and pushed URL; browser before/after | none |
 | 1.4 | Q1 (b) | Playwright smoke suite in `e2e/`: talent phone-OTP sign-in (dev OTP), company sign-in, staff sign-in + MFA, one core action per surface. Runs locally against the dev stack; CI job added later when the backend stack is available in CI. | Suite passes locally | **new devDep**: `@playwright/test` |
 
 ## Stage 2: Medium, grouped by concern
@@ -54,7 +54,7 @@ Open, needing a decision: 2.12 (presence cookie), 2.13 (error endpoint), 3.7 (pr
 2.4 `error.tsx` in `admin/`, `company/` and `home/`, rendered inside the shell and reusing `ErrorPanel`; `loading.tsx` there reusing existing skeletons. **Visible change (bug fix):** sidebar and header stay visible on error and during navigation. Component tests for the error boundaries.
 
 **Types at boundaries (T1)**
-2.5 Zod schemas for the server-side public reads in `lib/server/public-api.ts` (talent profile, company profile, listing, sitemap indexes). Parse failure → `notFound()` and a server log line, never a cached broken page. Unit tests with good and drifted payloads.
+2.5 Zod schemas for the server-side public reads in `src/lib/server/public-api.ts` (talent profile, company profile, listing, sitemap indexes). Parse failure → `notFound()` and a server log line, never a cached broken page. Unit tests with good and drifted payloads.
 
 **Accessibility (X1, X2, X3; D2 stage 3)**
 2.6 Associate the 13 labels with their controls (`useId` + `htmlFor`). No visual change. RTL tests query by label.
@@ -69,7 +69,7 @@ Open, needing a decision: 2.12 (presence cookie), 2.13 (error endpoint), 3.7 (pr
 2.11 Split `pricing`, `catalog` and `company/talent` pages into section components and `columns.tsx`. Pure moves; existing and new tests stay green.
 
 **Needs your decision (not started without it)**
-2.12 N2: `tc_signed_in` presence cookie set and cleared by the BFF, plus a redirect in `proxy.ts`. Adds a cookie (update the cookie page).
+2.12 N2: `tc_signed_in` presence cookie set and cleared by the BFF, plus a redirect in `src/proxy.ts`. Adds a cookie (update the cookie page).
 2.13 U1: client error reporting. Needs a new API telemetry endpoint (backend change).
 
 ## Stage 3: Low (batched by area)

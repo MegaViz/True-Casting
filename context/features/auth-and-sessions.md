@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 status: stable
 ---
 ## Purpose
@@ -25,9 +25,9 @@ Not plan-gated. Gating by `accountType` (TALENT/COMPANY), `role` (Admin/Support)
 
 ## Related File Paths
 - API: `nestjs-backend/src/modules/auth/` (`auth.controller.ts`, `auth.service.ts`, `sessions.controller.ts`, `deletion.controller.ts`, `otp/`, `mfa/` (`mfa.rules.ts`, `mfa.service.ts`, `email-code.service.ts`), `security/`, `email-change/`, `events/`, `reauth/`, `staff-invites/`), `src/core/session/`, `src/core/crypto/`, `src/common/guards/{jwt-auth,rate-limit,roles,access,trusted-origin}.guard.ts`, `src/common/auth/{auth-user,permissions}.ts`, `src/integrations/otp-console/`, `src/config/env.validation.ts`.
-- Web: `components/auth/{mfa-challenge,reauth-dialog,two-factor-setup}.tsx`, `components/shared/security-settings.tsx`, `lib/auth/reset-token.ts`, `lib/auth/session-scope.ts`, `lib/auth-context.tsx`, `lib/bff-api-client.ts`, `lib/api/auth.ts`, `lib/auth/{routes,phone-otp}.ts`, `lib/safe-redirect.ts`, `components/auth/`, `app/(app)/auth/**`, `proxy.ts`, `lib/server/{backend-proxy,bff-security}.ts`.
-- Mobile: `my-expo-app/src/auth/`, `src/features/auth/` (`firstFactor.ts`), `src/features/security/` (`useReauth.tsx`, `QrCode.tsx`), `app/(public)/{two-factor,email-sign-in,forgot-password}.tsx`, `app/settings/security.tsx`.
-- Tests: `nestjs-backend/test/{auth,auth-security}.e2e.test.ts`, `src/modules/auth/mfa/mfa.rules.test.ts`, `lib/safe-redirect.test.ts`, `lib/phone.test.ts`.
+- Web: `src/components/auth/{mfa-challenge,reauth-dialog,two-factor-setup}.tsx`, `src/components/common/security-settings.tsx`, `src/app/(app)/auth/reset-password/utils/reset-token.ts`, `src/lib/auth/session-scope.ts`, `src/lib/auth-context.tsx`, `src/lib/bff-api-client.ts`, `src/services/auth.ts`, `src/lib/auth/{routes,phone-otp}.ts`, `src/lib/safe-redirect.ts`, `src/components/auth/`, `src/app/(app)/auth/**`, `src/proxy.ts`, `src/lib/server/{backend-proxy,bff-security}.ts`.
+- Mobile: `my-expo-app/src/auth/`, `src/features/auth/` (`firstFactor.ts`), `src/features/security/` (`useReauth.tsx`, `QrCode.tsx`), `src/app/(public)/{two-factor,email-sign-in,forgot-password}.tsx`, `src/app/settings/security.tsx`.
+- Tests: `nestjs-backend/test/{auth,auth-security}.e2e.test.ts`, `src/modules/auth/mfa/mfa.rules.test.ts`, `src/lib/safe-redirect.test.ts`, `src/app/(app)/auth/utils/phone.test.ts`.
 
 ## Known Issues / Edge Cases
 

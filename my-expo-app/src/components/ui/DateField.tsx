@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { colors } from '@/theme';
-import { AppText } from './AppText';
-import { BottomSheet } from './BottomSheet';
-import { Button } from './Button';
-import { TextField } from './TextField';
+import { AppText } from '@/components/ui/AppText';
+import { BottomSheet } from '@/components/ui/BottomSheet';
+import { Button } from '@/components/ui/Button';
+import { TextField } from '@/components/ui/TextField';
 
 /** "DD/MM/YYYY" text → ISO "YYYY-MM-DD" (null when incomplete or invalid). */
 export function parseDayMonthYear(text: string): string | null {

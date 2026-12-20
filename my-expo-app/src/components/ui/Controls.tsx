@@ -17,8 +17,8 @@ import Animated, {
 
 import { Check } from '@/components/icons';
 import { colors, fonts, radius, springs, type StatusTone } from '@/theme';
-import { AppText } from './AppText';
-import { ScalePressable } from './Motion';
+import { AppText } from '@/components/ui/AppText';
+import { ScalePressable } from '@/components/ui/Motion';
 
 /** Selectable chip with an animated filled check when active. */
 export function SelectChip({

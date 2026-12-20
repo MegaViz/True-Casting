@@ -19,26 +19,16 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"],
-      "@components/*": ["./components/*"],
-      "@lib/*": ["./lib/*"],
-      "@shared/*": ["./lib/shared/*"],
+      "@/*": ["./src/*"],
+      "@/seed/*": ["./seed/*"],
       "@truecasting/validation": ["./packages/validation/src/index.ts"]
     }
   },
   "include": [
     "next-env.d.ts",
-    "app/**/*.ts",
-    "app/**/*.tsx",
-    "components/**/*.ts",
-    "components/**/*.tsx",
-    "lib/**/*.ts",
-    "lib/**/*.tsx",
-    "config/**/*.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
     "seed/**/*.ts",
-    "types/**/*.ts",
-    "types/**/*.tsx",
-    "proxy.ts",
     "e2e/**/*.ts",
     "playwright.config.ts",
     ".next/types/**/*.ts"

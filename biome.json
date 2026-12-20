@@ -13,7 +13,7 @@
       "!.next",
       "!dist",
       "!build",
-      "!app/globals.css"
+      "!src/app/globals.css"
     ],
     "maxSize": 500000
   },

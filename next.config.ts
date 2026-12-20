@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
-import { project } from "./config/project";
-import { HSTS } from "./lib/security-headers";
-import { getSiteUrl } from "./lib/site-config";
+import { project } from "./src/config/project";
+import { HSTS } from "./src/lib/security-headers";
+import { getSiteUrl } from "./src/lib/site-config";
 
-// Note: Runtime security headers (CSP, Permissions-Policy, noindex) are in root `proxy.ts`.
+// Note: Runtime security headers (CSP, Permissions-Policy, noindex) are in `src/proxy.ts`.
 // This allows them to use runtime environment variables instead of build-time values
 // which is critical for multi-environment deployments (QA, UAT, Production)
 
@@ -74,7 +74,7 @@ const nextConfig: NextConfig = {
 
   rewrites() {
     return {
-      // `@` folders are parallel-route slots, so /@handle is served by app/(landing)/u/[handle].
+      // `@` folders are parallel-route slots, so /@handle is served by src/app/(landing)/u/[handle].
       beforeFiles: [{ source: "/@:handle", destination: "/u/:handle" }],
       afterFiles: [],
       fallback: [],
@@ -142,7 +142,7 @@ const nextConfig: NextConfig = {
   },
 
   // Every HTML route gets its security headers (CSP, frame, referrer, permissions, COOP, HSTS) from
-  // `proxy.ts`. Its matcher skips static files, so these cover `_next/static`, `_next/image` and images;
+  // `src/proxy.ts`. Its matcher skips static files, so these cover `_next/static`, `_next/image` and images;
   // HSTS must match the proxy's value, or the browser flips between policies.
   async headers() {
     return [

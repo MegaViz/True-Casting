@@ -17,7 +17,8 @@ const tsJest = (jsx) => [
 ];
 
 const moduleNameMapper = {
-  "^@/(.*)$": "<rootDir>/$1",
+  "^@/seed/(.*)$": "<rootDir>/seed/$1",
+  "^@/(.*)$": "<rootDir>/src/$1",
   "^@truecasting/validation$": "<rootDir>/packages/validation/src/index.ts",
 };
 
@@ -26,7 +27,7 @@ module.exports = {
     {
       displayName: "unit",
       testEnvironment: "node",
-      roots: ["<rootDir>/lib", "<rootDir>/packages"],
+      roots: ["<rootDir>/src", "<rootDir>/packages"],
       testMatch: ["**/*.test.ts"],
       moduleNameMapper,
       transform: { "^.+\\.tsx?$": tsJest("react-jsx") },
@@ -35,7 +36,7 @@ module.exports = {
       // Component tests: React Testing Library in jsdom, beside the component as *.test.tsx.
       displayName: "dom",
       testEnvironment: "jsdom",
-      roots: ["<rootDir>/app", "<rootDir>/components", "<rootDir>/lib"],
+      roots: ["<rootDir>/src"],
       testMatch: ["**/*.test.tsx"],
       setupFilesAfterEnv: ["<rootDir>/jest.setup.dom.ts"],
       moduleNameMapper: {

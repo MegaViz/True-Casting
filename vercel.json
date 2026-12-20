@@ -9,7 +9,7 @@
     "bom1"
   ],
   "functions": {
-    "app/**/*.{js,ts,tsx}": {
+    "src/app/**/*.{js,ts,tsx}": {
       "maxDuration": 30,
       "memory": 1024
     }

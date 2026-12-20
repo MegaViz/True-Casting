@@ -39,14 +39,14 @@ describe("Icon wrapper utilities & registry", () => {
   });
 
   test("legacy custom icon files have been removed", () => {
-    const repoRoot = path.resolve(__dirname, "..");
+    const repoRoot = path.resolve(__dirname, "../..");
     const removedPaths = [
-      "components/ui/navigation-icons.tsx",
-      "components/ui/icons/create-icon.tsx",
-      "components/ui/icons/LICENSE.lucide",
-      "components/ui/icons/glyphs",
-      "components/ui/linkedin-icon.tsx",
-      "components/ui/twitter-icon.tsx",
+      "src/components/ui/navigation-icons.tsx",
+      "src/components/ui/icons/create-icon.tsx",
+      "src/components/ui/icons/LICENSE.lucide",
+      "src/components/ui/icons/glyphs",
+      "src/components/ui/linkedin-icon.tsx",
+      "src/components/ui/twitter-icon.tsx",
       "public/twitter.svg",
     ];
     for (const rel of removedPaths) {
@@ -55,8 +55,8 @@ describe("Icon wrapper utilities & registry", () => {
   });
 
   test("only the 4 unmatched icons fall back to lucide-react", () => {
-    const repoRoot = path.resolve(__dirname, "..");
-    const itemsDir = path.join(repoRoot, "components/ui/icons/items");
+    const repoRoot = path.resolve(__dirname, "../..");
+    const itemsDir = path.join(repoRoot, "src/components/ui/icons/items");
     const files = fs.readdirSync(itemsDir);
     const fallbacks: string[] = [];
     for (const file of files) {

@@ -77,8 +77,8 @@ function isGlobalFallbackEntry(entryKey, route) {
   if (route === "/_not-found" || route === "/_global-error") return false;
   return (
     entryKey.endsWith("/builtin/not-found") ||
-    entryKey === "[project]/app/global-error" ||
-    entryKey === "[project]/app/global-not-found"
+    entryKey === "[project]/src/app/global-error" ||
+    entryKey === "[project]/src/app/global-not-found"
   );
 }
 

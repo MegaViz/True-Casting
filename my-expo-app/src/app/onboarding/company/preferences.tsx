@@ -20,7 +20,7 @@ import {
 import { BUDGET_RANGES, companyInput } from '@/lib/companyInput';
 import { resolveIndiaCities } from '@/lib/indiaDistricts';
 import { resolveIndiaLanguages } from '@/lib/indiaLanguages';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 
 /** Company sign-up step 3 of 4: hiring cities, budget, languages, verified-first (web "Preferences"). */
 export default function CompanyPreferencesStep() {

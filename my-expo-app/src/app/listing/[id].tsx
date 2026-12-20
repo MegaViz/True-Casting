@@ -9,7 +9,7 @@ import { newId } from '@/api/client';
 import { errorMessage } from '@/api/errors';
 import { useApply, useListingDetail, useTalentMe } from '@/api/talent';
 import type { ListingDetail } from '@/api/types';
-import { ReportSheet } from '@/components/safety/ReportSheet';
+import { ReportSheet } from '@/components/common/ReportSheet';
 import {
   AppText,
   BottomSheet,
@@ -28,13 +28,13 @@ import {
   Tag,
   TextField,
 } from '@/components/ui';
-import { ApprovalCard } from '@/components/system/ApprovalCard';
-import { ListingBody } from '@/features/listings/ListingBody';
-import { deliverablesSummary, moneyOf } from '@/features/listings/present';
-import { shareListing } from '@/features/listings/share';
+import { ApprovalCard } from '@/components/common/ApprovalCard';
+import { ListingBody } from '@/components/common/ListingBody';
+import { deliverablesSummary, moneyOf } from '@/lib/listingPresent';
+import { shareListing } from '@/lib/listingShare';
 import { dateRange, paiseToInput, rupees, toPaise } from '@/lib/format';
-import { toast } from '@/state/toast';
-import { creatorAttachment } from '@/features/talent/attachments';
+import { toast } from '@/store/toast';
+import { creatorAttachment } from '@/lib/attachments';
 import { colors, fonts, radius } from '@/theme';
 
 /** Figma frames 20–22: listing detail with negotiate and "Review and apply" sheets. */

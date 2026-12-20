@@ -17,7 +17,7 @@ import {
   TextField,
 } from '@/components/ui';
 import { finishFirstFactor } from '@/features/auth/firstFactor';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { email } from '@truecasting/validation';
 import { colors, fonts } from '@/theme';
 

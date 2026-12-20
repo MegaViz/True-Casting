@@ -1,6 +1,6 @@
 import { email, validateForm } from '@truecasting/validation';
 
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 
 // Proves the shared package resolves from the app (jest alias + tsconfig path).
 describe('shared validation in the app', () => {

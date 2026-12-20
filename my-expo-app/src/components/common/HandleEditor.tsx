@@ -10,10 +10,10 @@ import { useSaveTalentHandle } from '@/api/talent';
 import type { HandleCheck } from '@/api/types';
 import { AppText, Button, TextField } from '@/components/ui';
 import { longDate } from '@/lib/format';
-import { useDebounced } from '@/lib/useDebounced';
-import { toast } from '@/state/toast';
+import { useDebounced } from '@/hooks/useDebounced';
+import { toast } from '@/store/toast';
 import { colors, fonts, radius } from '@/theme';
-import { shareProfile } from '@/features/profiles/share';
+import { shareProfile } from '@/lib/profileShare';
 
 const REASONS: Record<Extract<HandleCheck, { available: false }>['reason'], string> = {
   HANDLE_INVALID:

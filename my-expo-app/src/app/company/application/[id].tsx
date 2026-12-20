@@ -17,7 +17,7 @@ import {
 } from '@/api/company';
 import { errorMessage, hasCode } from '@/api/errors';
 import type { ApplicationDetail } from '@/api/types';
-import { ReportSheet } from '@/components/safety/ReportSheet';
+import { ReportSheet } from '@/components/common/ReportSheet';
 import {
   AppText,
   BottomSheet,
@@ -36,10 +36,10 @@ import {
   TextField,
 } from '@/components/ui';
 import { VideoPlayer } from '@/components/ui/VideoPlayer';
-import { AuditionSteps } from '@/features/applications/AuditionSteps';
+import { AuditionSteps } from '@/components/common/AuditionSteps';
 import { ShortlistSheet } from '@/features/company/ShortlistSheet';
-import { UnlockSheet, useUnlockFlow } from '@/features/company/UnlockChat';
-import { TalentProfileView } from '@/features/talent/TalentProfileView';
+import { UnlockSheet, useUnlockFlow } from '@/components/common/UnlockChat';
+import { TalentProfileView } from '@/components/common/TalentProfileView';
 import { dateTime, duration, rupees } from '@/lib/format';
 import { colors, fonts, radius } from '@/theme';
 

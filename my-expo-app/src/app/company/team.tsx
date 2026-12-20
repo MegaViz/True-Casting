@@ -17,7 +17,7 @@ import {
   TextField,
 } from '@/components/ui';
 import { longDate } from '@/lib/format';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { email as emailRule, personName } from '@truecasting/validation';
 
 export default function CompanyTeam() {

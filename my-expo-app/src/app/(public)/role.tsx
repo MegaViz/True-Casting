@@ -19,7 +19,7 @@ import {
 } from '@/components/ui';
 import { finishFirstFactor } from '@/features/auth/firstFactor';
 import { useAuthFlow } from '@/features/auth/flow';
-import { freshGoogleToken, googleClientId, requestGoogleToken } from '@/features/auth/google';
+import { freshGoogleToken, googleClientId, requestGoogleToken } from '@/auth/google';
 import { toE164Phone } from '@/lib/phone';
 import { colors, fonts, radius } from '@/theme';
 

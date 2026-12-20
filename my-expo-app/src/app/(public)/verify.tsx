@@ -18,7 +18,7 @@ import {
   Screen,
   ScrollBody,
 } from '@/components/ui';
-import { OtpBoxes } from '@/features/auth/OtpBoxes';
+import { OtpBoxes } from '@/components/ui/OtpBoxes';
 import { finishFirstFactor } from '@/features/auth/firstFactor';
 import { formatPhone, useAuthFlow } from '@/features/auth/flow';
 import { useOtpRequest } from '@/features/auth/useOtpRequest';

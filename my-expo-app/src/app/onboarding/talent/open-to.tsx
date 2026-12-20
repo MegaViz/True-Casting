@@ -5,10 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { useSaveInterests } from '@/api/talent';
-import { OnboardingLayout } from '@/components/onboarding/OnboardingLayout';
+import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
 import { LoadingState, SelectChip } from '@/components/ui';
 import type { Catalog, OwnTalentProfile } from '@/api/types';
-import { useTalentStep } from '@/features/onboarding/talentSteps';
+import { useTalentStep } from '@/lib/talentSteps';
 
 /**
  * Figma frames 8 / 15: "What are you open to?" → interests (shown as badges

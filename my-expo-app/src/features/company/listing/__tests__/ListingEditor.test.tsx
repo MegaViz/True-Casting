@@ -35,9 +35,9 @@ jest.mock('@/api/company', () => ({
   useListingPreview: () => ({ data: { problems: {} } }),
 }));
 jest.mock('@/auth/session', () => ({ useSession: () => 'signedIn' }));
-jest.mock('@/features/listings/ListingBody', () => ({ ListingBody: () => null }));
+jest.mock('@/components/common/ListingBody', () => ({ ListingBody: () => null }));
 jest.mock('@/features/company/RoleSheet', () => ({ RoleSheet: () => null }));
-jest.mock('@/components/onboarding/OnboardingLayout', () => ({
+jest.mock('@/components/layout/OnboardingLayout', () => ({
   OnboardingLayout: ({
     children,
     title,

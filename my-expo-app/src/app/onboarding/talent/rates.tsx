@@ -9,14 +9,14 @@ import { catalogLookups } from '@/api/account';
 import { errorMessage } from '@/api/errors';
 import { useRateSuggestions, useSaveCreator, useSaveRates } from '@/api/talent';
 import type { Catalog, DeliverableKind, OwnTalentProfile } from '@/api/types';
-import { OnboardingLayout } from '@/components/onboarding/OnboardingLayout';
+import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
 import { AppText, InlineError, LoadingState, NoteBox, TextField } from '@/components/ui';
-import { LinksEditor } from '@/features/talent/ProfileLinks';
-import { tracksFor, useTalentStep } from '@/features/onboarding/talentSteps';
+import { LinksEditor } from '@/components/common/ProfileLinks';
+import { tracksFor, useTalentStep } from '@/lib/talentSteps';
 import { paiseToInput, rupeeRangeFull, toPaise } from '@/lib/format';
 import { mergeRateCard, RATE_CARD_FORM, rateCardToForm } from '@/lib/rateCard';
-import { useFieldErrors } from '@/lib/useFieldErrors';
-import { toast } from '@/state/toast';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
+import { toast } from '@/store/toast';
 import { colors, fonts } from '@/theme';
 
 const PLACEHOLDERS: Partial<Record<DeliverableKind, string>> = {

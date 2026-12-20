@@ -34,7 +34,7 @@ import {
   UserX,
   Wallet,
 } from '@/components/icons';
-import { SignOutSheet } from '@/components/system/SignOutSheet';
+import { SignOutSheet } from '@/components/common/SignOutSheet';
 import {
   AnimatedProgressBar,
   AppText,
@@ -52,8 +52,8 @@ import {
   Toggle,
 } from '@/components/ui';
 import { env } from '@/config/env';
-import { tracksFor } from '@/features/onboarding/talentSteps';
-import { SettingsGroup, SettingsRow } from '@/features/settings/SettingsList';
+import { tracksFor } from '@/lib/talentSteps';
+import { SettingsGroup, SettingsRow } from '@/components/ui/SettingsList';
 import { useLanguageSwitch } from '@/features/settings/useLanguage';
 import { nextProfileStep } from '@/features/talent/strength';
 import { LANGUAGES } from '@/i18n';

@@ -8,10 +8,10 @@ import type { TalentLink, TalentLinkKind } from '@/api/types';
 import { ExternalLink, Lock, Trash2 } from '@/components/icons';
 import { AppText, Button, InlineError, Tag, TextField } from '@/components/ui';
 import { openUrl } from '@/lib/links';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { colors, fonts } from '@/theme';
 
-import { SectionCard } from '@/features/talent/SectionCard';
+import { SectionCard } from '@/components/ui/SectionCard';
 
 const TYPE_LABEL: Record<TalentLink['type'], string> = {
   PDF: 'PDF',

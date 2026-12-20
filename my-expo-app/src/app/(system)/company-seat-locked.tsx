@@ -2,7 +2,7 @@ import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { SignOutSheet } from '@/components/system/SignOutSheet';
+import { SignOutSheet } from '@/components/common/SignOutSheet';
 import { AppText, Button, Header, Screen, ScrollBody } from '@/components/ui';
 
 export default function CompanySeatLocked() {

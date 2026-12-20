@@ -12,9 +12,9 @@ import {
   TextField,
   Toggle,
 } from '@/components/ui';
-import { GENDERS } from '@/features/listings/present';
+import { GENDERS } from '@/lib/listingPresent';
 import { paiseToInput, toPaise } from '@/lib/format';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { length } from '@truecasting/validation';
 import { fonts } from '@/theme';
 

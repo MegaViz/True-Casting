@@ -13,8 +13,8 @@ import { useTranslation } from 'react-i18next';
 import { useCatalog } from '@/api/account';
 import { useTalentMe } from '@/api/talent';
 import { Header, Screen, ScrollBody } from '@/components/ui';
-import { talentStepHref, tracksFor, type TalentStepId } from '@/features/onboarding/talentSteps';
-import { SettingsGroup, SettingsRow } from '@/features/settings/SettingsList';
+import { talentStepHref, tracksFor, type TalentStepId } from '@/lib/talentSteps';
+import { SettingsGroup, SettingsRow } from '@/components/ui/SettingsList';
 
 /** Edit entry points for every part of the talent profile. */
 export default function EditProfiles() {

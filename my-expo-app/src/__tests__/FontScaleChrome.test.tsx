@@ -5,7 +5,7 @@ import { View } from 'react-native';
 
 import type { ChatThread } from '@/api/types';
 import { House, MessageSquareMore } from '@/components/icons';
-import { TabBar } from '@/components/navigation/TabBar';
+import { TabBar } from '@/components/layout/TabBar';
 import { ChatList } from '@/features/chat/ChatList';
 
 const mockFragment = Fragment;
@@ -31,8 +31,8 @@ jest.mock('@shopify/flash-list', () => ({
     );
   },
 }));
-jest.mock('@/components/company/CompanyTopBar', () => ({ CompanyTopBar: () => null }));
-jest.mock('@/features/company/UnlockChat', () => ({ UnlockSheet: () => null }));
+jest.mock('@/components/layout/CompanyTopBar', () => ({ CompanyTopBar: () => null }));
+jest.mock('@/components/common/UnlockChat', () => ({ UnlockSheet: () => null }));
 jest.mock('@/api/company', () => ({ useBillingCatalog: () => ({ data: undefined }) }));
 jest.mock('@/api/talent', () => ({ useMyApplications: () => ({ items: [] }) }));
 

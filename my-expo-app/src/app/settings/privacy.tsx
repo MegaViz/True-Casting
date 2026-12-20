@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { useRequestExport, useRevokeSession, useSessions } from '@/api/account';
 import { AppText, Button, Header, NoteBox, Screen, ScrollBody } from '@/components/ui';
-import { SettingsGroup, SettingsRow } from '@/features/settings/SettingsList';
+import { SettingsGroup, SettingsRow } from '@/components/ui/SettingsList';
 import { relativeStamp } from '@/lib/format';
 import { openWebPage } from '@/lib/links';
 import { colors } from '@/theme';

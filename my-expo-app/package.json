@@ -114,16 +114,16 @@
         "lines": 28
       },
       "./src/auth/": {
-        "statements": 81,
-        "branches": 63,
-        "functions": 81,
-        "lines": 84
+        "statements": 74,
+        "branches": 50,
+        "functions": 77,
+        "lines": 78
       },
       "./src/lib/": {
-        "statements": 63,
-        "branches": 56,
-        "functions": 64,
-        "lines": 66
+        "statements": 58,
+        "branches": 51,
+        "functions": 62,
+        "lines": 61
       },
       "./src/navigation/": {
         "statements": 80,

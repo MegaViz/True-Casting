@@ -6,14 +6,14 @@ import { queryClient } from '@/api/queryClient';
 import type { ChatMessage } from '@/api/types';
 import { useChatThread } from '@/features/chat/useChatThread';
 import { sendOverSocket, sendTyping } from '@/realtime/socket';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 
 jest.mock('@/api/chat', () => ({
   ...jest.requireActual('@/api/chat'),
   sendMessageRest: jest.fn(),
 }));
 jest.mock('@/realtime/socket', () => ({ sendOverSocket: jest.fn(), sendTyping: jest.fn() }));
-jest.mock('@/state/toast', () => ({ toast: { error: jest.fn() } }));
+jest.mock('@/store/toast', () => ({ toast: { error: jest.fn() } }));
 
 afterEach(() => {
   jest.clearAllMocks();

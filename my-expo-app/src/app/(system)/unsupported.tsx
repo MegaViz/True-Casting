@@ -2,7 +2,7 @@ import { ShieldAlert } from '@/components/icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { SignOutSheet } from '@/components/system/SignOutSheet';
+import { SignOutSheet } from '@/components/common/SignOutSheet';
 import { SystemMessage } from '@/components/system/SystemMessage';
 import { Button } from '@/components/ui';
 

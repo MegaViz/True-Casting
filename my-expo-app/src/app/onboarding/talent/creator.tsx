@@ -7,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 import { errorMessage, isApiError } from '@/api/errors';
 import { useSaveCreator } from '@/api/talent';
 import type { Catalog, OwnTalentProfile, SocialPlatform } from '@/api/types';
-import { OnboardingLayout } from '@/components/onboarding/OnboardingLayout';
+import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
 import {
   AppText,
   Card,
@@ -20,12 +20,12 @@ import {
   TextField,
 } from '@/components/ui';
 import { PLATFORM_LABEL, SocialSheet } from '@/features/onboarding/SocialSheet';
-import { useTalentStep } from '@/features/onboarding/talentSteps';
+import { useTalentStep } from '@/lib/talentSteps';
 import { compactCount } from '@/lib/format';
 import { isSocialPostUrl } from '@/lib/socialLinks';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { length, type Rule } from '@truecasting/validation';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 import { colors, fonts } from '@/theme';
 
 const PLATFORMS: SocialPlatform[] = ['INSTAGRAM', 'YOUTUBE', 'FACEBOOK'];

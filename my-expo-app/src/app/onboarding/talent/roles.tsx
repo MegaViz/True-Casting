@@ -5,11 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { useSaveCategories } from '@/api/talent';
-import { CastingArt, InfluencerArt, RoleCard } from '@/components/onboarding/RoleCard';
-import { OnboardingLayout } from '@/components/onboarding/OnboardingLayout';
+import { CastingArt, InfluencerArt, RoleCard } from '@/components/ui/RoleCard';
+import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
 import { AppText, LoadingState, SelectChip } from '@/components/ui';
 import type { Catalog, OwnTalentProfile } from '@/api/types';
-import { useTalentStep } from '@/features/onboarding/talentSteps';
+import { useTalentStep } from '@/lib/talentSteps';
 import { colors, radius } from '@/theme';
 
 const INFLUENCER = 'INFLUENCER';

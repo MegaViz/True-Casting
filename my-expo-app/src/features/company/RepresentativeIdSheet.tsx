@@ -5,8 +5,8 @@ import { View } from 'react-native';
 import { useSubmitRepresentativeId } from '@/api/company';
 import { errorMessage } from '@/api/errors';
 import { AppText, BottomSheet, Button, InlineError, Segmented, TextField } from '@/components/ui';
-import { useFieldErrors } from '@/lib/useFieldErrors';
-import { toast } from '@/state/toast';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
+import { toast } from '@/store/toast';
 import { UploadSlot } from '@/upload/UploadSlot';
 
 /** Representative ID (MC-24): optional; it does not block any feature. */

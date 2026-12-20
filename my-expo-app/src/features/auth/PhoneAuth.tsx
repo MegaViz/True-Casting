@@ -29,11 +29,11 @@ import {
   sanitizeNationalDigits,
   validatePhone,
 } from '@/lib/phone';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { colors, fonts, radius, useScale } from '@/theme';
 import { finishFirstFactor } from '@/features/auth/firstFactor';
 import { useAuthFlow } from '@/features/auth/flow';
-import { freshGoogleToken, googleClientId, requestGoogleToken } from '@/features/auth/google';
+import { freshGoogleToken, googleClientId, requestGoogleToken } from '@/auth/google';
 
 /** Figma frames 2–3: phone sign-in / create account (India +91 default + international). */
 export function PhoneAuth({

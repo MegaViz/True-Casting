@@ -16,8 +16,8 @@ jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
-jest.mock('@/components/company/CompanyTopBar', () => ({ CompanyTopBar: () => null }));
-jest.mock('@/lib/useDebounced', () => ({ useDebounced: (v: string) => v }));
+jest.mock('@/components/layout/CompanyTopBar', () => ({ CompanyTopBar: () => null }));
+jest.mock('@/hooks/useDebounced', () => ({ useDebounced: (v: string) => v }));
 jest.mock('@shopify/flash-list', () => ({
   FlashList: ({
     data,

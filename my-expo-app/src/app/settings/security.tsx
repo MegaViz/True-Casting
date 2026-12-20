@@ -21,7 +21,7 @@ import {
   ScrollBody,
   TextField,
 } from '@/components/ui';
-import { OtpBoxes } from '@/features/auth/OtpBoxes';
+import { OtpBoxes } from '@/components/ui/OtpBoxes';
 import { QrCode } from '@/features/security/QrCode';
 import { useReauth } from '@/features/security/useReauth';
 import { colors } from '@/theme';

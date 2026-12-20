@@ -4,7 +4,7 @@ import { useUpdateMe } from '@/api/account';
 import { setRequestLocale } from '@/api/client';
 import { queryClient } from '@/api/queryClient';
 import { type AppLanguage, saveLanguage } from '@/i18n';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 
 /** Switches the UI language immediately and saves it on the server (§R6). */
 export function useLanguageSwitch() {

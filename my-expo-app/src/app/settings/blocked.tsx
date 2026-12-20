@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useBlocks, useUnblockMember } from '@/api/account';
 import { Button, EmptyState, Header, QueryView, Screen, ScrollBody } from '@/components/ui';
-import { SettingsGroup, SettingsRow } from '@/features/settings/SettingsList';
+import { SettingsGroup, SettingsRow } from '@/components/ui/SettingsList';
 import { longDate } from '@/lib/format';
 
 /** Blocked accounts with unblock. */

@@ -6,8 +6,8 @@ import { View } from 'react-native';
 
 import { useCompany, useCreateListing } from '@/api/company';
 import type { ListingType } from '@/api/types';
-import { HeroCard } from '@/components/onboarding/HeroCard';
-import { CompanyArt, CastingArt, RoleCard } from '@/components/onboarding/RoleCard';
+import { HeroCard } from '@/components/ui/HeroCard';
+import { CompanyArt, CastingArt, RoleCard } from '@/components/ui/RoleCard';
 import { AppText, Button, Footer, Header, NoteBox, Screen, ScrollBody } from '@/components/ui';
 import { colors } from '@/theme';
 

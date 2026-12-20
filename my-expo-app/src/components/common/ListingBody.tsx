@@ -6,7 +6,7 @@ import { PROJECT_TYPES, type Listing, type ListingDetail } from '@/api/types';
 import { AppText, Card, FadeInView, NoteBox, RemoteAvatar, Tag } from '@/components/ui';
 import { compactCount, dateRange, shortDate } from '@/lib/format';
 import { colors, fonts, useScale } from '@/theme';
-import { DetailFields } from '@/features/listings/DetailFields';
+import { DetailFields } from '@/components/common/DetailFields';
 import {
   ageRange,
   cityNames,
@@ -16,7 +16,7 @@ import {
   moneyOf,
   payTypeLabel,
   rolePay,
-} from '@/features/listings/present';
+} from '@/lib/listingPresent';
 
 /** Listing content shared by the talent detail page and the company's own view. */
 export function ListingBody({

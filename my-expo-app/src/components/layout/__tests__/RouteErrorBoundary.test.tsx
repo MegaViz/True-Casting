@@ -3,7 +3,7 @@ import { Try } from 'expo-router/build/views/Try';
 import * as SplashScreen from 'expo-splash-screen';
 import { Text } from 'react-native';
 
-import { ErrorBoundary } from '@/components/system/RouteErrorBoundary';
+import { ErrorBoundary } from '@/components/layout/RouteErrorBoundary';
 
 jest.mock('expo-splash-screen', () => ({ hideAsync: jest.fn(async () => undefined) }));
 jest.mock('expo-router/build/views/Splash', () => ({ hideAsync: jest.fn() }));

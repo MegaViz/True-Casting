@@ -15,7 +15,7 @@ import {
   ScrollBody,
   TextField,
 } from '@/components/ui';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { email as emailRule } from '@truecasting/validation';
 import { colors, fonts } from '@/theme';
 

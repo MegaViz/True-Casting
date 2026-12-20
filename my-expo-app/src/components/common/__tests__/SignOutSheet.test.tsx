@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { signOut } from '@/auth/session';
-import { SignOutSheet } from '@/components/system/SignOutSheet';
+import { SignOutSheet } from '@/components/common/SignOutSheet';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() },

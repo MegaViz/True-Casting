@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { LucideIcon } from '@/components/icons';
-import { Wordmark } from '@/components/brand/Logo';
-import { SignOutSheet } from '@/components/system/SignOutSheet';
+import { Wordmark } from '@/components/ui/Logo';
+import { SignOutSheet } from '@/components/common/SignOutSheet';
 import {
   AnimatedProgressBar,
   AppText,
@@ -15,7 +15,7 @@ import {
   ScrollBody,
 } from '@/components/ui';
 import { colors, fonts } from '@/theme';
-import { HeroCard } from '@/components/onboarding/HeroCard';
+import { HeroCard } from '@/components/ui/HeroCard';
 
 interface Props {
   stepIndex: number; // 0-based position in the current flow

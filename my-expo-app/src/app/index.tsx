@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Animated, StyleSheet } from 'react-native';
 
-import { LogoLockup } from '@/components/brand/Logo';
+import { LogoLockup } from '@/components/ui/Logo';
 import { Screen } from '@/components/ui';
 
 /** Splash (Figma frame 0). The root guard moves on as soon as the session is known. */

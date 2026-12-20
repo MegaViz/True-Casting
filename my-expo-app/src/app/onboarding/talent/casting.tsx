@@ -8,7 +8,7 @@ import { StyleSheet, View } from 'react-native';
 import { catalogLookups } from '@/api/account';
 import { errorMessage, isApiError } from '@/api/errors';
 import { useAttachMedia, useSaveCasting } from '@/api/talent';
-import { OnboardingLayout } from '@/components/onboarding/OnboardingLayout';
+import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
 import {
   AppText,
   Card,
@@ -20,11 +20,11 @@ import {
   TextField,
   Toggle,
 } from '@/components/ui';
-import { TRAVEL_SKILL, useTalentStep } from '@/features/onboarding/talentSteps';
+import { TRAVEL_SKILL, useTalentStep } from '@/lib/talentSteps';
 import { isSocialPostUrl } from '@/lib/socialLinks';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { number } from '@truecasting/validation';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 import { colors, fonts } from '@/theme';
 import { UploadSlot } from '@/upload/UploadSlot';
 

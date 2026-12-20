@@ -12,7 +12,7 @@ import {
   genderLabel,
   GENDERS,
   rolePay,
-} from '@/features/listings/present';
+} from '@/lib/listingPresent';
 import { colors, fonts, radius } from '@/theme';
 import { Chips, Label, multiLabel } from '@/features/company/listing/StepFields';
 import type { DraftStepProps } from '@/features/company/listing/useListingDraft';

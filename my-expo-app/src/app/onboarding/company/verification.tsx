@@ -20,7 +20,7 @@ import {
 } from '@/components/ui';
 import { longDate } from '@/lib/format';
 import { gstinProblem, normalizeGstin } from '@/lib/gstin';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { colors, radius } from '@/theme';
 import { UploadSlot } from '@/upload/UploadSlot';
 

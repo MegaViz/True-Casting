@@ -6,7 +6,7 @@ import { Pressable, View } from 'react-native';
 
 import { catalogLookups, useCatalog } from '@/api/account';
 import { useTalentProfile } from '@/api/company';
-import { ReportSheet } from '@/components/safety/ReportSheet';
+import { ReportSheet } from '@/components/common/ReportSheet';
 import {
   AppText,
   BottomSheet,
@@ -20,7 +20,7 @@ import {
 } from '@/components/ui';
 import { ShortlistSheet } from '@/features/company/ShortlistSheet';
 import { MessageTalent } from '@/features/company/MessageTalent';
-import { TalentProfileView } from '@/features/talent/TalentProfileView';
+import { TalentProfileView } from '@/components/common/TalentProfileView';
 import { colors, radius } from '@/theme';
 
 /** Talent profile as a company sees it (no contact details), with shortlist and report. */

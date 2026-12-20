@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 
 import { useAppConfig } from '@/api/account';
 import type { MediaKind, MediaView } from '@/api/types';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 import {
   type UploadProgress,
   uploadErrorMessage,

@@ -11,7 +11,7 @@ import { type ChatLead, useChatLeads, useThreads } from '@/api/chat';
 import { useBillingCatalog } from '@/api/company';
 import { useMyApplications } from '@/api/talent';
 import type { ChatThread, MyApplication, Negotiation } from '@/api/types';
-import { CompanyTopBar } from '@/components/company/CompanyTopBar';
+import { CompanyTopBar } from '@/components/layout/CompanyTopBar';
 import { Check, MessageSquareMore, Search, X } from '@/components/icons';
 import {
   AppText,
@@ -32,7 +32,7 @@ import {
   statusLabel,
   useTabBarPadding,
 } from '@/components/ui';
-import { UnlockSheet } from '@/features/company/UnlockChat';
+import { UnlockSheet } from '@/components/common/UnlockChat';
 import { dateRange, relativeStamp, rupees } from '@/lib/format';
 import { colors, fonts, gradients, radius, spacing } from '@/theme';
 

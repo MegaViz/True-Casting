@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { useMe } from '@/api/account';
 import { AppText, Button, Header, Screen, ScrollBody, TextField } from '@/components/ui';
 import { errorMessage } from '@/api/errors';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 
 const MIN_LENGTH = 12;
 

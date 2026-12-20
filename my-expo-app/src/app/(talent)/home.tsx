@@ -9,9 +9,9 @@ import { Pressable, RefreshControl, ScrollView, StyleSheet, TextInput, View } fr
 import { catalogLookups, useCatalog, useUnreadCount } from '@/api/account';
 import { useBanners, useFeed, useTalentMe, type FeedFilters } from '@/api/talent';
 import { useSession } from '@/auth/session';
-import { Wordmark } from '@/components/brand/Logo';
+import { Wordmark } from '@/components/ui/Logo';
 import { Bell, Search, SlidersHorizontal, X } from '@/components/icons';
-import { ApprovalCard } from '@/components/system/ApprovalCard';
+import { ApprovalCard } from '@/components/common/ApprovalCard';
 import {
   AppText,
   EmptyState,
@@ -30,7 +30,7 @@ import { countFilters, FilterSheet, loadFilters } from '@/features/feed/FilterSh
 import { ListingCard } from '@/features/listings/ListingCard';
 import { routeForDeepLink } from '@/lib/deepLinks';
 import { greeting } from '@/lib/format';
-import { useDebounced } from '@/lib/useDebounced';
+import { useDebounced } from '@/hooks/useDebounced';
 import { colors, fonts, radius, useScale } from '@/theme';
 
 type FeedType = 'COLLAB' | 'CASTING';

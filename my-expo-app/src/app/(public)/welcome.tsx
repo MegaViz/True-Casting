@@ -22,9 +22,9 @@ import Animated, {
 
 import { images } from '@/assets';
 import { useSession } from '@/auth/session';
-import { Wordmark } from '@/components/brand/Logo';
+import { Wordmark } from '@/components/ui/Logo';
 import { AppText, Button, FadeInView, Footer, Screen, ScrollBody } from '@/components/ui';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 import { colors, fonts, springs, useScale } from '@/theme';
 
 function CollagePhoto({

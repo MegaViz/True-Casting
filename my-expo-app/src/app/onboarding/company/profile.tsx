@@ -10,7 +10,7 @@ import { z } from 'zod';
 
 import { useCatalog } from '@/api/account';
 import { useCompany, useUpdateCompany } from '@/api/company';
-import { HandleEditor } from '@/features/profiles/HandleEditor';
+import { HandleEditor } from '@/components/common/HandleEditor';
 import { errorMessage, isApiError } from '@/api/errors';
 import type { Catalog, CompanyProfile } from '@/api/types';
 import { CompanyStepFrame } from '@/components/onboarding/CompanyStepFrame';
@@ -27,7 +27,7 @@ import {
   mediaUrl,
 } from '@/components/ui';
 import { resolveIndiaCities } from '@/lib/indiaDistricts';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 import { normalizeWebsite, websiteProblem } from '@/lib/website';
 import { colors, fonts, radius } from '@/theme';
 import { chooseSource, pickImage } from '@/upload/pickers';

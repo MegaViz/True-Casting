@@ -9,7 +9,7 @@ import { keys } from '@/api/keys';
 import { useConnectSocial, useRemoveSocial, useSaveSocial } from '@/api/talent';
 import type { SocialPlatform, TalentProfile } from '@/api/types';
 import { AppText, BottomSheet, Button, InlineError, TextField } from '@/components/ui';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { number } from '@truecasting/validation';
 import { colors } from '@/theme';
 

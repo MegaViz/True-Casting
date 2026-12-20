@@ -18,19 +18,19 @@ import { setRequestLocale } from '@/api/client';
 import { useAppConfig, useMe } from '@/api/account';
 import { queryClient, queryPersister, shouldPersistQuery } from '@/api/queryClient';
 import { bootstrapSession, useSession } from '@/auth/session';
-import { AccountStatusBanner } from '@/components/system/AccountStatusBanner';
-import { OfflineBanner } from '@/components/system/OfflineBanner';
+import { AccountStatusBanner } from '@/components/layout/AccountStatusBanner';
+import { OfflineBanner } from '@/components/layout/OfflineBanner';
 import { env } from '@/config/env';
 import { takePendingListing } from '@/features/listings/pendingLink';
 import { enablePush, listenForNotificationTaps } from '@/lib/push';
 import { routeForDeepLink } from '@/lib/deepLinks';
 import { areaOf, guardRedirect } from '@/navigation/guard';
 import { startRealtime, stopRealtime } from '@/realtime/socket';
-import { ToastProvider } from '@/state/ToastProvider';
+import { ToastProvider } from '@/components/layout/ToastProvider';
 import { colors, fontAssets } from '@/theme';
 import { pruneUploadResumeState } from '@/upload/uploader';
 
-export { ErrorBoundary } from '@/components/system/RouteErrorBoundary';
+export { ErrorBoundary } from '@/components/layout/RouteErrorBoundary';
 
 void SplashScreen.preventAutoHideAsync();
 

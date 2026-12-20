@@ -18,7 +18,7 @@ import {
   ScrollBody,
   TextField,
 } from '@/components/ui';
-import { OtpBoxes } from '@/features/auth/OtpBoxes';
+import { OtpBoxes } from '@/components/ui/OtpBoxes';
 import { useAuthFlow } from '@/features/auth/flow';
 import { colors, fonts } from '@/theme';
 

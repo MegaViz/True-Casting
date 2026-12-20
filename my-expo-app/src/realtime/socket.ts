@@ -18,7 +18,7 @@ import { tokens } from '@/auth/tokens';
 import { supportKeys } from '@/api/support';
 import { env } from '@/config/env';
 import i18n from '@/i18n';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 
 let e2eeModulePromise: Promise<typeof import('@/e2ee/mobile')> | null = null;
 function loadMobileE2ee() {

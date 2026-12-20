@@ -12,7 +12,7 @@ import { z } from 'zod';
 import { errorMessage, isApiError } from '@/api/errors';
 import { useSaveBasic } from '@/api/talent';
 import type { Catalog, OwnTalentProfile } from '@/api/types';
-import { OnboardingLayout } from '@/components/onboarding/OnboardingLayout';
+import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
 import { StateCityFields } from '@/components/onboarding/StateCityFields';
 import {
   AppText,
@@ -26,12 +26,12 @@ import {
   TextField,
   mediaUrl,
 } from '@/components/ui';
-import { GENDERS } from '@/features/listings/present';
-import { useTalentStep } from '@/features/onboarding/talentSteps';
-import { HandleEditor } from '@/features/profiles/HandleEditor';
+import { GENDERS } from '@/lib/listingPresent';
+import { useTalentStep } from '@/lib/talentSteps';
+import { HandleEditor } from '@/components/common/HandleEditor';
 import { ageFromDob } from '@/lib/format';
 import { resolveIndiaLanguages } from '@/lib/indiaLanguages';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 import { colors, fonts, radius } from '@/theme';
 import { chooseSource, pickImage } from '@/upload/pickers';
 import { useUpload } from '@/upload/useUpload';

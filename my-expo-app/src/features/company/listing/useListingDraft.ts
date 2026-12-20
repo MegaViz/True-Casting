@@ -10,7 +10,7 @@ import { useOwnListing, usePatchListing, usePutRoles } from '@/api/company';
 import { errorMessage, hasCode } from '@/api/errors';
 import type { Listing, ListingPatch, ListingRoleInput } from '@/api/types';
 import { paiseToInput, toPaise } from '@/lib/format';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 
 type Step = 0 | 1 | 2 | 3;
 export type ListingPicker = 'categories' | 'languages' | 'cities' | 'niches' | 'scenes';

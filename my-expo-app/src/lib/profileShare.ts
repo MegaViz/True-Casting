@@ -2,7 +2,7 @@ import { Share } from 'react-native';
 
 import { env } from '@/config/env';
 import i18n from '@/i18n';
-import { profileWebUrl } from '@/features/profiles/handleLink';
+import { profileWebUrl } from '@/lib/handleLink';
 
 /** Shares the public profile link (https://<domain>/@handle or /c/handle), which opens the app when installed. */
 export function shareProfile(kind: 'talent' | 'company', handle: string) {

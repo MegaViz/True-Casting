@@ -15,7 +15,7 @@ import {
   ScrollBody,
   Toggle,
 } from '@/components/ui';
-import { SettingsGroup } from '@/features/settings/SettingsList';
+import { SettingsGroup } from '@/components/ui/SettingsList';
 import { colors, fonts } from '@/theme';
 
 const CATEGORY_LABEL: Record<NotificationCategory, string> = {

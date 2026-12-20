@@ -18,7 +18,7 @@ import {
   StatusBadge,
   TextField,
 } from '@/components/ui';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { colors, fonts, radius } from '@/theme';
 import { UploadSlot } from '@/upload/UploadSlot';
 

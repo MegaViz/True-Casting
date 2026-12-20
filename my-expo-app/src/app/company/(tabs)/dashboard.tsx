@@ -17,9 +17,9 @@ import {
   useTalentSearch,
 } from '@/api/company';
 import type { ListingSummary, ListingType } from '@/api/types';
-import { CompanyTopBar } from '@/components/company/CompanyTopBar';
+import { CompanyTopBar } from '@/components/layout/CompanyTopBar';
 import { ArrowRight, BadgeCheck, Bookmark, Plus } from '@/components/icons';
-import { ApprovalCard } from '@/components/system/ApprovalCard';
+import { ApprovalCard } from '@/components/common/ApprovalCard';
 import {
   AppText,
   EmptyState,
@@ -35,7 +35,7 @@ import {
   useTabBarPadding,
 } from '@/components/ui';
 import { ShortlistSheet } from '@/features/company/ShortlistSheet';
-import { cityNames, moneyOf } from '@/features/listings/present';
+import { cityNames, moneyOf } from '@/lib/listingPresent';
 import { compactCount, daysLeft, greeting, rupees } from '@/lib/format';
 import { colors, fonts, gradients, radius, useScale } from '@/theme';
 

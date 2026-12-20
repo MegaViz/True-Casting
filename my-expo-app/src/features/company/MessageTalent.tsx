@@ -17,8 +17,8 @@ import {
   TextField,
 } from '@/components/ui';
 import { colors, fonts, radius } from '@/theme';
-import { toast } from '@/state/toast';
-import { UnlockSheet } from '@/features/company/UnlockChat';
+import { toast } from '@/store/toast';
+import { UnlockSheet } from '@/components/common/UnlockChat';
 
 /** Starts a conversation with a talent about one of the company's live posts. */
 export function MessageTalent({

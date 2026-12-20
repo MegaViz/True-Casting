@@ -33,10 +33,10 @@ import {
   statusTone,
 } from '@/components/ui';
 import { VideoPlayer } from '@/components/ui/VideoPlayer';
-import { AuditionSteps } from '@/features/applications/AuditionSteps';
+import { AuditionSteps } from '@/components/common/AuditionSteps';
 import { Timeline } from '@/features/applications/Timeline';
-import { castingAttachment, creatorAttachment } from '@/features/talent/attachments';
-import { cityNames, deliverablesSummary, moneyOf } from '@/features/listings/present';
+import { castingAttachment, creatorAttachment } from '@/lib/attachments';
+import { cityNames, deliverablesSummary, moneyOf } from '@/lib/listingPresent';
 import {
   dateRange,
   dateTime,

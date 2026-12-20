@@ -8,7 +8,7 @@ import { RefreshControl, StyleSheet, TextInput, View } from 'react-native';
 import { catalogLookups, useCatalog } from '@/api/account';
 import { useShortlists, useTalentSearch } from '@/api/company';
 import type { TalentSearchFilters, TalentSearchResult } from '@/api/types';
-import { CompanyTopBar } from '@/components/company/CompanyTopBar';
+import { CompanyTopBar } from '@/components/layout/CompanyTopBar';
 import { ArrowRight, Search, SlidersHorizontal, X } from '@/components/icons';
 import {
   AppText,
@@ -23,7 +23,7 @@ import {
 } from '@/components/ui';
 import { TalentCard, type TalentSegment } from '@/features/company/talent/TalentCard';
 import { TalentFilterSheet } from '@/features/company/talent/TalentFilterSheet';
-import { useDebounced } from '@/lib/useDebounced';
+import { useDebounced } from '@/hooks/useDebounced';
 import { colors, fonts, gradients, radius } from '@/theme';
 
 /** Figma "Find talent": Creators / Cast, per-segment filters, shortlist bar and a 2-column grid. */

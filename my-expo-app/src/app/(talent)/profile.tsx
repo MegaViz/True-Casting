@@ -6,7 +6,7 @@ import { RefreshControl, StyleSheet, View } from 'react-native';
 import { catalogLookups, useCatalog } from '@/api/account';
 import { useTalentMe } from '@/api/talent';
 import { EyeOff, Settings } from '@/components/icons';
-import { ApprovalCard } from '@/components/system/ApprovalCard';
+import { ApprovalCard } from '@/components/common/ApprovalCard';
 import {
   AnimatedProgressBar,
   AppText,
@@ -20,7 +20,7 @@ import {
   ScrollBody,
   useTabBarPadding,
 } from '@/components/ui';
-import { TalentProfileView } from '@/features/talent/TalentProfileView';
+import { TalentProfileView } from '@/components/common/TalentProfileView';
 import { colors, fonts } from '@/theme';
 
 /** Figma frames 30–31: My Profile (as companies see it). */

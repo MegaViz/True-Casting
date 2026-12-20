@@ -8,7 +8,7 @@ import { errorMessage } from '@/api/errors';
 import type { Listing } from '@/api/types';
 import { useSession } from '@/auth/session';
 import { ClipboardList, Eye, FileText, IndianRupee } from '@/components/icons';
-import { OnboardingLayout } from '@/components/onboarding/OnboardingLayout';
+import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
 import { InlineError, PickerSheet } from '@/components/ui';
 import { env } from '@/config/env';
 import { guardRedirect } from '@/navigation/guard';

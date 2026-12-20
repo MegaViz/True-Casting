@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { useCancelDeletion, useMe } from '@/api/account';
-import { SignOutSheet } from '@/components/system/SignOutSheet';
+import { SignOutSheet } from '@/components/common/SignOutSheet';
 import { SystemMessage } from '@/components/system/SystemMessage';
 import { Button } from '@/components/ui';
 import { longDate } from '@/lib/format';

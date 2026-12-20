@@ -2,12 +2,12 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { ShieldCheck } from '@/components/icons';
 import { useTranslation } from 'react-i18next';
 
-import { OnboardingLayout } from '@/components/onboarding/OnboardingLayout';
+import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
 import { LoadingState } from '@/components/ui';
 import { useKycForm } from '@/features/onboarding/KycForm';
-import { useTalentStep } from '@/features/onboarding/talentSteps';
+import { useTalentStep } from '@/lib/talentSteps';
 import type { OwnTalentProfile } from '@/api/types';
-import { toast } from '@/state/toast';
+import { toast } from '@/store/toast';
 
 function KycStep({ profile, editing }: { profile: OwnTalentProfile; editing: boolean }) {
   const { t } = useTranslation();

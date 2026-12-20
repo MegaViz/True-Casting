@@ -17,14 +17,14 @@ import {
   mediaUrl,
 } from '@/components/ui';
 import { VideoPlayer } from '@/components/ui/VideoPlayer';
-import { deliverableLabel } from '@/features/listings/present';
-import { TRAVEL_SKILL, tracksFor } from '@/features/onboarding/talentSteps';
+import { deliverableLabel } from '@/lib/listingPresent';
+import { TRAVEL_SKILL, tracksFor } from '@/lib/talentSteps';
 import { compactCount, duration, rupees } from '@/lib/format';
 import { openUrl } from '@/lib/links';
 import { daysSince, responseLabel, socialProfileUrl } from '@/lib/talentDisplay';
 import { colors, fonts, gradients, radius, useScale } from '@/theme';
-import { LinksEditor, LinksList } from '@/features/talent/ProfileLinks';
-import { SectionCard } from '@/features/talent/SectionCard';
+import { LinksEditor, LinksList } from '@/components/common/ProfileLinks';
+import { SectionCard } from '@/components/ui/SectionCard';
 
 type Tab = 'creator' | 'casting';
 

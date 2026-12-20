@@ -6,7 +6,7 @@ import { useProposeTerms } from '@/api/chat';
 import { errorMessage, isApiError } from '@/api/errors';
 import { BottomSheet, Button, DateField, InlineError, TextField } from '@/components/ui';
 import { paiseToInput, toPaise } from '@/lib/format';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { length } from '@truecasting/validation';
 
 /** Company logs agreed terms in the chat (amount, deliverables, dates). */

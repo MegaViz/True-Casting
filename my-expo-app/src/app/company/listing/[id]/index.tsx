@@ -21,8 +21,8 @@ import {
   StatusBadge,
   Tag,
 } from '@/components/ui';
-import { ListingBody } from '@/features/listings/ListingBody';
-import { shareListing } from '@/features/listings/share';
+import { ListingBody } from '@/components/common/ListingBody';
+import { shareListing } from '@/lib/listingShare';
 import { openWebPage } from '@/lib/links';
 import { colors, fonts } from '@/theme';
 

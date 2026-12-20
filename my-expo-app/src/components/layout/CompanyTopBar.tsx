@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useMe, useUnreadCount } from '@/api/account';
 import { useWallet } from '@/api/company';
-import { Wordmark } from '@/components/brand/Logo';
+import { Wordmark } from '@/components/ui/Logo';
 import { Bell, Search, WalletMinimal } from '@/components/icons';
 import { AppText, IconButton, PulseDot, ScalePressable } from '@/components/ui';
 import { colors, fonts } from '@/theme';

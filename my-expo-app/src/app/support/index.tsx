@@ -29,7 +29,7 @@ import {
   TextField,
 } from '@/components/ui';
 import { relativeStamp } from '@/lib/format';
-import { useFieldErrors } from '@/lib/useFieldErrors';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { length } from '@truecasting/validation';
 import { colors, fonts } from '@/theme';
 

@@ -8,8 +8,8 @@ import type { SecurityOverview } from '@/api/types';
 import { getDeviceId } from '@/auth/device';
 import { useSession } from '@/auth/session';
 import { AppText, BottomSheet, Button, InlineError, TextField } from '@/components/ui';
-import { OtpBoxes } from '@/features/auth/OtpBoxes';
-import { googleClientId, requestGoogleToken } from '@/features/auth/google';
+import { OtpBoxes } from '@/components/ui/OtpBoxes';
+import { googleClientId, requestGoogleToken } from '@/auth/google';
 import { colors } from '@/theme';
 
 type Run = <T>(action: () => Promise<T>) => Promise<T>;

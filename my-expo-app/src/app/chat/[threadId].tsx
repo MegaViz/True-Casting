@@ -31,7 +31,7 @@ import { queryClient } from '@/api/queryClient';
 import type { AgreedTerms, ChatThread } from '@/api/types';
 import { useSession } from '@/auth/session';
 import { ArrowRight, Ellipsis } from '@/components/icons';
-import { ReportSheet } from '@/components/safety/ReportSheet';
+import { ReportSheet } from '@/components/common/ReportSheet';
 import {
   AppText,
   BottomSheet,

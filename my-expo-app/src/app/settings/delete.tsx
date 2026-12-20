@@ -7,7 +7,7 @@ import { otp, useGoogleConfig, useMe, useRequestDeletion } from '@/api/account';
 import { errorMessage, hasCode } from '@/api/errors';
 import { getDeviceId } from '@/auth/device';
 import { endSessionLocally, useSession } from '@/auth/session';
-import { HeroCard } from '@/components/onboarding/HeroCard';
+import { HeroCard } from '@/components/ui/HeroCard';
 import {
   AppText,
   Button,
@@ -19,8 +19,8 @@ import {
   ScrollBody,
   TextField,
 } from '@/components/ui';
-import { OtpBoxes } from '@/features/auth/OtpBoxes';
-import { googleClientId, requestGoogleToken } from '@/features/auth/google';
+import { OtpBoxes } from '@/components/ui/OtpBoxes';
+import { googleClientId, requestGoogleToken } from '@/auth/google';
 import { useReauth } from '@/features/security/useReauth';
 import { longDate } from '@/lib/format';
 import { colors } from '@/theme';

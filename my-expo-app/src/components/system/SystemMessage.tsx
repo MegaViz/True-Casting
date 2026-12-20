@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import type { LucideIcon } from '@/components/icons';
-import { Wordmark } from '@/components/brand/Logo';
+import { Wordmark } from '@/components/ui/Logo';
 import { AppText, FadeInView, Footer, Screen, ScrollBody } from '@/components/ui';
 import { colors, fonts, gradients, radius } from '@/theme';
 

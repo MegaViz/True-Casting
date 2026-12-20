@@ -31,7 +31,7 @@ import {
 } from '@/components/ui';
 import { AGE, type Bucket, FOLLOWERS, RATE } from '@/features/company/filterBuckets';
 import { compactCount, rupees, shortDate } from '@/lib/format';
-import { useDebounced } from '@/lib/useDebounced';
+import { useDebounced } from '@/hooks/useDebounced';
 import { colors, fonts, radius } from '@/theme';
 
 const TABS: { value: ApplicationStatus | undefined; label: string }[] = [

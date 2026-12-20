@@ -3,7 +3,7 @@ import { type InfiniteData, useMutation, useQuery, useQueryClient } from '@tanst
 import { useTranslation } from 'react-i18next';
 
 import { useSession } from '@/auth/session';
-import { saveWithWhatsappConsent } from '@/features/settings/whatsappConsent';
+import { saveWithWhatsappConsent } from '@/api/whatsappConsent';
 import { api, seg } from '@/api/client';
 import { useCursorList } from '@/api/hooks';
 import { keys } from '@/api/keys';

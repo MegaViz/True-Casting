@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 import type { CatalogLookups } from '@/api/account';
 import type { Listing } from '@/api/types';
 import { AppText, Checkbox, ErrorState, LoadingState, NoteBox } from '@/components/ui';
-import { ListingBody } from '@/features/listings/ListingBody';
+import { ListingBody } from '@/components/common/ListingBody';
 import { colors, fonts } from '@/theme';
 
 export function PreviewStep({

@@ -30,12 +30,12 @@ import {
   Toggle,
 } from '@/components/ui';
 import { VideoPlayer } from '@/components/ui/VideoPlayer';
-import { AuditionSteps } from '@/features/applications/AuditionSteps';
-import { ageRange, genderLabel, rolePay } from '@/features/listings/present';
-import { castingAttachment } from '@/features/talent/attachments';
+import { AuditionSteps } from '@/components/common/AuditionSteps';
+import { ageRange, genderLabel, rolePay } from '@/lib/listingPresent';
+import { castingAttachment } from '@/lib/attachments';
 import { paiseToInput, toPaise } from '@/lib/format';
-import { useFieldErrors } from '@/lib/useFieldErrors';
-import { toast } from '@/state/toast';
+import { useFieldErrors } from '@/hooks/useFieldErrors';
+import { toast } from '@/store/toast';
 import { colors, fonts, radius } from '@/theme';
 import { pickVideo } from '@/upload/pickers';
 import { useUpload } from '@/upload/useUpload';

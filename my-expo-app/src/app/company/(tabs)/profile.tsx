@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useBlocks, useCatalog, useMe, useNotificationPreferences } from '@/api/account';
 import { useCompany, useCompanyVerification, useRepresentativeId } from '@/api/company';
-import { CompanyTopBar } from '@/components/company/CompanyTopBar';
+import { CompanyTopBar } from '@/components/layout/CompanyTopBar';
 import {
   BadgeCheck,
   Bell,
@@ -16,8 +16,8 @@ import {
   User,
   UserX,
 } from '@/components/icons';
-import { ApprovalCard } from '@/components/system/ApprovalCard';
-import { SignOutSheet } from '@/components/system/SignOutSheet';
+import { ApprovalCard } from '@/components/common/ApprovalCard';
+import { SignOutSheet } from '@/components/common/SignOutSheet';
 import {
   AppText,
   Button,
@@ -30,9 +30,9 @@ import {
   useTabBarPadding,
 } from '@/components/ui';
 import { RepresentativeIdSheet } from '@/features/company/RepresentativeIdSheet';
-import { HandleEditor } from '@/features/profiles/HandleEditor';
-import { shareProfile } from '@/features/profiles/share';
-import { SettingsGroup, SettingsRow } from '@/features/settings/SettingsList';
+import { HandleEditor } from '@/components/common/HandleEditor';
+import { shareProfile } from '@/lib/profileShare';
+import { SettingsGroup, SettingsRow } from '@/components/ui/SettingsList';
 import { colors, fonts, gradients, radius } from '@/theme';
 
 function Fact({ label, value }: { label: string; value: string }) {

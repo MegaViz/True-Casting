@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import type { FeedFilters } from '@/api/talent';
 import type { Catalog, CompensationType, Gender, SocialPlatform } from '@/api/types';
 import { AppText, BottomSheet, Button, SelectChip, TextField } from '@/components/ui';
-import { GENDERS } from '@/features/listings/present';
+import { GENDERS } from '@/lib/listingPresent';
 import { prefs } from '@/lib/storage';
 import { fonts } from '@/theme';
 

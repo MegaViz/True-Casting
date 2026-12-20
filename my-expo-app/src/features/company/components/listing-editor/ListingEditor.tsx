@@ -16,7 +16,10 @@ import { BasicsStep } from '@/features/company/components/listing-editor/BasicsS
 import { RequirementsStep } from '@/features/company/components/listing-editor/RequirementsStep';
 import { BudgetStep } from '@/features/company/components/listing-editor/BudgetStep';
 import { PreviewStep } from '@/features/company/components/listing-editor/PreviewStep';
-import { useListingDraft, type ListingPicker } from '@/features/company/components/listing-editor/useListingDraft';
+import {
+  useListingDraft,
+  type ListingPicker,
+} from '@/features/company/components/listing-editor/useListingDraft';
 
 const STEP_TITLES = ['Basics', 'Requirements', 'Budget and publish', 'Preview'];
 

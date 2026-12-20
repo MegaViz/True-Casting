@@ -21,7 +21,10 @@ import {
   Segmented,
   useTabBarPadding,
 } from '@/components/ui';
-import { TalentCard, type TalentSegment } from '@/features/company/components/talent-search/TalentCard';
+import {
+  TalentCard,
+  type TalentSegment,
+} from '@/features/company/components/talent-search/TalentCard';
 import { TalentFilterSheet } from '@/features/company/components/talent-search/TalentFilterSheet';
 import { useDebounced } from '@/hooks/useDebounced';
 import { colors, fonts, gradients, radius } from '@/theme';

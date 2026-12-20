@@ -5,7 +5,7 @@ import { RefreshControl, StyleSheet, View } from 'react-native';
 
 import { useMyApplications } from '@/api/talent';
 import type { ApplicationStatus, MyApplication } from '@/api/types';
-import { StepTracker } from '@/components/applications/StepTracker';
+import { StepTracker } from '@/features/applications/components/StepTracker';
 import { FileText } from '@/components/icons';
 import {
   AppText,
@@ -23,7 +23,7 @@ import {
   statusTone,
   useTabBarPadding,
 } from '@/components/ui';
-import { Invitations } from '@/features/talent/Invitations';
+import { Invitations } from '@/features/applications/components/Invitations';
 import { rupees, shortDate } from '@/lib/format';
 import { colors, fonts, radius, spacing, type StatusTone } from '@/theme';
 

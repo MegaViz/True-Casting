@@ -4,7 +4,7 @@ import { Fragment, isValidElement as mockIsValidElement } from 'react';
 import { Button, View } from 'react-native';
 
 import type { MyApplication } from '@/api/types';
-import Applications from '@/app/(talent)/applications';
+import Applications from '@/features/applications/screens/ApplicationsScreen';
 
 const mockButton = Button;
 const mockFragment = Fragment;
@@ -16,7 +16,7 @@ jest.mock('expo-router', () => ({ router: { push: jest.fn(), navigate: jest.fn()
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0 }),
 }));
-jest.mock('@/features/talent/Invitations', () => ({ Invitations: () => null }));
+jest.mock('@/features/applications/components/Invitations', () => ({ Invitations: () => null }));
 jest.mock('@/api/talent', () => ({
   useMyApplications: () => ({ items: mockItems, loadMore: mockLoadMore }),
 }));

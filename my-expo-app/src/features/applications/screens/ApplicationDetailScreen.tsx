@@ -34,7 +34,7 @@ import {
 } from '@/components/ui';
 import { VideoPlayer } from '@/components/ui/VideoPlayer';
 import { AuditionSteps } from '@/components/common/AuditionSteps';
-import { Timeline } from '@/features/applications/Timeline';
+import { Timeline } from '@/features/applications/components/Timeline';
 import { castingAttachment, creatorAttachment } from '@/lib/attachments';
 import { cityNames, deliverablesSummary, moneyOf } from '@/lib/listingPresent';
 import {

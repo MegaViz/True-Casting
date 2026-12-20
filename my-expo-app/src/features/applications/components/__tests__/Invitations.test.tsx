@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Alert } from 'react-native';
 
-import type { MyInvitation } from '@/api/invitations';
-import { Invitations } from '@/features/talent/Invitations';
+import type { MyInvitation } from '@/features/applications/services/invitations';
+import { Invitations } from '@/features/applications/components/Invitations';
 
 const mockMutate = jest.fn();
 
@@ -27,7 +27,7 @@ const invite: MyInvitation = {
 };
 
 jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
-jest.mock('@/api/invitations', () => ({
+jest.mock('@/features/applications/services/invitations', () => ({
   useMyInvitations: () => ({
     items: [invite],
     data: { items: [invite] },

@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { castingRole, listing } from '@/api/__fixtures__/listing';
 import type { ListingDetail } from '@/api/types';
-import ApplyScreen from '@/app/apply/[listingId]';
+import ApplyScreen from '@/features/applications/screens/ApplyScreen';
 
 const mockApply = jest.fn();
 let mockListing: ListingDetail;

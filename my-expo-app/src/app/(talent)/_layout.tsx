@@ -2,7 +2,7 @@ import { Tabs } from 'expo-router';
 import { FileText, House, MessageSquareMore, UserRound } from '@/components/icons';
 
 import { TabBar } from '@/components/layout/TabBar';
-import { useUnreadChats } from '@/features/chat/hooks/useUnreadChats';
+import { useUnreadChats } from '@/features/chat';
 
 /** Talent bottom tabs (Figma): Home, Applications, Chats, Profile. */
 export default function TalentTabs() {

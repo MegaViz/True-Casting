@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const roots = ["src/app", "src/components", "src/providers", "my-expo-app/app", "my-expo-app/src"];
+const roots = ["src/app", "src/components", "src/providers", "my-expo-app/src"];
 const rules = [
   [/href=["'{]+#["'}]/, 'href="#" placeholder link'],
   [/bg-clip-text|text-transparent/, "gradient text"],

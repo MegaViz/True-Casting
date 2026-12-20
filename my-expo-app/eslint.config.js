@@ -13,7 +13,7 @@ module.exports = defineConfig([
   },
   {
     // The package barrel bundles every icon; import from the per-file barrel instead.
-    files: ['src/**', 'app/**'],
+    files: ['src/**'],
     ignores: ['src/components/icons.ts'],
     rules: {
       'no-restricted-imports': [

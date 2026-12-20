@@ -4,7 +4,7 @@ import { Fragment, isValidElement as mockIsValidElement } from 'react';
 import { Button, View } from 'react-native';
 
 import type { MyApplication } from '@/api/types';
-import Applications from '../../../../app/(talent)/applications';
+import Applications from '@/app/(talent)/applications';
 
 const mockButton = Button;
 const mockFragment = Fragment;

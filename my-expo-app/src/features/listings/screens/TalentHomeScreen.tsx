@@ -26,8 +26,8 @@ import {
   mediaUrl,
   useTabBarPadding,
 } from '@/components/ui';
-import { countFilters, FilterSheet, loadFilters } from '@/features/feed/FilterSheet';
-import { ListingCard } from '@/features/listings/ListingCard';
+import { countFilters, FilterSheet, loadFilters } from '@/features/listings/components/FilterSheet';
+import { ListingCard } from '@/features/listings/components/ListingCard';
 import { routeForDeepLink } from '@/lib/deepLinks';
 import { greeting } from '@/lib/format';
 import { useDebounced } from '@/hooks/useDebounced';

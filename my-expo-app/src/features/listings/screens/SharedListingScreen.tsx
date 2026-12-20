@@ -17,7 +17,7 @@ import {
   ScrollBody,
   Tag,
 } from '@/components/ui';
-import { setPendingListing } from '@/features/listings/pendingLink';
+import { setPendingListing } from '@/features/listings/utils/pendingLink';
 import { colors, fonts } from '@/theme';
 
 /** App link https://truecasting.in/l/<slug> → listing detail (signed-out: preview, sign in, return). */

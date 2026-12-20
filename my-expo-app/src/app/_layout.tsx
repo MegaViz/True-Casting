@@ -21,7 +21,7 @@ import { bootstrapSession, useSession } from '@/auth/session';
 import { AccountStatusBanner } from '@/components/layout/AccountStatusBanner';
 import { OfflineBanner } from '@/components/layout/OfflineBanner';
 import { env } from '@/config/env';
-import { takePendingListing } from '@/features/listings/pendingLink';
+import { takePendingListing } from '@/features/listings/utils/pendingLink';
 import { enablePush, listenForNotificationTaps } from '@/lib/push';
 import { routeForDeepLink } from '@/lib/deepLinks';
 import { areaOf, guardRedirect } from '@/navigation/guard';

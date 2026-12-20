@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 status: stable
 ---
 ## Purpose
@@ -23,14 +23,14 @@ Talent feeds are `@AccountType("TALENT")`; search and shortlists are `@AccountTy
 
 ## Related File Paths
 - API: `nestjs-backend/src/modules/feed/{feed.controller,feed.service}.ts`, `src/modules/listings/listings-feed.service.ts`, `src/modules/talent/talent-search.service.ts`, `src/modules/talent-search/` (`talent-search.controller.ts`, `shortlists.service.ts`).
-- Web: `app/(app)/(talent)/home/page.tsx`, `app/(app)/(talent)/home/opportunities/page.tsx`, `app/(app)/(talent)/home/listing/[id]/page.tsx`, `components/talent/{opportunity-feed,opportunity-card,opportunity-drawer}.tsx`, `app/(app)/(company)/company/{talent,shortlists}/**`, `components/company/{add-to-shortlist,talent-profile-view,talent-profile-drawer}.tsx`, `components/shared/listing-view.tsx`, `lib/api/{listings,talent,company}.ts`.
-- Mobile: `my-expo-app/app/(talent)/home.tsx`, `app/company/(tabs)/talent.tsx`, `app/company/talent/[id].tsx`, `app/company/shortlists/`, `src/features/feed/FilterSheet.tsx`, `src/features/company/ShortlistSheet.tsx`.
+- Web: `src/app/(app)/(talent)/home/page.tsx`, `src/app/(app)/(talent)/home/opportunities/page.tsx`, `src/app/(app)/(talent)/home/listing/[id]/page.tsx`, `src/components/talent/{opportunity-feed,opportunity-card,opportunity-drawer}.tsx`, `src/app/(app)/(company)/company/{talent,shortlists}/**`, `src/components/company/{add-to-shortlist,talent-profile-view,talent-profile-drawer}.tsx`, `src/components/common/listing-view.tsx`, `src/lib/api/{listings,talent,company}.ts`.
+- Mobile: `my-expo-app/app/(talent)/home.tsx`, `src/app/company/(tabs)/talent.tsx`, `src/app/company/talent/[id].tsx`, `src/app/company/shortlists/`, `src/features/feed/FilterSheet.tsx`, `src/features/company/ShortlistSheet.tsx`.
 - Tests: `nestjs-backend/test/marketplace.e2e.test.ts`.
 
 ## Known Issues / Edge Cases
 - Feed results lag mutations by the cache TTL.
 - Telugu/Hindi search relies on trigram matching, not full-text stemming.
-- No public listing index, so `app/sitemap.ts` has no listing URLs.
+- No public listing index, so `src/app/sitemap.ts` has no listing URLs.
 - Shortlist names are unique per company.
 
 ## Figma gap implementation

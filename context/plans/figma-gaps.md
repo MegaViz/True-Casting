@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 status: in-progress
 ---
 # True Casting: implementation plan to close the Figma gaps
@@ -29,17 +29,17 @@ The implementation and local verification record is in [the gap report](../../do
 
 | Part | Folder | Stack | Run |
 | --- | --- | --- | --- |
-| Web (landing, company, talent, admin) | repo root: `app/`, `components/`, `lib/` | Next.js 16, React 19, TanStack Query, zod, Tailwind | `npm run dev` (3000) |
+| Web (landing, company, talent, admin) | repo root: `src/app/`, `src/components/`, `src/lib/` | Next.js 16, React 19, TanStack Query, zod, Tailwind | `npm run dev` (3000) |
 | API | `nestjs-backend/` | NestJS on Fastify, Prisma 7, PostgreSQL, Redis, BullMQ, Socket.io | `npm run dev` (5003), `npm run worker:dev` (5010) |
 | Mobile (both roles) | `my-expo-app/` | Expo 58, expo-router, TanStack Query, i18next | `npx expo run:android` |
 
-Read `AGENTS.md`, `context/guardrails.md`, `context/code-quality.md` and the feature file of the area you are changing. Read `node_modules/next/dist/docs/` before changing routing, `proxy.ts` or caching.
+Read `AGENTS.md`, `context/guardrails.md`, `context/code-quality.md` and the feature file of the area you are changing. Read `node_modules/next/dist/docs/` before changing routing, `src/proxy.ts` or caching.
 
 ### 1.2 Working rules
 
 1. Do phases in order. Inside a phase do tasks in order. One task at a time.
 2. Work only on `main`. Create no branch. Do not commit or push unless the owner asks.
-3. Keep the current design. Use the existing components: web `components/ui`, `components/shared`, `components/layout`; mobile `src/components/ui`. Do not copy Figma styling. Never edit `figma-designs/`.
+3. Keep the current design. Use the existing components: web `src/components/ui`, `src/components/shared`, `src/components/layout`; mobile `src/components/ui`. Do not copy Figma styling. Never edit `figma-designs/`.
 4. Do not remove, rename or change anything that works, except where a task says so.
 5. No mock data, no placeholder buttons, no "coming soon".
 6. Every new screen or section has loading, empty and error states, labels on every control, keyboard access and visible focus.
@@ -50,7 +50,7 @@ Read `AGENTS.md`, `context/guardrails.md`, `context/code-quality.md` and the fea
 - Module layout `modules/<domain>/<domain>.{module,controller,service}.ts`, zod DTOs in `dto/`, pure rules in their own file with a unit test.
 - Every route: zod DTO through `ZBody`, `ZQuery`, `ZParam` with `.strict()`. Mutations add `@RequireTrustedOrigin()`, `@RateLimit("<policy>")` and `@HttpCode(200)` (201 on create). Money routes add `@Idempotent()`.
 - Access: `@AccountType("TALENT" | "COMPANY")`, or `@Roles("Admin","Support")` with `@Permission("...")`.
-- Success is `{ success: true, data }`. Failure is `throw new DomainError("CODE", details?)`. New codes go in `core/errors/codes.ts`, `docs/ERRORS.md`, `lib/api/errors.ts` and `my-expo-app/src/api/errors.ts`.
+- Success is `{ success: true, data }`. Failure is `throw new DomainError("CODE", details?)`. New codes go in `core/errors/codes.ts`, `docs/ERRORS.md`, `src/lib/api/errors.ts` and `my-expo-app/src/api/errors.ts`.
 - Lists use keyset cursors (`decodeCursor`, `toPage`, `cursorQuery`). Never use offset except where the code already does.
 - Multi-step writes use `runInTransaction`. Side effects go through `OutboxWriter`, notifications through `notify(...)`. Never call a provider inside a request, except creating a checkout.
 - Staff reads of personal data and all staff writes use `AuditWriter`.
@@ -69,7 +69,7 @@ Read `AGENTS.md`, `context/guardrails.md`, `context/code-quality.md` and the fea
 
 ### 1.5 Client rules
 
-- Types: `lib/api/types.ts` and `my-expo-app/src/api/types.ts`. Keys: `lib/api/keys.ts`, `my-expo-app/src/api/keys.ts`. Hooks: the existing `lib/api/<domain>.ts` and `my-expo-app/src/api/<domain>.ts`.
+- Types: `src/lib/api/types.ts` and `my-expo-app/src/api/types.ts`. Keys: `src/lib/api/keys.ts`, `my-expo-app/src/api/keys.ts`. Hooks: the existing `src/lib/api/<domain>.ts` and `my-expo-app/src/api/<domain>.ts`.
 - Mobile text is always `t('English text')`; add Telugu and Hindi to `src/i18n/te.json` and `hi.json`.
 - No tokens or personal data in `localStorage`, `sessionStorage` or AsyncStorage.
 - Web pages use `PageTitle`, `PageHeaderActions`, `Section`, `StatCard`, `DataTable`, `QueryState`, `ConfirmDialog`, `OptionSelect`, `Combobox`, `TabBar`. Mobile screens use `Screen`, `Header`, `ScrollBody`, `Card`, `BottomSheet`, `QueryView`, `Button`, `SelectChip`.
@@ -136,7 +136,7 @@ E2E needs Redis on `127.0.0.1:6379` (it flushes db 15) and `ffmpeg`. No new lint
 | T7 | `chat_threads.company_member_id` is the person who unlocked, and access checks compare it to the signed-in member | Phase 9 replaces each check. Section 5, phase 9 lists every line |
 | T8 | Web saves the Facebook rate as `FB_POST`, mobile as `FB_REEL`; each form drops codes it does not show | Task 1.1 |
 | T9 | The relevance sort in talent search must match `talent_search_relevance_idx` exactly or the index is unused | Change the SQL and the index together (tasks 2.4, 2.1) |
-| T10 | `Cross-Origin-Opener-Policy: same-origin` (`proxy.ts:204`, `next.config.ts:131`) breaks Google and Razorpay pop-ups | Use `same-origin-allow-popups` on `/auth/*` and `/company/wallet/*` only |
+| T10 | `Cross-Origin-Opener-Policy: same-origin` (`src/proxy.ts:204`, `next.config.ts:131`) breaks Google and Razorpay pop-ups | Use `same-origin-allow-popups` on `/auth/*` and `/company/wallet/*` only |
 | T11 | `expo-notifications` returns an FCM token on Android and an **APNs** token on iOS. FCM cannot send to an APNs token | Send by platform (task 10.2) |
 | T12 | `.env.production` on this machine sets `OTP_TEST_NUMBERS`, which production boot refuses, and it leaks into two unit tests | Task 0.1. Tell the owner to remove it before deploying |
 | T13 | Minors: never profile, match or market. `MATCHES` and `MARKETING` notifications are dropped for them | No `matchPercent` for minors. Invitations use category `APPLICATION_STATUS` |
@@ -161,7 +161,7 @@ E2E needs Redis on `127.0.0.1:6379` (it flushes db 15) and `ffmpeg`. No new lint
 
 #### 1.1 Facebook rate is lost between apps (MI-7, WT-5)
 
-Files: `components/talent/setup-steps.tsx` (`RatesStep`, `CARD`), `my-expo-app/app/onboarding/talent/rates.tsx`; new `lib/rate-card.ts` + `lib/rate-card.test.ts`; new `my-expo-app/src/lib/rateCard.ts` + test with the same cases.
+Files: `src/app/(app)/(talent)/home/components/setup-steps.tsx` (`RatesStep`, `CARD`), `my-expo-app/app/onboarding/talent/rates.tsx`; new `src/lib/rate-card.ts` + `src/lib/rate-card.test.ts`; new `my-expo-app/src/lib/rateCard.ts` + test with the same cases.
 
 - Code for "Facebook reel or post" is `FB_REEL` in both apps. The form shows `FB_REEL`, or `FB_POST` when only that exists.
 - `mergeRateCard(existing, form)`: start from `existing`, drop the four form codes and `FB_POST`, then add the form's non-empty values. Codes the form does not show (for example `IG_POST`) survive.
@@ -171,51 +171,51 @@ Tests: web value seen on mobile and back; hidden codes kept; cleared field remov
 
 #### 1.2 Broken notification link (WT-1)
 
-New `app/(app)/(talent)/member/notifications/page.tsx` rendering `<NotificationsView area="member" />`, like `company/notifications/page.tsx`. Show "View all" in `components/company/notification-bell.tsx` for both areas. Add a "Notifications" item to the talent sidebar.
+New `src/app/(app)/(talent)/member/notifications/page.tsx` rendering `<NotificationsView area="member" />`, like `company/notifications/page.tsx`. Show "View all" in `src/components/company/notification-bell.tsx` for both areas. Add a "Notifications" item to the talent sidebar.
 
 #### 1.3 Attachment text is not true (MI-6)
 
-New `my-expo-app/src/features/talent/attachments.ts`: `castingAttachment(profile)` and `creatorAttachment(profile)` return the real counts: "3 photos and showreel", "3 photos", "Stats, rates and 2 sample reels". Use it in `app/application/[id].tsx`, `app/apply/[listingId].tsx` and `app/listing/[id].tsx`. Count sample reels as `sampleReelUrls.length + media.sampleReels.length`. Unit test the plurals.
+New `my-expo-app/src/features/talent/attachments.ts`: `castingAttachment(profile)` and `creatorAttachment(profile)` return the real counts: "3 photos and showreel", "3 photos", "Stats, rates and 2 sample reels". Use it in `src/app/application/[id].tsx`, `src/app/apply/[listingId].tsx` and `src/app/listing/[id].tsx`. Count sample reels as `sampleReelUrls.length + media.sampleReels.length`. Unit test the plurals.
 
 #### 1.4 Admin "User reports" shows the wrong list (AD-9)
 
-File: `app/(app)/(admin)/admin/reports/page.tsx`. With no `source` in the URL, set `source=AUTO_FLAG` so the highlighted tab matches the list. Add a "N high priority" pill in `PageTitle meta`, from `useAdminDashboard().openReportsByPriority` (P0 + P1). All user sources at once comes in 6.4.
+File: `src/app/(app)/(admin)/admin/reports/page.tsx`. With no `source` in the URL, set `source=AUTO_FLAG` so the highlighted tab matches the list. Add a "N high priority" pill in `PageTitle meta`, from `useAdminDashboard().openReportsByPriority` (P0 + P1). All user sources at once comes in 6.4.
 
 #### 1.5 Mobile influencer
 
 | Gap | Where | Build |
 | --- | --- | --- |
 | MI-1 | `src/features/chat/ChatList.tsx` | For talent, find the application by `thread.listing.id` in `useMyApplications()` and add chips: status, "₹28,000 quote", "Negotiation pending/accepted/declined", "Audition viewed". The date chip comes in 3.6 |
-| MI-2, part of MC-12 | `app/chat/[threadId].tsx`, `src/features/chat/MessageBubble.tsx` | Day separators: Today, Yesterday, or the date, in IST. The list is inverted: place the separator on the oldest message of a day. Pure helper with a unit test |
-| MI-3 | `app/settings/index.tsx` | Badge "2 profiles" or "1 profile" on Creator & casting profiles, from `tracksFor` |
+| MI-2, part of MC-12 | `src/app/chat/[threadId].tsx`, `src/features/chat/MessageBubble.tsx` | Day separators: Today, Yesterday, or the date, in IST. The list is inverted: place the separator on the oldest message of a day. Pure helper with a unit test |
+| MI-3 | `src/app/settings/index.tsx` | Badge "2 profiles" or "1 profile" on Creator & casting profiles, from `tracksFor` |
 | MI-4 | same | Hint = the first missing of: profile photo, bio, sample reels (creator), intro video (casting), ID verification. Otherwise "Looking great" |
-| MI-5 | `TalentProfileView.tsx`, `app/application/[id].tsx`, `app/company/application/[id].tsx` | "Showreel · 1:24" and "Audition take · 0:42" from `MediaView.durationMs`. Hide the label when null |
+| MI-5 | `TalentProfileView.tsx`, `src/app/application/[id].tsx`, `src/app/company/application/[id].tsx` | "Showreel · 1:24" and "Audition take · 0:42" from `MediaView.durationMs`. Hide the label when null |
 
 #### 1.6 Mobile company
 
 | Gap | Where | Build |
 | --- | --- | --- |
-| MC-1 | `app/company/listing/[id]/applicants.tsx` | On each card: Shortlist (status APPLIED) and Decline (APPLIED or SHORTLISTED), using `useApplicationDecision` and `useDeclineApplication`. Decline asks for confirmation. Label "Audition submitted" when `hasAudition`. Disable while pending. Invalidate the list and counts |
-| MC-2 | `app/company/application/[id].tsx` | Show Select for APPLIED **and** SHORTLISTED, beside Shortlist. Keep the `KYC_REQUIRED` handling |
+| MC-1 | `src/app/company/listing/[id]/applicants.tsx` | On each card: Shortlist (status APPLIED) and Decline (APPLIED or SHORTLISTED), using `useApplicationDecision` and `useDeclineApplication`. Decline asks for confirmation. Label "Audition submitted" when `hasAudition`. Disable while pending. Invalidate the list and counts |
+| MC-2 | `src/app/company/application/[id].tsx` | Show Select for APPLIED **and** SHORTLISTED, beside Shortlist. Keep the `KYC_REQUIRED` handling |
 | MC-3 | same | Button text "Unlock · 1 credit" from `useBillingCatalog().unlockCost`; "Open chat" when a thread exists. 5.2 makes the price exact |
-| MC-4 | `app/company/talent/[id].tsx` | "Message" opens a sheet listing `useMyListings('LIVE')`, then the existing `UnlockSheet`. Empty state links to Post opportunity. Unverified company: link to verification. Remove the note that says to open an application |
-| MC-5 | `app/company/listing/[id]/index.tsx` | Button "View N applicants" (sum of `useApplicants(id, {}).firstPage.counts`, without WITHDRAWN) |
-| MC-6 | `app/company/(tabs)/dashboard.tsx`, `CompanyTopBar.tsx` | Live card: "Closes in N days" from `applyBy`, line "category · city · budget" from `useOwnListing`, Review applicants opens `/applicants`. Search icon in the top bar of Home opens Talent. Bookmark on recommended cards opens `ShortlistSheet` |
-| MC-7 | `app/company/(tabs)/talent.tsx` | Result count from the API's `total` ("1000+" when `totalCapped`). Add both fields to the page type |
-| MC-9 | new `app/company/listing/[id]/submitted.tsx` | Title "Your post is on its way.", body "It goes live once approved. We'll notify you when the review is complete.", button "View My Posts". `edit.tsx` replaces to it after submit |
-| MC-10, WC-13 | `edit.tsx`; web `components/company/listing-editor.tsx` and `listings/[id]/preview/page.tsx` | Collab only: checkbox "I confirm this brief follows ASCI disclosure guidelines." Required to submit. Client state only. Web also shows the submitted message after submit |
+| MC-4 | `src/app/company/talent/[id].tsx` | "Message" opens a sheet listing `useMyListings('LIVE')`, then the existing `UnlockSheet`. Empty state links to Post opportunity. Unverified company: link to verification. Remove the note that says to open an application |
+| MC-5 | `src/app/company/listing/[id]/index.tsx` | Button "View N applicants" (sum of `useApplicants(id, {}).firstPage.counts`, without WITHDRAWN) |
+| MC-6 | `src/app/company/(tabs)/dashboard.tsx`, `CompanyTopBar.tsx` | Live card: "Closes in N days" from `applyBy`, line "category · city · budget" from `useOwnListing`, Review applicants opens `/applicants`. Search icon in the top bar of Home opens Talent. Bookmark on recommended cards opens `ShortlistSheet` |
+| MC-7 | `src/app/company/(tabs)/talent.tsx` | Result count from the API's `total` ("1000+" when `totalCapped`). Add both fields to the page type |
+| MC-9 | new `src/app/company/listing/[id]/submitted.tsx` | Title "Your post is on its way.", body "It goes live once approved. We'll notify you when the review is complete.", button "View My Posts". `edit.tsx` replaces to it after submit |
+| MC-10, WC-13 | `edit.tsx`; web `src/app/(app)/(company)/company/listings/[id]/edit/components/listing-editor.tsx` and `listings/[id]/preview/page.tsx` | Collab only: checkbox "I confirm this brief follows ASCI disclosure guidelines." Required to submit. Client state only. Web also shows the submitted message after submit |
 | MC-11 | `ChatList.tsx` | Company role shows `CompanyTopBar` above the list; keep search |
-| MC-12 | `app/chat/[threadId].tsx` | Post title under the name. For the company while `!contactsRevealed`: "Phone, email and handles stay hidden until booking." above the composer. Tag "Recorded in chat" on the terms card. Company placeholder "Write a message..." |
-| MC-13 | `app/notifications.tsx` | Company: hero with unread count; tiles New applicants (sum of `params.count` of `applicants.new_digest`), Negotiation (`negotiation.requested`), Post updates (`listing.*`), over loaded unread items. Icon by type prefix. Action text: "Review applicants", "Review request", "Open chat", "Open wallet". Same icons for talent, no tiles |
-| MC-14 | `app/company/wallet.tsx`, `src/lib/links.ts` | Packs become pressable. Packs and plans open the website path `company/wallet/buy` (extend `WebPage`). Plan card lists the lines of `perks.features` when it is a string, one per line, plus the existing lines |
-| MC-15 | `app/company/(tabs)/profile.tsx` | Subtitle from preferences: "Push and email enabled", "Push enabled", "Email enabled" or "Off" |
+| MC-12 | `src/app/chat/[threadId].tsx` | Post title under the name. For the company while `!contactsRevealed`: "Phone, email and handles stay hidden until booking." above the composer. Tag "Recorded in chat" on the terms card. Company placeholder "Write a message..." |
+| MC-13 | `src/app/notifications.tsx` | Company: hero with unread count; tiles New applicants (sum of `params.count` of `applicants.new_digest`), Negotiation (`negotiation.requested`), Post updates (`listing.*`), over loaded unread items. Icon by type prefix. Action text: "Review applicants", "Review request", "Open chat", "Open wallet". Same icons for talent, no tiles |
+| MC-14 | `src/app/company/wallet.tsx`, `src/lib/links.ts` | Packs become pressable. Packs and plans open the website path `company/wallet/buy` (extend `WebPage`). Plan card lists the lines of `perks.features` when it is a string, one per line, plus the existing lines |
+| MC-15 | `src/app/company/(tabs)/profile.tsx` | Subtitle from preferences: "Push and email enabled", "Push enabled", "Email enabled" or "Off" |
 
 #### 1.7 Web company
 
 | Gap | Where | Build |
 | --- | --- | --- |
 | WC-1 | `company/layout.tsx` | `headerExtras`: "Post opportunity" menu with Brand Collab and Casting Call (Casting disabled when unverified, same tooltip as `CreateListingButton`). Not during onboarding. Remove the duplicate buttons from the dashboard header |
-| WC-2 | new `components/layout/language-menu.tsx` | Header menu English, తెలుగు, हिन्दी using `useUpdateMe({ locale })`. Company and talent |
+| WC-2 | new `src/components/layout/language-menu.tsx` | Header menu English, తెలుగు, हिन्दी using `useUpdateMe({ locale })`. Company and talent |
 | WC-3 | `shell-config.tsx`, `desktop-sidebar.tsx`, `mobile-sidebar.tsx`, `company/layout.tsx` | New optional `ShellConfig.sidebarFooter`. Company passes a card: balance (`useWallet`), "Unlock a conversation only when you're ready.", link "View plans". Hidden when collapsed. Badge on Shortlists = total saved talent |
 | WC-4 | `company/page.tsx` | Eyebrow: date in IST. Title: greeting + representative's first name. "Need help? Talk to us" links to `/contact` (7.4 points it to support). Bottom banner "Have another role or campaign in mind?" with the post menu |
 | WC-5 | same | KPI cards New applicants (sum of APPLIED) and Shortlisted over LIVE posts, beside the existing ones. Use `useQueries` on at most 10 live posts. 4.5 replaces this with one endpoint |
@@ -223,11 +223,11 @@ File: `app/(app)/(admin)/admin/reports/page.tsx`. With no `source` in the URL, s
 | WC-7 | same | "Recent activity": latest 5 of `useNotifications()`, "View all" to notifications |
 | WC-8 | same | "Recommended talent": 4 from `useTalentSearch({ sort: "relevance", kycApproved: "true" })` with View profile and `AddToShortlist`. Link "Explore all talent" |
 | WC-9 | `company/talent/page.tsx` | Chips All, Creators, Actors, Models that set `categories` (`""`, `INFLUENCER`, `ACTOR`, `MODEL`). "N talent match your filters" from `firstPage.total` |
-| WC-10 | new `components/company/talent-quick-view.tsx` | Dialog opened from a card: photo, name, badges, city, languages, bio, followers, engagement, rate card (`useTalentProfile`), Shortlist, Message, "Full profile". The card title still links to the page |
+| WC-10 | new `src/app/(app)/(company)/company/components/talent-quick-view.tsx` | Dialog opened from a card: photo, name, badges, city, languages, bio, followers, engagement, rate card (`useTalentProfile`), Shortlist, Message, "Full profile". The card title still links to the page |
 | WC-12 | `listings/[id]/applicants/page.tsx` | Row actions Shortlist and Decline, as MC-1. Stop row-click propagation |
-| WC-14, WT-2 | new `components/shared/blocked-accounts.tsx`, `lib/api/safety.ts` | `useBlocks`, `useUnblockMember` on `GET /blocks`, `DELETE /blocks/:memberId`. Section in company and talent settings: "Blocked member · Since date", Unblock, empty state |
-| WC-15 | `components/shared/report-dialog.tsx` | Details become optional (`minLength: 0`); send `undefined` when empty. Reasons, same seven as mobile: Inappropriate or abusive language `ABUSIVE_LANGUAGE`, Harassment, Fake profile or scam `FAKE_PROFILE`, Asking for money or payment `SCAM`, Misleading or fake listing `SCAM`, Spam, Other. **Keep the existing extra reasons below them.** For the two SCAM choices prefix the label to the details, as mobile does |
-| WC-16 | new `components/company/company-search.tsx` | Header search for talent: submit goes to `/company/talent?q=`. 3.5 extends it |
+| WC-14, WT-2 | new `src/components/common/blocked-accounts.tsx`, `src/services/safety.ts` | `useBlocks`, `useUnblockMember` on `GET /blocks`, `DELETE /blocks/:memberId`. Section in company and talent settings: "Blocked member · Since date", Unblock, empty state |
+| WC-15 | `src/components/common/report-dialog.tsx` | Details become optional (`minLength: 0`); send `undefined` when empty. Reasons, same seven as mobile: Inappropriate or abusive language `ABUSIVE_LANGUAGE`, Harassment, Fake profile or scam `FAKE_PROFILE`, Asking for money or payment `SCAM`, Misleading or fake listing `SCAM`, Spam, Other. **Keep the existing extra reasons below them.** For the two SCAM choices prefix the label to the details, as mobile does |
+| WC-16 | new `src/app/(app)/(company)/company/components/company-search.tsx` | Header search for talent: submit goes to `/company/talent?q=`. 3.5 extends it |
 
 #### 1.8 Web talent
 
@@ -240,10 +240,10 @@ File: `app/(app)/(admin)/admin/reports/page.tsx`. With no `source` in the URL, s
 
 | Gap | Where | Build |
 | --- | --- | --- |
-| AD-1 | `admin/page.tsx` | "Download report": CSV of all dashboard figures. New `lib/csv.ts` `toCsv(rows)`: quotes every cell and prefixes `'` to a cell starting with `=`, `+`, `-`, `@`, tab or CR. Unit test. Move every existing CSV export onto it |
-| AD-2 | same, new `components/admin/line-chart.tsx` | Sign-ups: two lines (dimension TALENT, COMPANY) and totals. Revenue by period: 7 buckets over 30 days. "Growth signal": last bucket against the one before. "Best period": bucket with the largest share. SVG, no library, with a hidden table as `bar-chart.tsx` does |
+| AD-1 | `admin/page.tsx` | "Download report": CSV of all dashboard figures. New `src/lib/csv.ts` `toCsv(rows)`: quotes every cell and prefixes `'` to a cell starting with `=`, `+`, `-`, `@`, tab or CR. Unit test. Move every existing CSV export onto it |
+| AD-2 | same, new `src/app/(app)/(admin)/admin/components/line-chart.tsx` | Sign-ups: two lines (dimension TALENT, COMPANY) and totals. Revenue by period: 7 buckets over 30 days. "Growth signal": last bucket against the one before. "Best period": bucket with the largest share. SVG, no library, with a hidden table as `bar-chart.tsx` does |
 | AD-3 | same | City in Latest signups |
-| AD-4 | `admin/layout.tsx`, `lib/api/notifications.ts` | Extend `PortalArea` with `"admin"`: `truecasting://admin/verifications/<kind>` → `/admin/verifications?type=<kind>`; other links → `/admin`. Bell with All and Unread tabs and Mark all as read. Wrap the admin shell in `RealtimeProvider`. More alert types come in 6.6 |
+| AD-4 | `admin/layout.tsx`, `src/services/notifications.ts` | Extend `PortalArea` with `"admin"`: `truecasting://admin/verifications/<kind>` → `/admin/verifications?type=<kind>`; other links → `/admin`. Bell with All and Unread tabs and Mark all as read. Wrap the admin shell in `RealtimeProvider`. More alert types come in 6.6 |
 | AD-5 | `admin-header-tools.tsx` | Ctrl+K and ⌘K focus the search; show the hint |
 | AD-6 | `admin/page.tsx` | "Needs attention" also lists the 3 oldest company verifications and 3 newest P0/P1 reports, each with Review; "View all". Only sections the role may open |
 | AD-7 | `admin/verifications/page.tsx` | "N pending" pill. Column id `VRF-` + first 8 characters, uppercase. "24h timer" = time left, or "Overdue". Updates each minute |
@@ -607,7 +607,7 @@ Tests: double accept; two accepts with balance for one; expired; blocked; minors
 - `GET /billing/subscriptions/current` → `{ subscription: { id, status, plan, currentPeriodEnd, cancelAtPeriodEnd, featuredRemaining } | null, entitlements }`.
 - Wallet (web and mobile): "Current plan" card, "Pay as you go" when null; POPULAR tag; ledger rows add `subject: { talentName, listingTitle, amountPaise, description } | null`, resolved in batches (`THREAD`, `ORDER`).
 - Verified client badge: company summary adds `clientBadge`; pill "Verified Client" on cards and post detail. Clear the summary cache with the entitlements.
-- Exports: `GET /listings/:id/applicants/export` and `GET /shortlists/:id/export` → `{ fileName, csv }`. Without entitlement `PLAN_REQUIRED` (403). New policy `companyExport` 20 per day. At most 5,000 rows. Same formula protection as `lib/csv.ts`. **Never contains handles, links, phone or email.** The buttons show a plan hint when not entitled.
+- Exports: `GET /listings/:id/applicants/export` and `GET /shortlists/:id/export` → `{ fileName, csv }`. Without entitlement `PLAN_REQUIRED` (403). New policy `companyExport` 20 per day. At most 5,000 rows. Same formula protection as `src/lib/csv.ts`. **Never contains handles, links, phone or email.** The buttons show a plan hint when not entitled.
 - WC-21: company talent view adds `responseMinutes` (median of the last 20 threads with a first reply, null below 3), `rateCardUpdatedAt` (column `rate_card_updated_at`, set only when the saved card differs from the stored one; null: hide the line), and an optional `note` (at most 60, masked) on each rate-card item in the DTO. Keep notes in `mergeRateCard` of task 1.1. Show "< 3h", "Updated 6 days ago", notes.
 
 #### 5.6 Payment interface (T4, T5, T6). Needed by Razorpay
@@ -793,10 +793,10 @@ Permission `support.manage` (Admin and Support) in `PERMISSIONS`; section `suppo
 
 #### 7.4 Clients
 
-- Mobile: `app/support/index.tsx` (list, new conversation), `app/support/[id].tsx` (conversation: pending, failed and retry states as in marketplace chat). Entry: Settings → Help centre → "Chat with support" (both roles); company profile → "Report a problem". The guard must let a suspended account reach `/support`. Email support stays.
-- Web: `app/(app)/(talent)/member/support` and `(company)/company/support`, shared component `components/support/`. Links: sidebar, brand menu, WC-4 "Talk to us". `SuspendedScreen` gains "Appeal this decision" (suspended only, not blocked), which opens an inline appeal form without the app shell. The portal layouts must render it for suspended users.
+- Mobile: `src/app/support/index.tsx` (list, new conversation), `src/app/support/[id].tsx` (conversation: pending, failed and retry states as in marketplace chat). Entry: Settings → Help centre → "Chat with support" (both roles); company profile → "Report a problem". The guard must let a suspended account reach `/support`. Email support stays.
+- Web: `src/app/(app)/(talent)/member/support` and `(company)/company/support`, shared component `src/components/support/`. Links: sidebar, brand menu, WC-4 "Talk to us". `SuspendedScreen` gains "Appeal this decision" (suspended only, not blocked), which opens an inline appeal form without the app shell. The portal layouts must render it for suspended users.
 - Admin: `/admin/support` inbox (tabs Open, Waiting, Resolved; filters; priority first; unread badge in the sidebar), `/admin/support/[id]` conversation with a member panel, assign, resolve, and Reactivate for appeals (`users.moderate`). AD-33: sidebar card "Need admin support?" opens the inbox.
-- Hooks: `lib/api/support.ts`, `my-expo-app/src/api/support.ts`, keys `support.*`.
+- Hooks: `src/services/support.ts`, `my-expo-app/src/api/support.ts`, keys `support.*`.
 
 Tests: a member cannot read, write or list another's thread; a company cannot see a talent's; suspended can write, blocked cannot; staff without the section get 403 and no socket event; idempotent send; reopen; unread counts on both sides; limits; appeal rules; script tags are shown as text.
 
@@ -969,7 +969,7 @@ Code and tests first; each is switched on by environment when the owner supplies
 
 - Refund: `POST /payments/:id/refund { amount }`. `fetchOrderPayment`: `GET /orders/:id/payments`, the captured one.
 - Entitlement is granted **only** by a verified webhook or by reconcile, never by the browser's success callback.
-- Web: `components/company/razorpay-checkout.ts` loads `https://checkout.razorpay.com/v1/checkout.js` once, opens it, then polls the order as today; handles dismiss and failure. Extend `openCheckout`. CSP on `/company/wallet/*` and `/company/listings/*` only: `frame-src https://api.razorpay.com https://checkout.razorpay.com`, `connect-src https://api.razorpay.com https://lumberjack.razorpay.com`, `img-src https://cdn.razorpay.com`, and the script host in development. COOP per T10. Admin and landing CSP unchanged.
+- Web: `src/app/(app)/(company)/company/components/razorpay-checkout.ts` loads `https://checkout.razorpay.com/v1/checkout.js` once, opens it, then polls the order as today; handles dismiss and failure. Extend `openCheckout`. CSP on `/company/wallet/*` and `/company/listings/*` only: `frame-src https://api.razorpay.com https://checkout.razorpay.com`, `connect-src https://api.razorpay.com https://lumberjack.razorpay.com`, `img-src https://cdn.razorpay.com`, and the script host in development. COOP per T10. Admin and landing CSP unchanged.
 - Dashboard setup to document in `docs/runbooks/razorpay.md`: automatic capture on, Subscriptions enabled, webhook URL `<BACKEND_URL>/api/v1/webhooks/payments`, the events above, test then live keys, GST details.
 
 Tests: signature good, bad and missing; every event mapping from recorded sample bodies; amount mismatch; HTTP failure and timeout leave the order retryable; production refuses test keys.

@@ -1,10 +1,10 @@
 ---
-last_updated: 2026-11-30
+last_updated: 2026-12-20
 status: stable
 ---
 # Design system: "Spotlight"
 
-Source of truth: `DESIGN.md` (rationale), `app/globals.css` (`@theme inline` color/radius/font tokens, light + dark values), `packages/ui-tokens/src/tokens.css` (compact density tokens), `config/project.ts` (`colors` for brand constants). Mobile mirrors it in `my-expo-app/src/theme/{colors,typography}.ts`. Client designs live in `figma-designs/`: **match Figma exactly, add no extra flows** (see [guardrails.md](guardrails.md)).
+Source of truth: `DESIGN.md` (rationale), `src/app/globals.css` (`@theme inline` color/radius/font tokens, light + dark values), `packages/ui-tokens/src/tokens.css` (compact density tokens), `src/config/project.ts` (`colors` for brand constants). Mobile mirrors it in `my-expo-app/src/theme/{colors,typography}.ts`. Client designs live in `figma-designs/`: **match Figma exactly, add no extra flows** (see [guardrails.md](guardrails.md)).
 
 ## Colors
 
@@ -23,7 +23,7 @@ Use semantic Tailwind classes (`bg-surface`, `text-foreground`, `border-border-s
 
 - Display: **Bricolage Grotesque** (`font-display`, CSS var `--font-display`) for headings; clamp(2rem, 3vw + .75rem, 3rem) hero, 1.75rem headline.
 - UI/body: **Plus Jakarta Sans** (`font-sans`); body 14px / 1.5, label 13px / 500, helper 12px.
-- Fallbacks: Noto Sans Telugu and Noto Sans Devanagari (en/te/hi product). Fonts are loaded in `lib/root-layout.ts` (`next/font`) and exposed through `fontClassNames`.
+- Fallbacks: Noto Sans Telugu and Noto Sans Devanagari (en/te/hi product). Fonts are loaded in `src/lib/root-layout.ts` (`next/font`) and exposed through `fontClassNames`.
 
 ## Spacing, shape, density (tokens.css)
 
@@ -32,27 +32,27 @@ Use semantic Tailwind classes (`bg-surface`, `text-foreground`, `border-border-s
 - Spacing: label gap 6px, field gap 16px, section gap 24px. Auth form max width 420px.
 - Elevation: hairline borders + tonal stepping (`bg → surface → surface-raised`); cards and input fields stay flat without drop shadows (`--shadow-control: none`, `--shadow-card: none`); soft shadows reserved for floating overlays (`--shadow-modal`, dialogs, drawers, popovers, toasts).
 - Motion: `--duration-ui` 150ms, `--ease-ui` cubic-bezier(0.2,0,0,1); respect `prefers-reduced-motion` (tokens collapse durations). GSAP/framer-motion are used for landing reveals; keep app UI motion subtle (press scale 0.985, color transitions).
-- Icons: Unified `Icon` wrapper (`components/ui/icons/icon.tsx`) and per-icon tree-shakeable modules (`components/ui/icons/items/*.tsx`, re-exported via `components/ui/icons/index.tsx`), backed primarily by `@animateicons/react` (132 icons across `/lucide` and `/huge`) with `lucide-react` fallback for the 4 unmatched icons (`FolderKanban`, `IdCard`, `Library`, `Settings2`). Hover/focus/active animations are disabled under `prefers-reduced-motion` and optional (`animated={false}`) in dense tables.
+- Icons: Unified `Icon` wrapper (`src/components/ui/icons/icon.tsx`) and per-icon tree-shakeable modules (`src/components/ui/icons/items/*.tsx`, re-exported via `src/components/ui/icons/index.tsx`), backed primarily by `@animateicons/react` (132 icons across `/lucide` and `/huge`) with `lucide-react` fallback for the 4 unmatched icons (`FolderKanban`, `IdCard`, `Library`, `Settings2`). Hover/focus/active animations are disabled under `prefers-reduced-motion` and optional (`animated={false}`) in dense tables.
 
-## Components (`components/ui`)
+## Components (`src/components/ui`)
 
-Reuse before creating; do not add another component library. Inventory: button (CVA variants `default|secondary|destructive|outline|ghost|link|success|warning|info|none`; sizes `default|sm|lg|xl|icon|icon-sm|icon-lg`), input / floating-input / textarea / phone-input / combobox / multi-select / select / checkbox / switch / date-picker / calendar / file-upload, dialog / confirm-dialog / dialog-actions / popover / dropdown-menu / tooltip, table / data-table (TanStack), tabs / tab-bar, stepper, status-badge, empty-state, query-state, skeleton / spinners / linear-loader / workspace-loader, name-avatar, media-viewer, theme-toggle / theme-segmented-control, offline-indicator, route-progress, mascot. Compose classes with `cn()` from `lib/utils.ts`.
+Reuse before creating; do not add another component library. Inventory: button (CVA variants `default|secondary|destructive|outline|ghost|link|success|warning|info|none`; sizes `default|sm|lg|xl|icon|icon-sm|icon-lg`), input / floating-input / textarea / phone-input / combobox / multi-select / select / checkbox / switch / date-picker / calendar / file-upload, dialog / confirm-dialog / dialog-actions / popover / dropdown-menu / tooltip, table / data-table (TanStack), tabs / tab-bar, stepper, status-badge, empty-state, query-state, skeleton / spinners / linear-loader / workspace-loader, name-avatar, media-viewer, theme-toggle / theme-segmented-control, offline-indicator, route-progress, mascot. Compose classes with `cn()` from `src/lib/utils.ts`.
 
 Conventions:
 - Primary buttons: red gradient with top highlight; one primary action per view.
 - Inputs: 40px `FloatingLabelInput`, hairline border, focus shifts border to `--ring`, inline validation messages.
-- Server data states use `query-state` + skeletons from `components/shared/skeletons.tsx`; empty states use `empty-state`.
-- Toasts through `components/toast` / `lib/shared/toast`.
-- Layout shells: `components/layout` (`workspace-shell`, desktop sidebar, mobile drawer/bottom dock); nav per surface comes from `shell-config.tsx`.
+- Server data states use `query-state` + skeletons from `src/components/common/skeletons.tsx`; empty states use `empty-state`.
+- Toasts through `src/components/toast` / `src/lib/shared/toast`.
+- Layout shells: `src/components/layout` (`workspace-shell`, desktop sidebar, mobile drawer/bottom dock); nav per surface comes from `shell-config.tsx`.
 - Imagery: real photography under `public/images/landing/` with honest "Sample" labels. No tilted 3D SaaS windows, fake progress bars, placeholder avatar circles, invented logos/testimonials/metrics.
 
 ## Dark / light mode
 
-`next-themes` with `attribute="class"` and `defaultTheme="system"` (`components/providers/root-providers.tsx`); Tailwind variant `@custom-variant dark (&:is(.dark *))`. Every new surface must define both modes via tokens (no `dark:` hex overrides). Theme switching uses View Transitions (`use-theme-transition`); do not add element transitions that fight the `theme-view-transitioning` freeze rule in `globals.css`. Some editorial panels are always dark (velvet).
+`next-themes` with `attribute="class"` and `defaultTheme="system"` (`src/providers/root-providers.tsx`); Tailwind variant `@custom-variant dark (&:is(.dark *))`. Every new surface must define both modes via tokens (no `dark:` hex overrides). Theme switching uses View Transitions (`use-theme-transition`); do not add element transitions that fight the `theme-view-transitioning` freeze rule in `globals.css`. Some editorial panels are always dark (velvet).
 
 ## Surfaces
 
-`<html data-surface="app|public">`: `app` for signed-in/auth (`app/(app)/layout.tsx`), `public` for marketing. Landing components use the marketing kit in `components/landing`; signed-in surfaces use `components/layout` + `components/shared`.
+`<html data-surface="app|public">`: `app` for signed-in/auth (`src/app/(app)/layout.tsx`), `public` for marketing. Landing components use the marketing kit in `src/components/landing`; signed-in surfaces use `src/components/layout` + `src/components/shared`.
 
 ## Mobile
 
@@ -60,4 +60,4 @@ Same palette (`primary #D7263D`, `spotlight #F2A93B`, background `#FBF8F4`); fon
 
 ## Known inconsistencies
 
-- `app/globals.css` header documents legacy `tailwind.config.ts` overlap and ~349 `!important` declarations (audit refs F-01…F-04); `PRODUCT.md` still names Fraunces as the display serif while code uses Bricolage Grotesque.
+- `src/app/globals.css` header documents legacy `tailwind.config.ts` overlap and ~349 `!important` declarations (audit refs F-01…F-04); `PRODUCT.md` still names Fraunces as the display serif while code uses Bricolage Grotesque.

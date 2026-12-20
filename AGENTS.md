@@ -13,7 +13,7 @@ This project uses a `/context` folder as its source of truth. Always check [`con
 
 ## Repository map (one line each; details in `context/folder-structure.md`)
 
-- `app/`, `components/`, `lib/`, `config/`, `proxy.ts`: Next.js 16 web app (marketing site, talent/company/admin surfaces).
+- `src/` (`app/`, `components/`, `services/`, `lib/`, `providers/`, `hooks/`, `store/`, `config/`, `types/`, `proxy.ts`): Next.js 16 web app (marketing site, talent/company/admin surfaces). Details and placement rules: [`README.md`](./README.md#️-folder-structure--conventions).
 - `nestjs-backend/`: the only API (NestJS + Fastify + Prisma + PostgreSQL + Redis/BullMQ + Socket.io).
 - `my-expo-app/`: Expo React Native app for talent and companies.
 - `docs/`: human docs (`API.md` contract, `ERRORS.md`, `REALTIME.md`, ADRs, runbooks). `AI_CONTEXT.md` is the earlier hand-written overview and still lists pre-refactor web paths; prefer `/context`.

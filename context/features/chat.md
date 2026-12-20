@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 status: stable
 ---
 ## Purpose
@@ -29,10 +29,10 @@ Unlock cost and refund window come from `pricing_settings` (`unlock_cost`, `refu
 
 ## Related File Paths
 
-`components/support/team-chat.tsx`, `lib/api/support.ts`, `components/company/chat/chat-workspace.tsx`, `nestjs-backend/src/modules/support/`.
+`src/components/common/support/team-chat.tsx`, `src/services/support.ts`, `src/components/common/chat/chat-workspace.tsx`, `nestjs-backend/src/modules/support/`.
 - API: `nestjs-backend/src/modules/chat/` (`chat.service.ts`, `chat.controller.ts`, `chat.gateway.ts`, `chat.processor.ts`, `offensive-terms.admin.ts`, `dto/`), `src/core/text/contact-masker.ts`, `src/core/realtime/`, `src/core/crypto/field-encryption.ts`.
-- Web: `components/company/chat/` (`chat-workspace.tsx`, conversation, agreed-terms panel), `components/company/unlock-chat-dialog.tsx`, `app/(app)/(company)/company/chat/**`, `app/(app)/(talent)/member/chat/**`, `lib/api/chat.ts`, `lib/realtime/socket.ts`, `components/realtime/realtime-provider.tsx`.
-- Mobile: `my-expo-app/app/chat/[threadId].tsx`, `app/(talent)/chats.tsx`, `app/company/(tabs)/chats.tsx`, `src/features/chat/`, `src/features/company/UnlockChat.tsx`, `src/realtime/socket.ts`, `src/api/chat.ts`.
+- Web: `src/components/company/chat/` (`chat-workspace.tsx`, conversation, agreed-terms panel), `src/components/common/chat/unlock-chat-dialog.tsx`, `src/app/(app)/(company)/company/chat/**`, `src/app/(app)/(talent)/member/chat/**`, `src/services/chat.ts`, `src/lib/realtime/socket.ts`, `src/providers/realtime-provider.tsx`.
+- Mobile: `my-expo-app/app/chat/[threadId].tsx`, `src/app/(talent)/chats.tsx`, `src/app/company/(tabs)/chats.tsx`, `src/features/chat/`, `src/features/company/UnlockChat.tsx`, `src/realtime/socket.ts`, `src/api/chat.ts`.
 - Tests: `nestjs-backend/test/chat-billing.e2e.test.ts`, `test/realtime.e2e.test.ts`, `src/core/core-utils.test.ts`.
 
 ## Known Issues / Edge Cases
@@ -54,6 +54,6 @@ Conversation access follows the active company workspace. `companyMemberId` rema
 - **Presence** (flag `chatPresence`): "online" means the other side has the conversation open (`presence:v2:thread:{id}`); `presence.query` / `presence.updated`; no last-seen.
 - **Block/close**: the thread room is cleared at once (`RealtimeService.clearRoom`).
 - **Offline notifications**: suppressed only while the recipient has a live mobile socket.
-- **E2EE** (flag `e2eeChat`, default off; [ADR 0008](../../docs/adr/0008-chat-e2ee.md)): once contacts are revealed and every participant has a device, a client creates the MLS group (`POST /e2ee/threads/:id/commits` at epoch 0) and the thread becomes `encryption = MLS` for good. TEXT messages then carry `ciphertext`/`epoch`/`senderDeviceId`; `body_masked` and `last_message_preview` stay empty; masking, offensive-term scan and contact auto-flag do not run; offline notifications are generic (`chat.message_encrypted`); reports carry reporter-submitted plaintext (`Report.evidence_enc`); export is metadata only. Agreed terms, system messages and post links stay server-readable. Clients: `lib/e2ee/` (web), `my-expo-app/src/e2ee/` (mobile); backup UI in web account settings and mobile `app/settings/chat-backup.tsx`.
+- **E2EE** (flag `e2eeChat`, default off; [ADR 0008](../../docs/adr/0008-chat-e2ee.md)): once contacts are revealed and every participant has a device, a client creates the MLS group (`POST /e2ee/threads/:id/commits` at epoch 0) and the thread becomes `encryption = MLS` for good. TEXT messages then carry `ciphertext`/`epoch`/`senderDeviceId`; `body_masked` and `last_message_preview` stay empty; masking, offensive-term scan and contact auto-flag do not run; offline notifications are generic (`chat.message_encrypted`); reports carry reporter-submitted plaintext (`Report.evidence_enc`); export is metadata only. Agreed terms, system messages and post links stay server-readable. Clients: `src/lib/e2ee/` (web), `my-expo-app/src/e2ee/` (mobile); backup UI in web account settings and mobile `src/app/settings/chat-backup.tsx`.
 - Tests: `test/realtime.e2e.test.ts` (receipts, privacy, presence, room cleanup, handshake codes), `test/e2ee-email.e2e.test.ts`, `npm run test:e2ee` (web root, three crypto modes).
-- **Performance (2026-12-05):** `chat.service.ts` batches `photosByIds` into `Promise.all` inside `threadDtos` and executes `markRead` as a single `INSERT ... ON CONFLICT DO UPDATE ... RETURNING unread_count`; web `realtime-provider.tsx` + `lib/api/chat.ts` patch cached threads on `message.new`/`thread.updated`/`unread.count` with a 1 s debounced fallback; web and mobile `useMarkRead` update cached `unread` optimistically.
+- **Performance (2026-12-05):** `chat.service.ts` batches `photosByIds` into `Promise.all` inside `threadDtos` and executes `markRead` as a single `INSERT ... ON CONFLICT DO UPDATE ... RETURNING unread_count`; web `realtime-provider.tsx` + `src/services/chat.ts` patch cached threads on `message.new`/`thread.updated`/`unread.count` with a 1 s debounced fallback; web and mobile `useMarkRead` update cached `unread` optimistically.

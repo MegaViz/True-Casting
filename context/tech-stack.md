@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 status: stable
 ---
 # Tech stack
@@ -10,11 +10,11 @@ Versions are from `package.json` files (root, `nestjs-backend/`, `my-expo-app/`)
 
 | Tech | Version | Purpose |
 | --- | --- | --- |
-| Next.js (App Router) | 16.4.6 | Web framework; `proxy.ts` replaces middleware |
+| Next.js (App Router) | 16.4.6 | Web framework; `src/proxy.ts` replaces middleware |
 | React / React DOM | 19.3.1 | UI; React Compiler enabled via `babel-plugin-react-compiler` |
 | TypeScript | 6.0.3 | Strict typing |
-| Tailwind CSS (+ `@tailwindcss/postcss`) | ^4.3.1 | Styling; tokens in `app/globals.css` `@theme inline` |
-| Radix UI (dialog, dropdown, label, popover, select, slot, switch, toast, tooltip) | ^1.x–2.x | Accessible primitives under `components/ui` |
+| Tailwind CSS (+ `@tailwindcss/postcss`) | ^4.3.1 | Styling; tokens in `src/app/globals.css` `@theme inline` |
+| Radix UI (dialog, dropdown, label, popover, select, slot, switch, toast, tooltip) | ^1.x–2.x | Accessible primitives under `src/components/ui` |
 | class-variance-authority, clsx, tailwind-merge | ^0.7 / ^2 / 3.7 | Variant + class composition |
 | TanStack Query / Table | 5.108.4 / 8.21.3 | Server state, data tables |
 | react-hook-form + @hookform/resolvers + zod | 7.92 / 7.0.9 / ^4.4 | Forms and validation |
@@ -23,7 +23,7 @@ Versions are from `package.json` files (root, `nestjs-backend/`, `my-expo-app/`)
 | next-themes | ^0.4.6 | Light/dark theme |
 | zustand | ^5.1 | Small client stores (toast) |
 | libphonenumber-js | 1.13.17 | Phone parsing/validation |
-| @animateicons/react | 0.13.0 | Primary animated SVG icons (subpath imports via `components/ui/icons`) |
+| @animateicons/react | 0.13.0 | Primary animated SVG icons (subpath imports via `src/components/ui/icons`) |
 | lucide-react | 1.81.0 | Fallback icons (`FolderKanban`, `IdCard`, `Library`, `Settings2`) |
 | date-fns | 4.4.0 | Dates |
 | qrcode, zxcvbn, nprogress | 1.5.4 / 4.4.2 / 0.2 | MFA QR, password strength, route progress |

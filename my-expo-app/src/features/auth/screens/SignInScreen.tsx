@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
 
-import { PhoneAuth } from '@/features/auth/PhoneAuth';
+import { PhoneAuth } from '@/features/auth/components/PhoneAuth';
 import { useAuthFlow } from '@/features/auth/flow';
-import { useOtpRequest } from '@/features/auth/useOtpRequest';
+import { useOtpRequest } from '@/features/auth/hooks/useOtpRequest';
 
 export default function SignIn() {
   const phone = useAuthFlow((s) => s.phone);

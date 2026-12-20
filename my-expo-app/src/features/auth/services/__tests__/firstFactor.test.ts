@@ -1,6 +1,6 @@
 import type { MfaChallenge, SessionPayload } from '@/api/types';
 import { completeSignIn } from '@/auth/session';
-import { finishFirstFactor } from '@/features/auth/firstFactor';
+import { finishFirstFactor } from '@/features/auth/services/firstFactor';
 import { useAuthFlow } from '@/features/auth/flow';
 
 const mockPush = jest.fn();

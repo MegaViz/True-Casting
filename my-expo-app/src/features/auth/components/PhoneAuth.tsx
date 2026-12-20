@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { googleSignIn, useAppConfig, useGoogleConfig } from '@/api/account';
 import { errorMessage, hasCode } from '@/api/errors';
 import { getDeviceId } from '@/auth/device';
-import { WaveHeader } from '@/components/brand/WaveHeader';
+import { WaveHeader } from '@/features/auth/components/WaveHeader';
 import { ChevronDown } from '@/components/icons';
 import {
   AppText,
@@ -31,7 +31,7 @@ import {
 } from '@/lib/phone';
 import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { colors, fonts, radius, useScale } from '@/theme';
-import { finishFirstFactor } from '@/features/auth/firstFactor';
+import { finishFirstFactor } from '@/features/auth/services/firstFactor';
 import { useAuthFlow } from '@/features/auth/flow';
 import { freshGoogleToken, googleClientId, requestGoogleToken } from '@/auth/google';
 

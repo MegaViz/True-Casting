@@ -17,7 +17,7 @@ import {
   Screen,
   ScrollBody,
 } from '@/components/ui';
-import { finishFirstFactor } from '@/features/auth/firstFactor';
+import { finishFirstFactor } from '@/features/auth/services/firstFactor';
 import { useAuthFlow } from '@/features/auth/flow';
 import { freshGoogleToken, googleClientId, requestGoogleToken } from '@/auth/google';
 import { toE164Phone } from '@/lib/phone';

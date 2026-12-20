@@ -19,9 +19,9 @@ import {
   ScrollBody,
 } from '@/components/ui';
 import { OtpBoxes } from '@/components/ui/OtpBoxes';
-import { finishFirstFactor } from '@/features/auth/firstFactor';
+import { finishFirstFactor } from '@/features/auth/services/firstFactor';
 import { formatPhone, useAuthFlow } from '@/features/auth/flow';
-import { useOtpRequest } from '@/features/auth/useOtpRequest';
+import { useOtpRequest } from '@/features/auth/hooks/useOtpRequest';
 import { getCountryOption, toE164Phone } from '@/lib/phone';
 import { colors, fonts } from '@/theme';
 

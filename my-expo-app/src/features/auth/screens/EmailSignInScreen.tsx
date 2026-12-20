@@ -16,7 +16,7 @@ import {
   ScrollBody,
   TextField,
 } from '@/components/ui';
-import { finishFirstFactor } from '@/features/auth/firstFactor';
+import { finishFirstFactor } from '@/features/auth/services/firstFactor';
 import { useFieldErrors } from '@/hooks/useFieldErrors';
 import { email } from '@truecasting/validation';
 import { colors, fonts } from '@/theme';

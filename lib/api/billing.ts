@@ -1,9 +1,8 @@
 /** Wallet, credit ledger, billing catalog, orders, invoices, subscriptions. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, seg } from "./client";
-import { useCursorList } from "./hooks";
-import { keys } from "./keys";
-import { downloadCsv } from "@/lib/csv";
+import { api, seg } from "@/lib/api/client";
+import { useCursorList } from "@/lib/api/hooks";
+import { keys } from "@/lib/api/keys";
 import type {
   BillingDetailsInput,
   Checkout,
@@ -14,7 +13,8 @@ import type {
   Page,
   PricingCatalog,
   Wallet,
-} from "./types";
+} from "@/lib/api/types";
+import { downloadCsv } from "@/lib/csv";
 
 export function useWallet(enabled = true) {
   return useQuery({

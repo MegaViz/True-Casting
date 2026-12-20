@@ -20,8 +20,8 @@ import {
 } from "@/components/ui/dialog";
 import { useBillingCatalog } from "@/lib/api/billing";
 import { useUnlockChat, useUnlockQuote } from "@/lib/api/chat";
-import { unlockPricingLine } from "@/lib/unlock-pricing";
 import { errorMessage, hasCode } from "@/lib/api/errors";
+import { unlockPricingLine } from "@/lib/unlock-pricing";
 
 export function UnlockChatDialog({
   open,

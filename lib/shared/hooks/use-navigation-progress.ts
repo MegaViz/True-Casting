@@ -9,10 +9,10 @@ import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import {
-  startProgress,
   completeProgress,
   configureProgress,
   resetProgressConfig,
+  startProgress,
 } from "@/components/ui/route-progress";
 
 export interface NavigationOptions {

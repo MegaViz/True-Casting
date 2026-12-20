@@ -5,12 +5,12 @@
  * - Renders LandingNavbar, main content, and LandingFooter once per route
  */
 import type { ReactNode } from "react";
+import { LandingFooter } from "@/components/landing/landing-footer";
+import { LandingLayoutWrapper } from "@/components/landing/landing-layout-wrapper";
+import { LandingNavbar } from "@/components/landing/landing-navbar";
+import { LandingMediaProvider } from "@/components/landing/media-context";
+import { MotionRoot } from "@/components/landing/motion";
 import { scanLandingMedia } from "@/lib/landing/media-scanner";
-import { LandingFooter } from "./landing-footer";
-import { LandingLayoutWrapper } from "./landing-layout-wrapper";
-import { LandingNavbar } from "./landing-navbar";
-import { LandingMediaProvider } from "./media-context";
-import { MotionRoot } from "./motion";
 
 export function LandingShell({ children }: { children: ReactNode }) {
   const mediaMap = scanLandingMedia();

@@ -1,6 +1,6 @@
 import { beforeEach, expect, it, jest } from "@jest/globals";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { MemberChatDrawer, TeamThread } from "./team-chat";
+import { MemberChatDrawer, TeamThread } from "@/components/support/team-chat";
 
 const mockSend = jest.fn(async (_input: unknown) => undefined);
 const mockRead = jest.fn();

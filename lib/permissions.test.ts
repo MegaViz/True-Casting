@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@jest/globals";
-import { allowed, can } from "./permissions";
+import { allowed, can } from "@/lib/permissions";
 
 describe("can", () => {
   it("requires every listed permission", () => {

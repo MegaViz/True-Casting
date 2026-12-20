@@ -1,4 +1,4 @@
-import { unlockPricingLine } from "./unlock-pricing";
+import { unlockPricingLine } from "@/lib/unlock-pricing";
 
 describe("unlockPricingLine", () => {
   it("uses the defaults", () => {

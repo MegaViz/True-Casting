@@ -1,6 +1,6 @@
 import { describe, expect, it, jest } from "@jest/globals";
-import { buildQueryString } from "./client";
-import { ApiError, errorMessage, hasCode, isRetryable } from "./errors";
+import { buildQueryString } from "@/lib/api/client";
+import { ApiError, errorMessage, hasCode, isRetryable } from "@/lib/api/errors";
 
 describe("ApiError", () => {
   it("keeps the code and per-field validation messages", () => {

@@ -1,8 +1,13 @@
 /** Member-side reports and blocks. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, seg } from "./client";
-import { keys } from "./keys";
-import type { Items, Report, ReportReason, ReportTargetType } from "./types";
+import { api, seg } from "@/lib/api/client";
+import { keys } from "@/lib/api/keys";
+import type {
+  Items,
+  Report,
+  ReportReason,
+  ReportTargetType,
+} from "@/lib/api/types";
 
 export function useCreateReport() {
   return useMutation({

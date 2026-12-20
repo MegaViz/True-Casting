@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { AnimatePresence, m } from "framer-motion";
-import { ChevronRight, X } from "@/components/ui/icons";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useCookieConsent } from "@/components/providers/cookie-consent-provider";
+import { ChevronRight, X } from "@/components/ui/icons";
 import { Switch } from "@/components/ui/switch";
 import { cn } from "@/lib/utils";
 

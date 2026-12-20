@@ -47,7 +47,7 @@ jest.mock("@/components/auth/reauth-dialog", () => ({
   useReauth: () => ({ run: (fn: () => unknown) => fn() }),
 }));
 
-import { AccountSection } from "./account-settings";
+import { AccountSection } from "@/components/shared/account-settings";
 
 describe("AccountSection", () => {
   it("prefills first and last name from company representative when member names are empty", () => {

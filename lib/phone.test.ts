@@ -4,7 +4,7 @@ import {
   sanitizeNationalDigits,
   toE164Phone,
   validatePhone,
-} from "./phone";
+} from "@/lib/phone";
 
 describe("lib/phone", () => {
   it("formats Indian numbers in 5+5 groups", () => {

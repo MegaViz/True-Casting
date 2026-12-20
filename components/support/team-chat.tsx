@@ -2,6 +2,7 @@
 
 import type { Route } from "next";
 import Link from "next/link";
+import { SupportConversation } from "@/components/support/support-conversation";
 import { RightDrawer, RightDrawerContent } from "@/components/ui/drawer";
 import {
   ArrowLeft,
@@ -16,7 +17,6 @@ import {
   useSendSupportMessage,
   useTeamMessages,
 } from "@/lib/api/support";
-import { SupportConversation } from "./support-conversation";
 
 export function TeamIdentity() {
   return (

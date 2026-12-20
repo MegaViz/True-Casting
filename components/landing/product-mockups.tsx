@@ -5,6 +5,7 @@
  * Every screen carries a SampleTag and uses Spotlight CSS tokens for light/dark parity.
  */
 import { type ReactNode, useState } from "react";
+import { SampleTag, StatusPill } from "@/components/landing/marketing-kit";
 import {
   BadgeCheck,
   Bookmark,
@@ -23,7 +24,6 @@ import {
 } from "@/components/ui/icons";
 import { project } from "@/config/project";
 import { cn } from "@/lib/utils";
-import { SampleTag, StatusPill } from "./marketing-kit";
 
 export type ProductUiId =
   | "UI-HOME-01"

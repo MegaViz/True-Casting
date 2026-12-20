@@ -4,7 +4,7 @@ import {
   gstinProblem,
   isPanFormat,
   normalizeGstin,
-} from "./identity";
+} from "@/lib/validation/identity";
 
 describe("GSTIN", () => {
   it("accepts a valid GSTIN", () => {

@@ -10,9 +10,9 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { api, type Query, seg } from "./client";
-import { compactQuery, useCursorList } from "./hooks";
-import type { AccountType, MemberStatus, Page } from "./types";
+import { api, type Query, seg } from "@/lib/api/client";
+import { compactQuery, useCursorList } from "@/lib/api/hooks";
+import type { AccountType, MemberStatus, Page } from "@/lib/api/types";
 
 export type SupportCategory =
   | "ACCOUNT"

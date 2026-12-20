@@ -25,7 +25,7 @@ jest.mock("@/components/ui/theme-toggle", () => ({
   ModeToggle: () => <button type="button">Theme</button>,
 }));
 
-import { OnboardingLayout } from "./onboarding-layout";
+import { OnboardingLayout } from "@/components/auth/onboarding-layout";
 
 const STEPS = [
   { id: "basic", label: "Basic details" },

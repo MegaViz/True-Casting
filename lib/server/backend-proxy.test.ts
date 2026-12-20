@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, jest } from "@jest/globals";
 import { NextRequest } from "next/server";
-import { proxyToBackend } from "./backend-proxy";
+import { proxyToBackend } from "@/lib/server/backend-proxy";
 
 jest.mock("@/lib/server/config", () => ({
   BACKEND_URL: "http://api.internal:5003",

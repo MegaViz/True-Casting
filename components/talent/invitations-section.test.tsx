@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { InvitationsSection } from "./invitations-section";
+import { InvitationsSection } from "@/components/talent/invitations-section";
 
 const mutateAsync = jest.fn().mockResolvedValue({});
 jest.mock("next/navigation", () => ({ useRouter: () => ({}) }));

@@ -96,7 +96,7 @@ describe("bff-api-client session scope isolation", () => {
       );
 
     await jest.isolateModulesAsync(async () => {
-      const client = await import("./bff-api-client");
+      const client = await import("@/lib/bff-api-client");
       const memberEvents: string[] = [];
       const staffEvents: string[] = [];
       client.onSessionEnd((r) => memberEvents.push(`end:${r}`), "member");
@@ -170,7 +170,7 @@ describe("bff-api-client session scope isolation", () => {
     it("persists non-PII NavHint per scope on setSession, clears on expiry or clearSession", async () => {
       const { storage } = setupBrowserEnv("/home");
       await jest.isolateModulesAsync(async () => {
-        const client = await import("./bff-api-client");
+        const client = await import("@/lib/bff-api-client");
         const session = makeSession("member-jwt", {
           id: "user-secret-id",
           email: "secret@company.in",
@@ -226,7 +226,7 @@ describe("bff-api-client session scope isolation", () => {
       };
 
       await jest.isolateModulesAsync(async () => {
-        const reloaded = await import("./bff-api-client");
+        const reloaded = await import("@/lib/bff-api-client");
         const result = await reloaded.takeBootRefresh("member");
         expect(result?.accessToken).toBe("boot-jwt");
         expect(win.__tcBootRefresh).toBeUndefined();

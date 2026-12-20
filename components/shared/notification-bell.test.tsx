@@ -47,7 +47,7 @@ jest.mock("@/lib/api/notifications", () => ({
   webPathForDeepLink: () => "/company/onboarding/verification",
 }));
 
-import { NotificationBell } from "./notification-bell";
+import { NotificationBell } from "@/components/shared/notification-bell";
 
 describe("NotificationBell", () => {
   it("uses destructive styling for rejected verification notices and success for approved ones", async () => {

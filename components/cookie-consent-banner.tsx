@@ -7,12 +7,12 @@
  * window events.
  */
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, m } from "framer-motion";
-import { X } from "@/components/ui/icons";
-import { useCookieConsent } from "@/components/providers/cookie-consent-provider";
+import Link from "next/link";
+import { useEffect, useState } from "react";
 import { CookiePreferencesDialog } from "@/components/cookie-preferences-dialog";
+import { useCookieConsent } from "@/components/providers/cookie-consent-provider";
+import { X } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 const legalLinkClass =

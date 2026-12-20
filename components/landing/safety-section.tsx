@@ -4,9 +4,9 @@
  * - Right: 6 numbered safety rules that stagger in; rows light up on hover
  */
 import Link from "next/link";
+import { LandingMedia } from "@/components/landing/landing-media";
+import { Section, SectionHeader } from "@/components/landing/marketing-kit";
 import { ArrowRight, Check } from "@/components/ui/icons";
-import { LandingMedia } from "./landing-media";
-import { Section, SectionHeader } from "./marketing-kit";
 
 const SAFETY_CHECKLIST = [
   {

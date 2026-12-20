@@ -4,18 +4,17 @@
 
 "use client";
 
-import { Check, Monitor, Moon, Sun } from "@/components/ui/icons";
 import * as React from "react";
-import { useThemeTransition } from "@/lib/shared/hooks/use-theme-transition";
-import { cn } from "@/lib/utils";
-
-import { Button } from "./button";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "./dropdown-menu";
+} from "@/components/ui/dropdown-menu";
+import { Check, Monitor, Moon, Sun } from "@/components/ui/icons";
+import { useThemeTransition } from "@/lib/shared/hooks/use-theme-transition";
+import { cn } from "@/lib/utils";
 
 /**
  * Full theme switcher dropdown offering Light, Dark, and System options with checkmarks.
@@ -99,4 +98,4 @@ export function ModeToggle({
 
 // Lives in its own module so public pages can render it without the dropdown
 // and Button (and their Radix dependencies) in first-load JavaScript.
-export { ThemeSegmentedControl } from "./theme-segmented-control";
+export { ThemeSegmentedControl } from "@/components/ui/theme-segmented-control";

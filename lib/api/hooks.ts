@@ -9,7 +9,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Page } from "./types";
+import type { Page } from "@/lib/api/types";
 
 function mergeFirstPage<T, P extends Page<T>>(
   existing: InfiniteData<P, string | undefined> | undefined,

@@ -1,8 +1,8 @@
 "use client";
 
-import { ArrowLeft, X } from "@/components/ui/icons";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import * as React from "react";
+import { ArrowLeft, X } from "@/components/ui/icons";
 
 import { cn } from "@/lib/utils";
 
@@ -132,7 +132,7 @@ RightDrawerContent.displayName = "RightDrawerContent";
 
 export {
   RightDrawer,
-  RightDrawerTrigger,
   RightDrawerClose,
   RightDrawerContent,
+  RightDrawerTrigger,
 };

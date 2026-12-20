@@ -4,9 +4,9 @@
 
 "use client";
 
-import { Wifi, WifiOff } from "@/components/ui/icons";
-import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
+import { useEffect, useState } from "react";
+import { Wifi, WifiOff } from "@/components/ui/icons";
 import { useOfflineContext } from "@/lib/shared/providers/offline-provider";
 import { cn } from "@/lib/utils";
 

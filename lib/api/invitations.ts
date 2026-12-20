@@ -3,10 +3,15 @@
  * is charged only after the talent accepts.
  */
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { api, type Query, seg } from "./client";
-import { compactQuery, useCursorList } from "./hooks";
-import { keys } from "./keys";
-import type { CompanySummary, ListingStatus, ListingType, Page } from "./types";
+import { api, type Query, seg } from "@/lib/api/client";
+import { compactQuery, useCursorList } from "@/lib/api/hooks";
+import { keys } from "@/lib/api/keys";
+import type {
+  CompanySummary,
+  ListingStatus,
+  ListingType,
+  Page,
+} from "@/lib/api/types";
 
 export type InvitationStatus =
   | "PENDING"

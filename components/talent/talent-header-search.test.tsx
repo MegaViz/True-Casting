@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 const push = jest.fn();
 jest.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 
-import { TalentHeaderSearch } from "./talent-header-search";
+import { TalentHeaderSearch } from "@/components/talent/talent-header-search";
 
 describe("TalentHeaderSearch", () => {
   beforeEach(() => push.mockClear());

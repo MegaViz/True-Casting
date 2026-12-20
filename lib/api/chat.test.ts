@@ -3,8 +3,8 @@ import {
   patchThreadsOnMessage,
   patchThreadsOnThreadUpdate,
   patchThreadsOnUnread,
-} from "./chat";
-import type { ChatMessage, ChatThread, Page } from "./types";
+} from "@/lib/api/chat";
+import type { ChatMessage, ChatThread, Page } from "@/lib/api/types";
 
 function makeThread(
   id: string,

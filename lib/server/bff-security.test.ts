@@ -5,7 +5,7 @@ import {
   firstForwardedIp,
   isTrustedOrigin,
   siteOrigins,
-} from "./bff-security";
+} from "@/lib/server/bff-security";
 
 describe("origin checks", () => {
   const allowed = siteOrigins({

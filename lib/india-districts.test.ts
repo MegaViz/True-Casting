@@ -2,7 +2,7 @@ import {
   INDIA_STATES_AND_DISTRICTS,
   resolveIndiaCities,
   STATIC_INDIA_CITIES,
-} from "./india-districts";
+} from "@/lib/india-districts";
 
 describe("india-districts static fallback", () => {
   it("contains all 36 Indian states and union territories with their districts", () => {

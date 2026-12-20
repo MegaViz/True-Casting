@@ -10,12 +10,12 @@ import { m, useScroll, useSpring } from "framer-motion";
 import type { Route } from "next";
 import type React from "react";
 import { useEffect, useState } from "react";
+import { DisplayHeading, Eyebrow } from "@/components/landing/marketing-kit";
 import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { SupportMenu } from "@/components/shared/support-menu";
 import { ChevronDown } from "@/components/ui/icons";
 import { project } from "@/config/project";
 import { cn } from "@/lib/utils";
-import { DisplayHeading, Eyebrow } from "./marketing-kit";
 
 interface LegalLayoutProps {
   children: React.ReactNode;

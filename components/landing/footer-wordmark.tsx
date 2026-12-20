@@ -14,9 +14,9 @@ import {
   useRef,
   useState,
 } from "react";
+import { LandingMedia } from "@/components/landing/landing-media";
 import { project } from "@/config/project";
 import type { LandingMediaId } from "@/lib/landing/media";
-import { LandingMedia } from "./landing-media";
 
 const FRAMES: readonly { role: string; mediaId: LandingMediaId }[] = [
   { role: "Actor", mediaId: "IMG-CAT-02" },

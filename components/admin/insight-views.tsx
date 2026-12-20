@@ -7,6 +7,14 @@
 import type { Route } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import {
+  CohortTable,
+  count,
+  FigureTable,
+  FunnelSteps,
+  hours,
+  percent,
+} from "@/components/admin/insight-parts";
 import { LineChart } from "@/components/admin/line-chart";
 import { Section, StatCard } from "@/components/shared/page-parts";
 import { AnalyticsPageSkeleton } from "@/components/shared/skeletons";
@@ -25,14 +33,6 @@ import {
   formatRelative,
   humanize,
 } from "@/lib/format";
-import {
-  CohortTable,
-  count,
-  FigureTable,
-  FunnelSteps,
-  hours,
-  percent,
-} from "./insight-parts";
 
 const Tiles = ({ children }: { children: ReactNode }) => (
   <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">{children}</div>

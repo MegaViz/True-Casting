@@ -12,11 +12,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, Fragment } from "react";
+import { LandingMedia } from "@/components/landing/landing-media";
+import { RevealWords } from "@/components/landing/scroll-reveal";
 import { ArrowRight, ArrowUpRight, Check } from "@/components/ui/icons";
 import { TALENT_CATEGORIES } from "@/lib/landing/media";
 import { cn } from "@/lib/utils";
-import { LandingMedia } from "./landing-media";
-import { RevealWords } from "./scroll-reveal";
 
 interface CastFrame {
   src: string;

@@ -81,7 +81,7 @@ jest.mock("@/lib/shared/toast/toast-api", () => ({
   showSuccessToast: jest.fn(),
 }));
 
-import { CreateCampaignDrawer } from "./create-campaign-drawer";
+import { CreateCampaignDrawer } from "@/components/company/create-campaign-drawer";
 
 describe("CreateCampaignDrawer", () => {
   beforeEach(() => {

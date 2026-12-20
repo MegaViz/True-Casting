@@ -2,7 +2,7 @@ import {
   responseLabel,
   socialProfileUrl,
   updatedLabel,
-} from "./talent-display";
+} from "@/lib/talent-display";
 
 describe("talent display helpers", () => {
   it("builds a profile link from a handle", () => {

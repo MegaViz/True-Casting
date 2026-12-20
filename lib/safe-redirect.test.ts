@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@jest/globals";
-import { safeNextPath } from "./safe-redirect";
+import { safeNextPath } from "@/lib/safe-redirect";
 
 describe("safeNextPath", () => {
   it("accepts same-origin relative paths", () => {

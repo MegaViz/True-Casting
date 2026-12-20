@@ -1,4 +1,4 @@
-import { readResetToken } from "./reset-token";
+import { readResetToken } from "@/lib/auth/reset-token";
 
 describe("readResetToken", () => {
   it("reads the fragment", () => {

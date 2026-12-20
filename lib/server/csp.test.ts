@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "@jest/globals";
 import { NextRequest } from "next/server";
-import proxy from "../../proxy";
+import proxy from "@/proxy";
 
 const ENV = { ...process.env };
 afterEach(() => {

@@ -6,7 +6,7 @@ import {
   periodSignals,
   previousPeriod,
   sum,
-} from "./analytics";
+} from "@/lib/analytics";
 
 const rows = [
   { day: "2026-07-01", dimension: "TALENT", value: 2 },

@@ -7,20 +7,20 @@
  */
 import {
   createContext,
+  type ReactNode,
+  useCallback,
   useContext,
   useEffect,
   useState,
-  useCallback,
-  type ReactNode,
 } from "react";
 import {
+  acceptAllCookies,
   type CookieConsent,
+  clearConsent,
   getConsent,
   hasConsent,
-  acceptAllCookies,
   rejectAllCookies,
   saveConsent,
-  clearConsent,
 } from "@/lib/cookie-consent";
 
 interface CookieConsentContextType {

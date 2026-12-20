@@ -4,9 +4,9 @@
  * offensive terms, app config). The API enforces every permission.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, type Query, seg } from "./client";
-import { compactQuery, useCursorList } from "./hooks";
-import { keys } from "./keys";
+import { api, type Query, seg } from "@/lib/api/client";
+import { compactQuery, useCursorList } from "@/lib/api/hooks";
+import { keys } from "@/lib/api/keys";
 import type {
   AdminAppConfig,
   AuditLogRow,
@@ -23,7 +23,7 @@ import type {
   Page,
   QueueStat,
   RateBenchmark,
-} from "./types";
+} from "@/lib/api/types";
 
 const platformKeys = {
   insight: (view: string, days: number) =>

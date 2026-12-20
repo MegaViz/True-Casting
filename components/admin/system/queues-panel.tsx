@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useAdminPermissions } from "@/components/admin/admin-context";
+import { QUEUE_DESCRIPTIONS } from "@/components/admin/system/system-helpers";
 import { Section } from "@/components/shared/page-parts";
 import { Button } from "@/components/ui/button";
 import { RefreshCw, RotateCcw, ShieldX } from "@/components/ui/icons";
@@ -10,7 +11,6 @@ import { Pill } from "@/components/ui/status-badge";
 import { useFailedJobs, useQueues, useRetryJob } from "@/lib/api/system-ops";
 import { formatDateTime, formatRelative, humanize } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { QUEUE_DESCRIPTIONS } from "./system-helpers";
 
 export function QueuesPanel() {
   const { can } = useAdminPermissions();

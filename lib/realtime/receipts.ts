@@ -4,7 +4,7 @@
  * the pointer monotonic, so a lost or repeated emit is harmless.
  */
 import type { ChatReceipt, ReceiptState } from "@/lib/api/types";
-import { emitWithAck } from "./socket";
+import { emitWithAck } from "@/lib/realtime/socket";
 
 const COALESCE_MS = 1_000;
 const pending = new Map<string, number>();

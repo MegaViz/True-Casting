@@ -2,7 +2,7 @@
  * Query-key factory. Every cache entry is keyed here so invalidation after a
  * mutation or a realtime event names the same keys the queries use.
  */
-import type { Query } from "./client";
+import type { Query } from "@/lib/api/client";
 
 export const keys = {
   me: ["me"] as const,

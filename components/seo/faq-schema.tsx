@@ -1,8 +1,8 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import {
-  generateFAQSchema,
   type FAQItem,
+  generateFAQSchema,
 } from "@/lib/shared/seo/schema-generator";
-import { JsonLd } from "./json-ld";
 
 interface FAQSchemaProps {
   faqs: FAQItem[];

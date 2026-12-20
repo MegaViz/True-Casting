@@ -1,6 +1,6 @@
+import { JsonLd } from "@/components/seo/json-ld";
 import { project } from "@/config/project";
 import { getRequiredSiteUrl } from "@/lib/site-config";
-import { JsonLd } from "./json-ld";
 
 /**
  * Site-wide JSON-LD built from config/project.ts (§12.2).

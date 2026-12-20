@@ -1,12 +1,12 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 /**
  * "Continue with Google" through Google Identity Services. The ID token goes
  * to POST /auth/google; it is held in memory only. Hidden when the API has
  * Google sign-in switched off or no web client id.
  */
 import { useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { authRequests } from "@/lib/api/auth";
 
 interface GoogleIdApi {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@jest/globals";
-import { sessionScopeForLocation } from "./session-scope";
+import { sessionScopeForLocation } from "@/lib/auth/session-scope";
 
 describe("sessionScopeForLocation", () => {
   it("routes staff and admin paths to the staff scope", () => {

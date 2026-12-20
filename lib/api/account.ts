@@ -1,8 +1,7 @@
 /** Member account: /me, onboarding, sessions, preferences, deletion, export. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAuth } from "@/lib/auth-context";
-import { api, seg } from "./client";
-import { keys } from "./keys";
+import { api, seg } from "@/lib/api/client";
+import { keys } from "@/lib/api/keys";
 import type {
   DeviceSession,
   Items,
@@ -12,7 +11,8 @@ import type {
   NotificationPreference,
   OnboardingStatus,
   PublicMember,
-} from "./types";
+} from "@/lib/api/types";
+import { useAuth } from "@/lib/auth-context";
 
 export function useMe(enabled = true) {
   return useQuery({

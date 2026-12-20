@@ -2,9 +2,9 @@
 
 import type { Route } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/json-ld";
 import { ChevronRight, Home } from "@/components/ui/icons";
 import { generateBreadcrumbSchema } from "@/lib/shared/seo/schema-generator";
-import { JsonLd } from "./json-ld";
 
 interface BreadcrumbItem {
   name: string;

@@ -2,9 +2,9 @@
  * Super Admin system diagnostics hooks: server errors & BullMQ queues.
  */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, type Query, seg } from "./client";
-import { compactQuery, useCursorList } from "./hooks";
-import type { FailedJob, Items, Page, QueueStat } from "./types";
+import { api, type Query, seg } from "@/lib/api/client";
+import { compactQuery, useCursorList } from "@/lib/api/hooks";
+import type { FailedJob, Items, Page, QueueStat } from "@/lib/api/types";
 
 const systemOpsKeys = {
   health: ["admin", "system", "health"] as const,

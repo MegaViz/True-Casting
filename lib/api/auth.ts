@@ -2,7 +2,7 @@
  * Auth endpoint calls (`/api/auth/*` through the BFF). Session state lives in
  * `lib/auth-context.tsx`; these helpers only talk to the API.
  */
-import { authApi } from "./client";
+import { authApi } from "@/lib/api/client";
 import type {
   AccountType,
   FirstFactorResult,
@@ -13,7 +13,7 @@ import type {
   SessionPayload,
   SignInResult,
   TotpSetup,
-} from "./types";
+} from "@/lib/api/types";
 
 export const authRequests = {
   companyInvite: (token: string) =>

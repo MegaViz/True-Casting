@@ -5,7 +5,7 @@ import {
   PASSWORD_COMPLEXITY_PATTERN,
   PASSWORD_MAX_LENGTH,
   PASSWORD_MIN_LENGTH,
-} from "./password-strength";
+} from "@/lib/shared/utils/password-strength";
 
 describe("password policy mirrors the API", () => {
   it("uses the same length bounds as the backend", () => {

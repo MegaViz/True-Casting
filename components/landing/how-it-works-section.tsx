@@ -7,7 +7,6 @@
  */
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { useState } from "react";
-import { ArrowRight } from "@/components/ui/icons";
 import {
   AudienceSwitch,
   PrimaryLink,
@@ -15,8 +14,12 @@ import {
   SectionHeader,
   StepTimeline,
   type TimelineStep,
-} from "./marketing-kit";
-import { ProductScreen, type ProductUiId } from "./product-mockups";
+} from "@/components/landing/marketing-kit";
+import {
+  ProductScreen,
+  type ProductUiId,
+} from "@/components/landing/product-mockups";
+import { ArrowRight } from "@/components/ui/icons";
 
 type AudienceTab = "talent" | "companies";
 

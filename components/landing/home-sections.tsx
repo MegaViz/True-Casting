@@ -12,6 +12,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, useState } from "react";
+import { LandingMedia } from "@/components/landing/landing-media";
+import {
+  DisplayHeading,
+  Eyebrow,
+  PrimaryLink,
+  SampleTag,
+  Section,
+  StoreBadges,
+} from "@/components/landing/marketing-kit";
+import { ScrubText } from "@/components/landing/motion";
+import { RevealWords } from "@/components/landing/scroll-reveal";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -20,17 +31,6 @@ import {
 } from "@/components/ui/icons";
 import type { PricingCatalog } from "@/lib/api/types";
 import { cn } from "@/lib/utils";
-import { LandingMedia } from "./landing-media";
-import {
-  DisplayHeading,
-  Eyebrow,
-  PrimaryLink,
-  SampleTag,
-  Section,
-  StoreBadges,
-} from "./marketing-kit";
-import { ScrubText } from "./motion";
-import { RevealWords } from "./scroll-reveal";
 
 const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 

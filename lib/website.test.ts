@@ -1,4 +1,4 @@
-import { isHandle, normalizeWebsite, websiteProblem } from "./website";
+import { isHandle, normalizeWebsite, websiteProblem } from "@/lib/website";
 
 describe("company website", () => {
   it("adds https to a bare domain and keeps handles as typed", () => {

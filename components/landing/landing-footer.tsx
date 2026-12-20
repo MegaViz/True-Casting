@@ -10,6 +10,8 @@ import Link from "next/link";
  * - Sticky bottom FooterWordmark sign-off
  */
 import type { ComponentProps } from "react";
+import { FooterWordmark } from "@/components/landing/footer-wordmark";
+import { StoreBadges } from "@/components/landing/marketing-kit";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import {
   GithubSocial,
@@ -21,8 +23,6 @@ import {
   YoutubeSocial,
 } from "@/components/ui/icons";
 import { project } from "@/config/project";
-import { FooterWordmark } from "./footer-wordmark";
-import { StoreBadges } from "./marketing-kit";
 
 type FooterHref = ComponentProps<typeof Link>["href"];
 

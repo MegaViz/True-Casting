@@ -11,7 +11,7 @@ jest.mock("@/components/auth/reauth-dialog", () => ({
 }));
 jest.mock("@/lib/api/auth", () => ({ authRequests: { totpSetup } }));
 
-import { TwoFactorSetup } from "./two-factor-setup";
+import { TwoFactorSetup } from "@/components/auth/two-factor-setup";
 
 describe("TwoFactorSetup (authenticator)", () => {
   it("shows the QR code for the setup key once the lazy QR library loads", async () => {

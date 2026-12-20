@@ -2,6 +2,7 @@
 
 /** Analytics overview: KPIs against the previous period, growth, funnel, cities. */
 import { useState } from "react";
+import { BarChart } from "@/components/admin/bar-chart";
 import { LineChart } from "@/components/admin/line-chart";
 import { Section, StatCard } from "@/components/shared/page-parts";
 import { AnalyticsPageSkeleton } from "@/components/shared/skeletons";
@@ -19,7 +20,6 @@ import {
 import { useAnalyticsSet } from "@/lib/api/admin";
 import { catalogLookups, useCatalog } from "@/lib/api/catalog";
 import { formatDate, formatPaise, todayIst } from "@/lib/format";
-import { BarChart } from "./bar-chart";
 
 const METRICS = [
   "signups",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@jest/globals";
-import { safeHref } from "./safe-href";
+import { safeHref } from "@/lib/safe-href";
 
 describe("safeHref", () => {
   it("passes http(s) URLs through", () => {

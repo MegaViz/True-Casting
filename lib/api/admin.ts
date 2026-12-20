@@ -8,9 +8,9 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { api, type Query, seg } from "./client";
-import { compactQuery, useCursorList } from "./hooks";
-import { keys } from "./keys";
+import { api, type Query, seg } from "@/lib/api/client";
+import { compactQuery, useCursorList } from "@/lib/api/hooks";
+import { keys } from "@/lib/api/keys";
 import type {
   AccountType,
   AdminBillingSummary,
@@ -48,7 +48,7 @@ import type {
   VerificationDetail,
   VerificationQueueItem,
   VerificationType,
-} from "./types";
+} from "@/lib/api/types";
 
 /** Rows an export stops at; the screen says so when it is reached. */
 export const EXPORT_LIMIT = 5000;

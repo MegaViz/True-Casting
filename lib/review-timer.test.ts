@@ -1,4 +1,4 @@
-import { reviewTimeLeft } from "./review-timer";
+import { reviewTimeLeft } from "@/lib/review-timer";
 
 const at = (hours: number) =>
   reviewTimeLeft(

@@ -18,6 +18,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { LandingMedia } from "@/components/landing/landing-media";
 import { Reveal, RevealWords } from "@/components/landing/scroll-reveal";
 import {
   ArrowRight,
@@ -29,7 +30,6 @@ import {
 import { project } from "@/config/project";
 import type { LandingMediaId } from "@/lib/landing/media";
 import { cn } from "@/lib/utils";
-import { LandingMedia } from "./landing-media";
 
 export type MarketingHref = ComponentProps<typeof Link>["href"];
 

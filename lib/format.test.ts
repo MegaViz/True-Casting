@@ -7,7 +7,7 @@ import {
   maskPhone,
   rupeesToPaise,
   todayIst,
-} from "./format";
+} from "@/lib/format";
 
 describe("money", () => {
   it("formats paise as rupees with Indian grouping", () => {

@@ -1,4 +1,4 @@
-import { linkProblem } from "./profile-links";
+import { linkProblem } from "@/lib/profile-links";
 
 describe("linkProblem", () => {
   it("accepts an https website", () => {

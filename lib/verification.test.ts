@@ -1,4 +1,4 @@
-import { docLabel, verificationRef } from "./verification";
+import { docLabel, verificationRef } from "@/lib/verification";
 
 describe("verification labels", () => {
   it("builds the VRF reference", () => {

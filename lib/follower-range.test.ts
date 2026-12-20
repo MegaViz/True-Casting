@@ -1,4 +1,4 @@
-import { followerRange } from "./follower-range";
+import { followerRange } from "@/lib/follower-range";
 
 describe("followerRange", () => {
   it("formats both ends, one end, or none", () => {

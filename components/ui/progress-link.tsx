@@ -3,11 +3,11 @@
 /** Link family that drives the app's navigation progress bar during internal route changes. */
 import type { Route } from "next";
 import Link from "next/link";
+import { forwardRef, type MouseEvent, type ReactNode } from "react";
 import {
-  useNavigationProgress,
   type NavigationOptions,
+  useNavigationProgress,
 } from "@/lib/shared/hooks/use-navigation-progress";
-import { type ReactNode, type MouseEvent, forwardRef } from "react";
 
 export interface ProgressLinkProps {
   href: string;

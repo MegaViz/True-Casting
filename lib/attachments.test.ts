@@ -1,4 +1,4 @@
-import { castingAttachment, creatorAttachment } from "./attachments";
+import { castingAttachment, creatorAttachment } from "@/lib/attachments";
 
 const item = (position: number) => ({ position, media: {} as never });
 const profile = (photos: number, showreel: boolean, urls = 0) => ({

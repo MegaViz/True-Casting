@@ -3,6 +3,17 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import {
+  describeSchedule,
+  evaluateSubsystems,
+  FLAG_META,
+  HEALTH_BADGE,
+  isTestProvider,
+  providerLabel,
+  resolveAlertTarget,
+  type SubsystemItem,
+  summarizeDeliveries,
+} from "@/components/admin/system/system-helpers";
 import { PageTitle, Section } from "@/components/shared/page-parts";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -32,17 +43,6 @@ import { TablePagination } from "@/components/ui/table-pagination";
 import type { SystemHealth } from "@/lib/api/platform";
 import { formatPaise, formatRelative, humanize } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import {
-  describeSchedule,
-  evaluateSubsystems,
-  FLAG_META,
-  HEALTH_BADGE,
-  isTestProvider,
-  providerLabel,
-  resolveAlertTarget,
-  type SubsystemItem,
-  summarizeDeliveries,
-} from "./system-helpers";
 
 export type SystemTab = "overview" | "errors" | "queues";
 

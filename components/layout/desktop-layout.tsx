@@ -7,14 +7,14 @@
 import { usePathname } from "next/navigation";
 import type * as React from "react";
 import { useEffect, useRef } from "react";
+import { ContentHeader } from "@/components/layout/content-header";
+import { DesktopSidebar } from "@/components/layout/desktop-sidebar";
+import { useShellConfig } from "@/components/layout/shell-config";
+import { WorkspaceShell } from "@/components/layout/workspace-shell";
 import { RouteTransition } from "@/components/shared/page-transition";
 import { getPageBottomPadding } from "@/lib/shared/config";
 import { useResponsiveLayout } from "@/lib/shared/contexts/responsive-layout-context";
 import { cn } from "@/lib/utils";
-import { ContentHeader } from "./content-header";
-import { DesktopSidebar } from "./desktop-sidebar";
-import { useShellConfig } from "./shell-config";
-import { WorkspaceShell } from "./workspace-shell";
 
 interface DesktopLayoutProps {
   children: React.ReactNode;

@@ -4,8 +4,12 @@ import {
   __resetToastAudioForTest,
   playSuccessToastSound,
   primeToastAudio,
-} from "./sound";
-import { dismissToast, showErrorToast, showSuccessToast } from "./toast-api";
+} from "@/lib/shared/toast/sound";
+import {
+  dismissToast,
+  showErrorToast,
+  showSuccessToast,
+} from "@/lib/shared/toast/toast-api";
 
 describe("toast store and API", () => {
   beforeEach(() => {

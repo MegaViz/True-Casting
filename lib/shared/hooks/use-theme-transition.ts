@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme, type UseThemeProps } from "next-themes";
+import { type UseThemeProps, useTheme } from "next-themes";
 import { useCallback, useRef } from "react";
 
 type ViewTransitionApi = {

@@ -4,7 +4,7 @@ import {
   isSocialLink,
   isSocialPostUrl,
   socialHandleFromUrl,
-} from "./social-links";
+} from "@/lib/social-links";
 
 describe("social-links helpers", () => {
   it("validates Instagram, YouTube, and Facebook post URLs", () => {

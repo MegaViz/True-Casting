@@ -48,7 +48,7 @@ import {
   setSession,
   takeBootRefresh,
   writeNavHint,
-} from "./bff-api-client";
+} from "@/lib/bff-api-client";
 
 export type AuthUser = PublicMember;
 

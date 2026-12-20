@@ -7,6 +7,8 @@
  * adds Idempotency-Key / X-Request-Id / Accept-Language, enforces a timeout
  * and unwraps the `{ success, data }` envelope into data or an ApiError.
  */
+
+import { ApiError, type ApiErrorBody } from "@/lib/api/errors";
 import {
   currentSessionScope,
   type SessionScope,
@@ -16,7 +18,6 @@ import {
   getAccessToken,
   refreshAccessToken,
 } from "@/lib/bff-api-client";
-import { ApiError, type ApiErrorBody } from "./errors";
 
 export type QueryValue = string | number | boolean | null | undefined;
 export type Query = Record<string, QueryValue | QueryValue[]>;

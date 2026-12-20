@@ -1,8 +1,8 @@
 /** Applicants per listing and company-side application decisions. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, type Query, seg } from "./client";
-import { compactQuery, useCursorList } from "./hooks";
-import { keys } from "./keys";
+import { api, type Query, seg } from "@/lib/api/client";
+import { compactQuery, useCursorList } from "@/lib/api/hooks";
+import { keys } from "@/lib/api/keys";
 import type {
   Applicant,
   ApplicantsPage,
@@ -11,7 +11,7 @@ import type {
   ApplicationStatus,
   Items,
   MediaView,
-} from "./types";
+} from "@/lib/api/types";
 
 export interface ApplicantFilters {
   status?: ApplicationStatus;

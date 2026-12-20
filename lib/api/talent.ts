@@ -1,8 +1,8 @@
 /** Talent search, talent profiles (company view) and shortlists. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, type Query, seg } from "./client";
-import { compactQuery, useCursorList } from "./hooks";
-import { keys } from "./keys";
+import { api, type Query, seg } from "@/lib/api/client";
+import { compactQuery, useCursorList } from "@/lib/api/hooks";
+import { keys } from "@/lib/api/keys";
 import type {
   ApplicationStatus,
   Items,
@@ -13,7 +13,7 @@ import type {
   TalentSearchFilters,
   TalentSearchPage,
   TalentSearchResult,
-} from "./types";
+} from "@/lib/api/types";
 
 export function useTalentSearch(filters: TalentSearchFilters) {
   const query = compactQuery({ ...filters, limit: 20 }) as Query;

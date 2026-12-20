@@ -1,8 +1,8 @@
 /** Company listings: create, step saves, roles, preview, lifecycle, feature. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api, type Query, seg } from "./client";
-import { useCursorList } from "./hooks";
-import { keys } from "./keys";
+import { api, type Query, seg } from "@/lib/api/client";
+import { useCursorList } from "@/lib/api/hooks";
+import { keys } from "@/lib/api/keys";
 import type {
   BillingDetailsInput,
   Listing,
@@ -14,7 +14,7 @@ import type {
   ListingType,
   OrderCreated,
   Page,
-} from "./types";
+} from "@/lib/api/types";
 
 export function useMyListings(status?: ListingStatus) {
   const query: Query = { status, limit: 20 };

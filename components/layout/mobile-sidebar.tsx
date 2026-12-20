@@ -7,6 +7,11 @@
  * footer so every option remains reachable on any mobile screen height.
  */
 import { usePathname } from "next/navigation";
+import {
+  isNavActive,
+  resolveDisplayName,
+  useShellConfig,
+} from "@/components/layout/shell-config";
 import { VerifiedTick } from "@/components/shared/verified-tick";
 import {
   BookOpen,
@@ -21,11 +26,6 @@ import { ThemeSegmentedControl } from "@/components/ui/theme-segmented-control";
 import { useAuth } from "@/lib/auth-context";
 import { useResponsiveLayout } from "@/lib/shared/contexts/responsive-layout-context";
 import { cn } from "@/lib/utils";
-import {
-  isNavActive,
-  resolveDisplayName,
-  useShellConfig,
-} from "./shell-config";
 
 const resourceItems = [
   { title: "FAQ", href: "/faq", icon: BookOpen },

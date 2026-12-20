@@ -4,6 +4,7 @@ import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";
+import { useShellConfig } from "@/components/layout/shell-config";
 /**
  * App header: auto-generated breadcrumbs plus right-side page actions.
  * Page actions / custom breadcrumbs are injected from the responsive-layout
@@ -18,7 +19,6 @@ import {
 } from "@/components/ui/icons";
 import { useResponsiveLayout } from "@/lib/shared/contexts/responsive-layout-context";
 import { cn } from "@/lib/utils";
-import { useShellConfig } from "./shell-config";
 
 interface ContentHeaderProps {
   className?: string;

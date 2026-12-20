@@ -1,7 +1,7 @@
 import { describe, expect, it, jest } from "@jest/globals";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { SegmentError } from "./segment-error";
+import { SegmentError } from "@/components/shared/segment-error";
 
 describe("SegmentError", () => {
   it("shows a plain message, hides crash details and retries", async () => {

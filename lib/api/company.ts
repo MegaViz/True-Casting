@@ -1,13 +1,13 @@
 /** Company profile, work-email verification and business verification. */
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "./client";
-import { keys } from "./keys";
+import { api } from "@/lib/api/client";
+import { keys } from "@/lib/api/keys";
 import type {
   CompanyProfile,
   CompanyProfileInput,
   CompanyVerificationState,
   MediaView,
-} from "./types";
+} from "@/lib/api/types";
 
 interface CompanyTeam {
   members: {

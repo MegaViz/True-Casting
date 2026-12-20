@@ -9,6 +9,11 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { m, useReducedMotion } from "framer-motion";
 import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
+import {
+  isNavActive,
+  resolveDisplayName,
+  useShellConfig,
+} from "@/components/layout/shell-config";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { NotificationBell } from "@/components/shared/notification-bell";
 import { VerifiedTick } from "@/components/shared/verified-tick";
@@ -33,11 +38,6 @@ import { useAuth } from "@/lib/auth-context";
 import { useResponsiveLayout } from "@/lib/shared/contexts/responsive-layout-context";
 import { useThemeTransition } from "@/lib/shared/hooks/use-theme-transition";
 import { cn } from "@/lib/utils";
-import {
-  isNavActive,
-  resolveDisplayName,
-  useShellConfig,
-} from "./shell-config";
 
 /**
  * Sidebar nav link with a shared sliding active indicator: one motion element

@@ -9,7 +9,7 @@ import {
   errorMessage,
   isApiError,
   messageForCode,
-} from "./api/errors";
+} from "@/lib/api/errors";
 
 export const DEFAULT_API_ERROR_MESSAGE = "That didn't work. Please try again.";
 const NETWORK_CONNECTION_ERROR_MESSAGE = messageForCode("NETWORK_ERROR") ?? "";

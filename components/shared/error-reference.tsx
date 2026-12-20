@@ -1,7 +1,7 @@
 "use client";
 
-import { Check, Copy } from "@/components/ui/icons";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Check, Copy } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 interface ErrorReferenceProps {

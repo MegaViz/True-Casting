@@ -6,10 +6,9 @@
 
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import * as React from "react";
+import { DialogActions } from "@/components/ui/dialog-actions";
 import { X } from "@/components/ui/icons";
-
 import { cn } from "@/lib/utils";
-import { DialogActions } from "./dialog-actions";
 
 /** Root dialog controller managing open and active states. */
 const Dialog = DialogPrimitive.Root;

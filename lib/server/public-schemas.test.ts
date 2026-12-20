@@ -3,7 +3,7 @@ import {
   checkShape,
   publicListingSchema,
   publicProfileSchema,
-} from "./public-schemas";
+} from "@/lib/server/public-schemas";
 
 const talentProfile = {
   status: "live",

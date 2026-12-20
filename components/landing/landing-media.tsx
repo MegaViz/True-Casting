@@ -9,11 +9,11 @@
  *   showing the exact slot ID and target path so nothing ever looks broken.
  */
 import Image from "next/image";
+import { EditorialIllustration } from "@/components/landing/editorial-illustrations";
+import { useLandingMedia } from "@/components/landing/media-context";
 import { Film } from "@/components/ui/icons";
 import { LANDING_MEDIA, type LandingMediaId } from "@/lib/landing/media";
 import { cn } from "@/lib/utils";
-import { EditorialIllustration } from "./editorial-illustrations";
-import { useLandingMedia } from "./media-context";
 
 interface LandingMediaProps {
   id: LandingMediaId;

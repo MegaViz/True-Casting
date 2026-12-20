@@ -4,6 +4,7 @@
 import type { Route } from "next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { Section } from "@/components/shared/page-parts";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -16,7 +17,6 @@ import {
   useMyInvitations,
 } from "@/lib/api/invitations";
 import { formatDate } from "@/lib/format";
-import { useState } from "react";
 
 function InvitationRow({ invitation }: { invitation: MyInvitation }) {
   const router = useRouter();

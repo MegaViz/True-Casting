@@ -1,4 +1,8 @@
-import { isHandleShaped, normalizeHandle, profilePath } from "./profile-urls";
+import {
+  isHandleShaped,
+  normalizeHandle,
+  profilePath,
+} from "@/lib/profile-urls";
 
 describe("profile urls", () => {
   test("builds talent and company paths", () => {

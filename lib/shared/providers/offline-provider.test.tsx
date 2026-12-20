@@ -1,6 +1,9 @@
 import { describe, expect, it } from "@jest/globals";
 import { act, render, screen } from "@testing-library/react";
-import { OfflineProvider, useOfflineContext } from "./offline-provider";
+import {
+  OfflineProvider,
+  useOfflineContext,
+} from "@/lib/shared/providers/offline-provider";
 
 function Status() {
   const { isOnline } = useOfflineContext();

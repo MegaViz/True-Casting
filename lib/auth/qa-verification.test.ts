@@ -3,7 +3,8 @@ import {
   canBrowseBeforeVerification,
   canBrowseCompanyRoute,
   canBrowseTalentRoute,
-} from "./routes";
+} from "@/lib/auth/routes";
+
 describe("limited workspace access", () => {
   it("allows only the final verification stages", () => {
     expect(canBrowseBeforeVerification("KYC")).toBe(true);

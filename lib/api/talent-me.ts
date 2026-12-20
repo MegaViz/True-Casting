@@ -6,9 +6,9 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 
-import { api, newId, seg } from "./client";
-import { compactQuery, useCursorList } from "./hooks";
-import { keys } from "./keys";
+import { api, newId, seg } from "@/lib/api/client";
+import { compactQuery, useCursorList } from "@/lib/api/hooks";
+import { keys } from "@/lib/api/keys";
 import type {
   ApplicationEvent,
   ApplicationStatus,
@@ -30,7 +30,7 @@ import type {
   TalentLink,
   TalentLinkKind,
   TalentStats,
-} from "./types";
+} from "@/lib/api/types";
 
 // ─── Own profile ────────────────────────────────────────────────────────────
 

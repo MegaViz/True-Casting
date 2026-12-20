@@ -5,10 +5,10 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
-import { api } from "./client";
-import { useCursorList } from "./hooks";
-import { keys } from "./keys";
-import type { AppNotification, Page } from "./types";
+import { api } from "@/lib/api/client";
+import { useCursorList } from "@/lib/api/hooks";
+import { keys } from "@/lib/api/keys";
+import type { AppNotification, Page } from "@/lib/api/types";
 
 export function useNotifications(enabled = true) {
   return useCursorList<AppNotification>(

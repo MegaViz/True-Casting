@@ -3,6 +3,9 @@
 import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import * as React from "react";
+import { ContentHeader } from "@/components/layout/content-header";
+import { MobileSidebar } from "@/components/layout/mobile-sidebar";
+import { useShellConfig } from "@/components/layout/shell-config";
 import { BrandLogo } from "@/components/shared/brand-logo";
 import { RouteTransition } from "@/components/shared/page-transition";
 import { Button } from "@/components/ui/button";
@@ -14,9 +17,6 @@ import { X } from "@/components/ui/icons";
 import { getPageBottomPadding } from "@/lib/shared/config";
 import { useResponsiveLayout } from "@/lib/shared/contexts/responsive-layout-context";
 import { cn } from "@/lib/utils";
-import { ContentHeader } from "./content-header";
-import { MobileSidebar } from "./mobile-sidebar";
-import { useShellConfig } from "./shell-config";
 
 interface MobileLayoutProps {
   children: React.ReactNode;

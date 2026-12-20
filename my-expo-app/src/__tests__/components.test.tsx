@@ -4,7 +4,7 @@ import { stepsFor, tracksFor } from '@/lib/talentSteps';
 import type { Catalog } from '@/api/types';
 import { Button, Segmented, TextField, Toggle } from '@/components/ui';
 import { OtpBoxes } from '@/components/ui/OtpBoxes';
-import { MaskedText } from '@/features/chat/MessageBubble';
+import { MaskedText } from '@/features/chat/components/MessageBubble';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() },

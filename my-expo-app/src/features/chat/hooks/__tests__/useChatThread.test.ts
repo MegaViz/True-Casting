@@ -4,7 +4,7 @@ import { sendMessageRest, type MessagesData } from '@/api/chat';
 import { keys } from '@/api/keys';
 import { queryClient } from '@/api/queryClient';
 import type { ChatMessage } from '@/api/types';
-import { useChatThread } from '@/features/chat/useChatThread';
+import { useChatThread } from '@/features/chat/hooks/useChatThread';
 import { sendOverSocket, sendTyping } from '@/realtime/socket';
 import { toast } from '@/store/toast';
 

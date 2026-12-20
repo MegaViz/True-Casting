@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import type { ChatThread } from '@/api/types';
 import { House, MessageSquareMore } from '@/components/icons';
 import { TabBar } from '@/components/layout/TabBar';
-import { ChatList } from '@/features/chat/ChatList';
+import { ChatList } from '@/features/chat/components/ChatList';
 
 const mockFragment = Fragment;
 const mockView = View;

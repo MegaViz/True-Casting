@@ -1,4 +1,4 @@
-import { dayLabel, dayStarts } from '@/features/chat/daySeparators';
+import { dayLabel, dayStarts } from '@/features/chat/utils/daySeparators';
 
 const now = new Date('2026-07-04T06:00:00Z');
 

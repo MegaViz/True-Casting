@@ -5,7 +5,7 @@ import { KeyboardAvoidingView, Platform, View } from 'react-native';
 
 import type { SupportThread } from '@/api/support';
 import type { ChatThread } from '@/api/types';
-import ChatScreen from '@/app/chat/[threadId]';
+import ChatScreen from '@/features/chat/screens/ChatThreadScreen';
 import SupportThreadScreen from '@/features/support/screens/SupportThreadScreen';
 
 const mockFragment = Fragment;
@@ -49,10 +49,10 @@ jest.mock('@/realtime/socket', () => ({
     }) => unknown
   ) => selector({ typing: {}, peerOnline: {} }),
 }));
-jest.mock('@/e2ee/useDecrypted', () => ({
+jest.mock('@/features/chat/hooks/useDecrypted', () => ({
   useDecrypted: () => new Map<string, string>(),
 }));
-jest.mock('@/features/chat/useChatThread', () => ({
+jest.mock('@/features/chat/hooks/useChatThread', () => ({
   useChatThread: () => ({
     draft: '',
     rows: [],

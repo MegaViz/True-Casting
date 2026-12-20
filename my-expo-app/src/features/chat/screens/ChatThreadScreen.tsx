@@ -46,11 +46,11 @@ import {
   TextField,
   TypingDots,
 } from '@/components/ui';
-import { useDecrypted } from '@/e2ee/useDecrypted';
-import { MessageBubble, receiptState } from '@/features/chat/MessageBubble';
-import { TermsSheet } from '@/features/chat/TermsSheet';
-import { dayLabel, dayStarts } from '@/features/chat/daySeparators';
-import { useChatThread } from '@/features/chat/useChatThread';
+import { useDecrypted } from '@/features/chat/hooks/useDecrypted';
+import { MessageBubble, receiptState } from '@/features/chat/components/MessageBubble';
+import { TermsSheet } from '@/features/chat/components/TermsSheet';
+import { dayLabel, dayStarts } from '@/features/chat/utils/daySeparators';
+import { useChatThread } from '@/features/chat/hooks/useChatThread';
 import { dateRange, relativeStamp, rupees } from '@/lib/format';
 import { joinThread, leaveThread, useRealtime } from '@/realtime/socket';
 import { colors, fonts, radius, shadows } from '@/theme';

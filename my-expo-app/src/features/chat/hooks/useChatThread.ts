@@ -8,7 +8,7 @@ import { queryClient } from '@/api/queryClient';
 import type { ChatMessage, ChatThread } from '@/api/types';
 import { sendOverSocket, sendTyping } from '@/realtime/socket';
 import { toast } from '@/store/toast';
-import type { LocalState } from '@/features/chat/MessageBubble';
+import type { LocalState } from '@/features/chat/components/MessageBubble';
 
 interface Pending {
   clientMsgId: string;

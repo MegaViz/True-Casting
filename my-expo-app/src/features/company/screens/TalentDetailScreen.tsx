@@ -18,8 +18,8 @@ import {
   Screen,
   ScrollBody,
 } from '@/components/ui';
-import { ShortlistSheet } from '@/features/company/ShortlistSheet';
-import { MessageTalent } from '@/features/company/MessageTalent';
+import { ShortlistSheet } from '@/features/company/components/ShortlistSheet';
+import { MessageTalent } from '@/features/company/components/MessageTalent';
 import { TalentProfileView } from '@/components/common/TalentProfileView';
 import { colors, radius } from '@/theme';
 

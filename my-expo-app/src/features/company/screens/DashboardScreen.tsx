@@ -34,7 +34,7 @@ import {
   Skeleton,
   useTabBarPadding,
 } from '@/components/ui';
-import { ShortlistSheet } from '@/features/company/ShortlistSheet';
+import { ShortlistSheet } from '@/features/company/components/ShortlistSheet';
 import { cityNames, moneyOf } from '@/lib/listingPresent';
 import { compactCount, daysLeft, greeting, rupees } from '@/lib/format';
 import { colors, fonts, gradients, radius, useScale } from '@/theme';

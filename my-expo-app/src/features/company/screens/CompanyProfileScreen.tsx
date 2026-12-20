@@ -29,7 +29,7 @@ import {
   StatusBadge,
   useTabBarPadding,
 } from '@/components/ui';
-import { RepresentativeIdSheet } from '@/features/company/RepresentativeIdSheet';
+import { RepresentativeIdSheet } from '@/features/company/components/RepresentativeIdSheet';
 import { HandleEditor } from '@/components/common/HandleEditor';
 import { shareProfile } from '@/lib/profileShare';
 import { SettingsGroup, SettingsRow } from '@/components/ui/SettingsList';

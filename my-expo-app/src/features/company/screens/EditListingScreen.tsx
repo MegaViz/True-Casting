@@ -2,7 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 
 import { useOwnListing } from '@/api/company';
 import { LoadingState, QueryView } from '@/components/ui';
-import { ListingEditor } from '@/features/company/listing/ListingEditor';
+import { ListingEditor } from '@/features/company/components/listing-editor/ListingEditor';
 
 /** Listing editor for saved drafts and revisions. */
 export default function EditListingRoute() {

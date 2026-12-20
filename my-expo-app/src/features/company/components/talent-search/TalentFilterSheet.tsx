@@ -4,9 +4,9 @@ import { View } from 'react-native';
 
 import type { Catalog, Gender, SocialPlatform, TalentSearchFilters } from '@/api/types';
 import { AppText, BottomSheet, Button, SelectChip } from '@/components/ui';
-import { AGE, type Bucket, FOLLOWERS, RATE } from '@/features/company/filterBuckets';
+import { AGE, type Bucket, FOLLOWERS, RATE } from '@/features/company/utils/filterBuckets';
 import { fonts } from '@/theme';
-import type { TalentSegment } from '@/features/company/talent/TalentCard';
+import type { TalentSegment } from '@/features/company/components/talent-search/TalentCard';
 
 const HEIGHT: Bucket[] = [
   { label: 'Under 160', max: 159 },

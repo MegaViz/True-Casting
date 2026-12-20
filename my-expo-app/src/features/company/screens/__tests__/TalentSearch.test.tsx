@@ -5,7 +5,7 @@ import { Fragment, isValidElement as mockIsValidElement } from 'react';
 import { View } from 'react-native';
 
 import type { TalentSearchFilters, TalentSearchResult } from '@/api/types';
-import TalentSearch from '@/app/company/(tabs)/talent';
+import TalentSearch from '@/features/company/screens/TalentSearchScreen';
 
 const mockFragment = Fragment;
 const mockView = View;

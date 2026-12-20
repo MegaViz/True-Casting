@@ -5,8 +5,8 @@ import type { CompensationType } from '@/api/types';
 import { AppText, Checkbox, NoteBox, SelectField, TextField } from '@/components/ui';
 import { paiseToInput, rupees, toPaise } from '@/lib/format';
 import { colors, fonts } from '@/theme';
-import { Chips, Label, multiLabel } from '@/features/company/listing/StepFields';
-import type { DraftStepProps } from '@/features/company/listing/useListingDraft';
+import { Chips, Label, multiLabel } from '@/features/company/components/listing-editor/StepFields';
+import type { DraftStepProps } from '@/features/company/components/listing-editor/useListingDraft';
 
 const COLLAB_PAY: CompensationType[] = ['PAID', 'BARTER', 'AFFILIATE', 'REIMBURSEMENT'];
 const CASTING_PAY: CompensationType[] = ['PAID', 'UNPAID'];

@@ -29,7 +29,7 @@ import {
   StatusBadge,
   Tag,
 } from '@/components/ui';
-import { AGE, type Bucket, FOLLOWERS, RATE } from '@/features/company/filterBuckets';
+import { AGE, type Bucket, FOLLOWERS, RATE } from '@/features/company/utils/filterBuckets';
 import { compactCount, rupees, shortDate } from '@/lib/format';
 import { useDebounced } from '@/hooks/useDebounced';
 import { colors, fonts, radius } from '@/theme';

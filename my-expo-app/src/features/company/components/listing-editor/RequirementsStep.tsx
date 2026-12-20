@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import type { DeliverableKind, ListingRoleInput } from '@/api/types';
 import { Minus, Plus } from '@/components/icons';
 import { AppText, Card, SelectField, TextField } from '@/components/ui';
-import { emptyRole, RoleSheet } from '@/features/company/RoleSheet';
+import { emptyRole, RoleSheet } from '@/features/company/components/RoleSheet';
 import {
   ageRange,
   DELIVERABLE_KINDS,
@@ -14,8 +14,8 @@ import {
   rolePay,
 } from '@/lib/listingPresent';
 import { colors, fonts, radius } from '@/theme';
-import { Chips, Label, multiLabel } from '@/features/company/listing/StepFields';
-import type { DraftStepProps } from '@/features/company/listing/useListingDraft';
+import { Chips, Label, multiLabel } from '@/features/company/components/listing-editor/StepFields';
+import type { DraftStepProps } from '@/features/company/components/listing-editor/useListingDraft';
 
 export function RequirementsStep({ d, set, collab, lookups, setPicker }: DraftStepProps) {
   const { t } = useTranslation();

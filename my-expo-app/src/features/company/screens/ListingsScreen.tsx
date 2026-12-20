@@ -18,7 +18,7 @@ import {
   SelectChip,
   useTabBarPadding,
 } from '@/components/ui';
-import { ListingRow } from '@/features/company/ListingRow';
+import { ListingRow } from '@/features/company/components/ListingRow';
 import { colors } from '@/theme';
 
 const FILTERS: { value: ListingStatus | undefined; label: string }[] = [

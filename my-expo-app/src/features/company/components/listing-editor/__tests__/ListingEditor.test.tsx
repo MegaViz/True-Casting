@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Alert, Button, Text, View } from 'react-native';
 
 import { castingRole, listing } from '@/api/__fixtures__/listing';
-import { ListingEditor } from '@/features/company/listing/ListingEditor';
+import { ListingEditor } from '@/features/company/components/listing-editor/ListingEditor';
 
 const mockPatch = jest.fn();
 const mockRoles = jest.fn();
@@ -36,7 +36,7 @@ jest.mock('@/api/company', () => ({
 }));
 jest.mock('@/auth/session', () => ({ useSession: () => 'signedIn' }));
 jest.mock('@/components/common/ListingBody', () => ({ ListingBody: () => null }));
-jest.mock('@/features/company/RoleSheet', () => ({ RoleSheet: () => null }));
+jest.mock('@/features/company/components/RoleSheet', () => ({ RoleSheet: () => null }));
 jest.mock('@/components/layout/OnboardingLayout', () => ({
   OnboardingLayout: ({
     children,

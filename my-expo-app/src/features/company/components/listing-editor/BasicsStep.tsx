@@ -3,8 +3,8 @@ import { View } from 'react-native';
 import { PROJECT_TYPES, type SocialPlatform } from '@/api/types';
 import { AppText, DateField, SelectField, TextField, Toggle } from '@/components/ui';
 import { fonts } from '@/theme';
-import { Chips, Label, multiLabel } from '@/features/company/listing/StepFields';
-import type { DraftStepProps } from '@/features/company/listing/useListingDraft';
+import { Chips, Label, multiLabel } from '@/features/company/components/listing-editor/StepFields';
+import type { DraftStepProps } from '@/features/company/components/listing-editor/useListingDraft';
 
 const PLATFORMS: { value: SocialPlatform; label: string }[] = [
   { value: 'INSTAGRAM', label: 'Instagram' },

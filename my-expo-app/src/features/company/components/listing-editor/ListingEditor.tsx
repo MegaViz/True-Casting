@@ -12,11 +12,11 @@ import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
 import { InlineError, PickerSheet } from '@/components/ui';
 import { env } from '@/config/env';
 import { guardRedirect } from '@/navigation/guard';
-import { BasicsStep } from '@/features/company/listing/BasicsStep';
-import { RequirementsStep } from '@/features/company/listing/RequirementsStep';
-import { BudgetStep } from '@/features/company/listing/BudgetStep';
-import { PreviewStep } from '@/features/company/listing/PreviewStep';
-import { useListingDraft, type ListingPicker } from '@/features/company/listing/useListingDraft';
+import { BasicsStep } from '@/features/company/components/listing-editor/BasicsStep';
+import { RequirementsStep } from '@/features/company/components/listing-editor/RequirementsStep';
+import { BudgetStep } from '@/features/company/components/listing-editor/BudgetStep';
+import { PreviewStep } from '@/features/company/components/listing-editor/PreviewStep';
+import { useListingDraft, type ListingPicker } from '@/features/company/components/listing-editor/useListingDraft';
 
 const STEP_TITLES = ['Basics', 'Requirements', 'Budget and publish', 'Preview'];
 

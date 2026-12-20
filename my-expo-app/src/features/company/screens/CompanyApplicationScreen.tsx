@@ -37,7 +37,7 @@ import {
 } from '@/components/ui';
 import { VideoPlayer } from '@/components/ui/VideoPlayer';
 import { AuditionSteps } from '@/components/common/AuditionSteps';
-import { ShortlistSheet } from '@/features/company/ShortlistSheet';
+import { ShortlistSheet } from '@/features/company/components/ShortlistSheet';
 import { UnlockSheet, useUnlockFlow } from '@/components/common/UnlockChat';
 import { TalentProfileView } from '@/components/common/TalentProfileView';
 import { dateTime, duration, rupees } from '@/lib/format';

@@ -1,9 +1,9 @@
 import { useWindowDimensions, type ViewStyle } from 'react-native';
 
-export { colors, gradients } from './colors';
-export type { StatusTone } from './colors';
-export { durations, easings, springs } from './motion';
-export { fonts, fontAssets } from './typography';
+export { colors, gradients } from '@/theme/colors';
+export type { StatusTone } from '@/theme/colors';
+export { durations, easings, springs } from '@/theme/motion';
+export { fonts, fontAssets } from '@/theme/typography';
 
 export const spacing = {
   xxs: 4,

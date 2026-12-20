@@ -11,7 +11,7 @@ import { openUrl } from '@/lib/links';
 import { useFieldErrors } from '@/lib/useFieldErrors';
 import { colors, fonts } from '@/theme';
 
-import { SectionCard } from './SectionCard';
+import { SectionCard } from '@/features/talent/SectionCard';
 
 const TYPE_LABEL: Record<TalentLink['type'], string> = {
   PDF: 'PDF',

@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import type { StatusTone } from '@/theme';
-import { Tag } from './Controls';
+import { Tag } from '@/components/ui/Controls';
 
 /** Every PRD status (§5) with its label and tone. */
 const STATUS: Record<string, { label: string; tone: StatusTone }> = {

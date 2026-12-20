@@ -1,7 +1,7 @@
 import type { MfaChallenge, SessionPayload } from '@/api/types';
 import { completeSignIn } from '@/auth/session';
-import { finishFirstFactor } from '../firstFactor';
-import { useAuthFlow } from '../flow';
+import { finishFirstFactor } from '@/features/auth/firstFactor';
+import { useAuthFlow } from '@/features/auth/flow';
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ router: { push: (...args: unknown[]) => mockPush(...args) } }));

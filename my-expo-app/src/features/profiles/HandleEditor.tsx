@@ -13,7 +13,7 @@ import { longDate } from '@/lib/format';
 import { useDebounced } from '@/lib/useDebounced';
 import { toast } from '@/state/toast';
 import { colors, fonts, radius } from '@/theme';
-import { shareProfile } from './share';
+import { shareProfile } from '@/features/profiles/share';
 
 const REASONS: Record<Extract<HandleCheck, { available: false }>['reason'], string> = {
   HANDLE_INVALID:

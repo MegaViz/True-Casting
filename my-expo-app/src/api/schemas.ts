@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
-import { ApiError } from './errors';
-import type { AppConfig, MeResponse, SessionPayload, SignInResult } from './types';
+import { ApiError } from '@/api/errors';
+import type { AppConfig, MeResponse, SessionPayload, SignInResult } from '@/api/types';
 
 const text = z.string();
 const bool = z.boolean();

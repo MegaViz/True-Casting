@@ -20,7 +20,7 @@ import {
   Tag,
 } from '@/components/ui';
 import { colors, fonts, radius } from '@/theme';
-import { shareProfile } from './share';
+import { shareProfile } from '@/features/profiles/share';
 
 function TalentBody({ talent }: { talent: PublicTalent }) {
   const { t } = useTranslation();

@@ -1,6 +1,6 @@
 import { type InfiniteData, type QueryKey, useInfiniteQuery } from '@tanstack/react-query';
 
-import type { Page } from './types';
+import type { Page } from '@/api/types';
 
 /** Cursor-paged list as an infinite query; `items` flattens the pages. */
 export function useCursorList<T, P extends Page<T> = Page<T>>(

@@ -6,7 +6,7 @@ import type { Catalog, Gender, SocialPlatform, TalentSearchFilters } from '@/api
 import { AppText, BottomSheet, Button, SelectChip } from '@/components/ui';
 import { AGE, type Bucket, FOLLOWERS, RATE } from '@/features/company/filterBuckets';
 import { fonts } from '@/theme';
-import type { TalentSegment } from './TalentCard';
+import type { TalentSegment } from '@/features/company/talent/TalentCard';
 
 const HEIGHT: Bucket[] = [
   { label: 'Under 160', max: 159 },

@@ -4,7 +4,7 @@ import { MutationCache, QueryClient } from '@tanstack/react-query';
 import i18n from '@/i18n';
 import { storage } from '@/lib/storage';
 import { toast } from '@/state/toast';
-import { errorMessage, isRetryable } from './errors';
+import { errorMessage, isRetryable } from '@/api/errors';
 
 declare module '@tanstack/react-query' {
   interface Register {

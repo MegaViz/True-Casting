@@ -14,8 +14,8 @@ import {
   rolePay,
 } from '@/features/listings/present';
 import { colors, fonts, radius } from '@/theme';
-import { Chips, Label, multiLabel } from './StepFields';
-import type { DraftStepProps } from './useListingDraft';
+import { Chips, Label, multiLabel } from '@/features/company/listing/StepFields';
+import type { DraftStepProps } from '@/features/company/listing/useListingDraft';
 
 export function RequirementsStep({ d, set, collab, lookups, setPicker }: DraftStepProps) {
   const { t } = useTranslation();

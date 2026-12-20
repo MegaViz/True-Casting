@@ -1,4 +1,4 @@
-import { shouldPersistQuery, trimInfinitePages } from '../queryClient';
+import { shouldPersistQuery, trimInfinitePages } from '@/api/queryClient';
 
 describe('persisted query cache', () => {
   it('keeps only the first page of infinite queries', () => {

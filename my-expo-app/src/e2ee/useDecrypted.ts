@@ -8,8 +8,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useMe } from '@/api/account';
 import type { ChatMessage, ChatThread } from '@/api/types';
 
-let e2eePromise: Promise<typeof import('./mobile')> | null = null;
-const loadMobileE2ee = () => (e2eePromise ??= import('./mobile'));
+let e2eePromise: Promise<typeof import('@/e2ee/mobile')> | null = null;
+const loadMobileE2ee = () => (e2eePromise ??= import('@/e2ee/mobile'));
 
 export function useDecrypted(
   thread: ChatThread | undefined,

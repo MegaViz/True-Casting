@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { Alert } from 'react-native';
 
 import type { MyInvitation } from '@/api/invitations';
-import { Invitations } from '../Invitations';
+import { Invitations } from '@/features/talent/Invitations';
 
 const mockMutate = jest.fn();
 

@@ -4,10 +4,16 @@ import { useTranslation } from 'react-i18next';
 
 import { useSession } from '@/auth/session';
 import { saveWithWhatsappConsent } from '@/features/settings/whatsappConsent';
-import { api, seg } from './client';
-import { useCursorList } from './hooks';
-import { keys } from './keys';
-import { appConfigSchema, meSchema, parseContract, sessionSchema, signInSchema } from './schemas';
+import { api, seg } from '@/api/client';
+import { useCursorList } from '@/api/hooks';
+import { keys } from '@/api/keys';
+import {
+  appConfigSchema,
+  meSchema,
+  parseContract,
+  sessionSchema,
+  signInSchema,
+} from '@/api/schemas';
 import type {
   AccountType,
   AppNotification,
@@ -24,7 +30,7 @@ import type {
   ReportReason,
   ReportTargetType,
   SecurityOverview,
-} from './types';
+} from '@/api/types';
 
 // ─── Auth ───────────────────────────────────────────────────────────────────
 

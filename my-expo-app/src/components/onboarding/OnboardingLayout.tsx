@@ -15,7 +15,7 @@ import {
   ScrollBody,
 } from '@/components/ui';
 import { colors, fonts } from '@/theme';
-import { HeroCard } from './HeroCard';
+import { HeroCard } from '@/components/onboarding/HeroCard';
 
 interface Props {
   stepIndex: number; // 0-based position in the current flow

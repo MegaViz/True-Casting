@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 
 import { isMfaChallenge, type SignInResult } from '@/api/types';
 import { completeSignIn } from '@/auth/session';
-import { useAuthFlow } from './flow';
+import { useAuthFlow } from '@/features/auth/flow';
 
 /**
  * Every first factor (phone code, Google, email + password) ends here. A

@@ -1,4 +1,4 @@
-import { daysSince, followerRange, responseLabel, socialProfileUrl } from '../talentDisplay';
+import { daysSince, followerRange, responseLabel, socialProfileUrl } from '@/lib/talentDisplay';
 
 describe('talent display helpers', () => {
   it('builds a profile link from a handle', () => {

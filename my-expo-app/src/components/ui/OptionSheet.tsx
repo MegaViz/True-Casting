@@ -1,9 +1,9 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { colors, radius } from '@/theme';
-import { AppText } from './AppText';
-import { BottomSheet } from './BottomSheet';
-import { Radio } from './Controls';
+import { AppText } from '@/components/ui/AppText';
+import { BottomSheet } from '@/components/ui/BottomSheet';
+import { Radio } from '@/components/ui/Controls';
 
 interface Props {
   visible: boolean;

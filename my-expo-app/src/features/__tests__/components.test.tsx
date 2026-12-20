@@ -3,8 +3,8 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { stepsFor, tracksFor } from '@/features/onboarding/talentSteps';
 import type { Catalog } from '@/api/types';
 import { Button, Segmented, TextField, Toggle } from '@/components/ui';
-import { OtpBoxes } from '../auth/OtpBoxes';
-import { MaskedText } from '../chat/MessageBubble';
+import { OtpBoxes } from '@/features/auth/OtpBoxes';
+import { MaskedText } from '@/features/chat/MessageBubble';
 
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() },

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { Alert, Button, Text, View } from 'react-native';
 
 import { castingRole, listing } from '@/api/__fixtures__/listing';
-import { ListingEditor } from '../ListingEditor';
+import { ListingEditor } from '@/features/company/listing/ListingEditor';
 
 const mockPatch = jest.fn();
 const mockRoles = jest.fn();

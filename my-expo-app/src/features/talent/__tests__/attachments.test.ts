@@ -1,4 +1,4 @@
-import { castingAttachment, creatorAttachment } from '../attachments';
+import { castingAttachment, creatorAttachment } from '@/features/talent/attachments';
 
 const item = (position: number) => ({ position, media: { id: `${position}` } as never });
 const profile = (photos: number, showreel: boolean, reels = 0, urls = 0) => ({

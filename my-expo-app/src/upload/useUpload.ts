@@ -3,8 +3,13 @@ import { useRef, useState } from 'react';
 import { useAppConfig } from '@/api/account';
 import type { MediaKind, MediaView } from '@/api/types';
 import { toast } from '@/state/toast';
-import { type UploadProgress, uploadErrorMessage, uploadFile, UploadError } from './uploader';
-import type { PickedFile } from './pickers';
+import {
+  type UploadProgress,
+  uploadErrorMessage,
+  uploadFile,
+  UploadError,
+} from '@/upload/uploader';
+import type { PickedFile } from '@/upload/pickers';
 
 export type UploadState =
   | { status: 'idle' }

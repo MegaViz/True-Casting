@@ -13,7 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CircleAlert, CircleCheck, Info } from '@/components/icons';
 import { AppText } from '@/components/ui/AppText';
 import { colors, durations, fonts, shadows, springs } from '@/theme';
-import { useToastStore } from './toast';
+import { useToastStore } from '@/state/toast';
 
 const ICONS = { success: CircleCheck, error: CircleAlert, info: Info } as const;
 

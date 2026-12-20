@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { colors, fonts, radius } from '@/theme';
-import { AppText } from './AppText';
-import { BottomSheet } from './BottomSheet';
-import { Button } from './Button';
-import { Checkbox, Radio } from './Controls';
+import { AppText } from '@/components/ui/AppText';
+import { BottomSheet } from '@/components/ui/BottomSheet';
+import { Button } from '@/components/ui/Button';
+import { Checkbox, Radio } from '@/components/ui/Controls';
 
 export interface PickerOption<T extends string | number> {
   value: T;

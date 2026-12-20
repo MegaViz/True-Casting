@@ -1,4 +1,4 @@
-import { mergeRateCard, rateCardToForm } from '../rateCard';
+import { mergeRateCard, rateCardToForm } from '@/lib/rateCard';
 
 describe('rate card', () => {
   test('an old web FB_POST value is shown and saved as FB_REEL', () => {

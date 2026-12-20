@@ -1,4 +1,4 @@
-import { ApiError, errorMessage, isRetryable } from '../errors';
+import { ApiError, errorMessage, isRetryable } from '@/api/errors';
 
 describe('error mapping', () => {
   it('uses app copy for known codes and the server message otherwise', () => {

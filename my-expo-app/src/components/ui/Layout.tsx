@@ -12,8 +12,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ChevronLeft } from '@/components/icons';
 import { colors, spacing } from '@/theme';
-import { AppText } from './AppText';
-import { ScalePressable } from './Motion';
+import { AppText } from '@/components/ui/AppText';
+import { ScalePressable } from '@/components/ui/Motion';
 
 /** Full-height page with safe-area top padding and the app background. */
 export function Screen({

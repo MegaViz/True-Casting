@@ -9,7 +9,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { Alert, Linking } from 'react-native';
 
 import i18n from '@/i18n';
-import { normalizeMime, type LocalFile } from './uploader';
+import { normalizeMime, type LocalFile } from '@/upload/uploader';
 
 export interface PickedFile extends LocalFile {
   size: number;

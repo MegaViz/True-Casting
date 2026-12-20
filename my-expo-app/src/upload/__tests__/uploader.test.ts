@@ -1,4 +1,4 @@
-import { normalizeMime, planParts, sniffMimeFromBytes, validateFile } from '../uploader';
+import { normalizeMime, planParts, sniffMimeFromBytes, validateFile } from '@/upload/uploader';
 
 const MB = 1024 * 1024;
 

@@ -7,7 +7,7 @@ import type { Listing } from '@/api/types';
 import { ArrowRight, BadgeCheck, Sparkles } from '@/components/icons';
 import { AppText, RemoteAvatar, ScalePressable, Tag } from '@/components/ui';
 import { colors, fonts, gradients } from '@/theme';
-import { cardChips, cardTag, companyBadge, moneyOf } from './present';
+import { cardChips, cardTag, companyBadge, moneyOf } from '@/features/listings/present';
 
 /** Feed card: featured dark Velvet Night card with Spotlight accent; light cards on Pure Paper. */
 export function ListingCard({

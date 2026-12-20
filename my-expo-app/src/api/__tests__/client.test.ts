@@ -1,7 +1,7 @@
 import { tokens } from '@/auth/tokens';
-import { session } from '../__fixtures__/mobileContracts';
-import { api, refreshSession, registerSessionHandlers } from '../client';
-import { ApiError } from '../errors';
+import { session } from '@/api/__fixtures__/mobileContracts';
+import { api, refreshSession, registerSessionHandlers } from '@/api/client';
+import { ApiError } from '@/api/errors';
 
 function json(status: number, body: unknown) {
   return Promise.resolve({

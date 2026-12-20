@@ -16,8 +16,8 @@ import Animated, {
 
 import { Check, Plus } from '@/components/icons';
 import { colors, fonts, radius, springs } from '@/theme';
-import { AppText } from './AppText';
-import { AnimatedProgressBar, ScalePressable } from './Motion';
+import { AppText } from '@/components/ui/AppText';
+import { AnimatedProgressBar, ScalePressable } from '@/components/ui/Motion';
 
 export function Card({
   children,

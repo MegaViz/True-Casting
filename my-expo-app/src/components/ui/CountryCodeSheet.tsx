@@ -6,8 +6,8 @@ import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { getCountryOptions } from '@/lib/phone';
 import { colors, fonts, radius } from '@/theme';
-import { AppText } from './AppText';
-import { BottomSheet } from './BottomSheet';
+import { AppText } from '@/components/ui/AppText';
+import { BottomSheet } from '@/components/ui/BottomSheet';
 
 /** Searchable country-code selector modal styled with the app theme. */
 export function CountryCodeSheet({

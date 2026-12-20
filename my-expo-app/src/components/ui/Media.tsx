@@ -5,7 +5,7 @@ import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import type { MediaView } from '@/api/types';
 import { Play } from '@/components/icons';
 import { colors, fonts } from '@/theme';
-import { AppText } from './AppText';
+import { AppText } from '@/components/ui/AppText';
 
 /** WebP renditions the API writes (docs/API.md, "Media variants"): 320, 720 and 1280 px wide. */
 export type MediaVariant = 'w320' | 'w720' | 'w1280';

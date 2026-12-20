@@ -1,4 +1,4 @@
-import { freshGoogleToken } from '../google';
+import { freshGoogleToken } from '@/features/auth/google';
 
 it('keeps the in-memory credential for less than four minutes', () => {
   const pending = { token: 'credential', at: 100 };

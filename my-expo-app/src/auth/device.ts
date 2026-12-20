@@ -1,6 +1,6 @@
 import * as Crypto from 'expo-crypto';
 
-import { secure } from './secure';
+import { secure } from '@/auth/secure';
 
 const KEY = 'tc.deviceId';
 let cached: string | null = null;

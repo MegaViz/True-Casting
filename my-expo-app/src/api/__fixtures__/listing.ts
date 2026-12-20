@@ -1,4 +1,4 @@
-import type { Listing, ListingRole } from '../types';
+import type { Listing, ListingRole } from '@/api/types';
 
 export const castingRole: ListingRole = {
   id: 'role-1',

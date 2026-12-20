@@ -7,7 +7,7 @@ import { errorMessage } from '@/api/errors';
 import type { AccountType } from '@/api/types';
 import { getDeviceId } from '@/auth/device';
 import { toE164Phone } from '@/lib/phone';
-import { useAuthFlow } from './flow';
+import { useAuthFlow } from '@/features/auth/flow';
 
 /** Requests an OTP and opens the verify screen. */
 export function useOtpRequest() {

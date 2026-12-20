@@ -1,4 +1,4 @@
-import { secure } from './secure';
+import { secure } from '@/auth/secure';
 
 /**
  * Access token in memory only; refresh token in the secure store

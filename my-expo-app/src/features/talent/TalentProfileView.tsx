@@ -23,8 +23,8 @@ import { compactCount, duration, rupees } from '@/lib/format';
 import { openUrl } from '@/lib/links';
 import { daysSince, responseLabel, socialProfileUrl } from '@/lib/talentDisplay';
 import { colors, fonts, gradients, radius, useScale } from '@/theme';
-import { LinksEditor, LinksList } from './ProfileLinks';
-import { SectionCard } from './SectionCard';
+import { LinksEditor, LinksList } from '@/features/talent/ProfileLinks';
+import { SectionCard } from '@/features/talent/SectionCard';
 
 type Tab = 'creator' | 'casting';
 

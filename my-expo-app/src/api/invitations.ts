@@ -1,9 +1,9 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
-import { api, seg } from './client';
-import { useCursorList } from './hooks';
-import { keys } from './keys';
-import type { CompanySummary, Page } from './types';
+import { api, seg } from '@/api/client';
+import { useCursorList } from '@/api/hooks';
+import { keys } from '@/api/keys';
+import type { CompanySummary, Page } from '@/api/types';
 
 export interface MyInvitation {
   id: string;

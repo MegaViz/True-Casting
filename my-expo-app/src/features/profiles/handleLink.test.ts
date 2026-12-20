@@ -1,4 +1,4 @@
-import { profileLinkPath, profileWebUrl } from './handleLink';
+import { profileLinkPath, profileWebUrl } from '@/features/profiles/handleLink';
 
 describe('profile app links', () => {
   test('maps /@handle to the profile screen', () => {

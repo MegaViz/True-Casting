@@ -6,7 +6,7 @@ import { KeyboardAvoidingView, Platform, View } from 'react-native';
 import type { SupportThread } from '@/api/support';
 import type { ChatThread } from '@/api/types';
 import ChatScreen from '@/app/chat/[threadId]';
-import SupportThreadScreen from '@/app/support/[id]';
+import SupportThreadScreen from '@/features/support/screens/SupportThreadScreen';
 
 const mockFragment = Fragment;
 const mockView = View;

@@ -1,7 +1,7 @@
 import { render } from '@testing-library/react-native';
 import QRCode from 'qrcode';
 
-import { QrCode } from '@/features/security/QrCode';
+import { QrCode } from '@/features/settings/components/QrCode';
 
 describe('QrCode', () => {
   it('draws one rect per dark module plus the background', async () => {

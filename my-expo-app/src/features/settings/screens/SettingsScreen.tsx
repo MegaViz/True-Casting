@@ -54,8 +54,8 @@ import {
 import { env } from '@/config/env';
 import { tracksFor } from '@/lib/talentSteps';
 import { SettingsGroup, SettingsRow } from '@/components/ui/SettingsList';
-import { useLanguageSwitch } from '@/features/settings/useLanguage';
-import { nextProfileStep } from '@/features/talent/strength';
+import { useLanguageSwitch } from '@/features/settings/hooks/useLanguage';
+import { nextProfileStep } from '@/features/settings/utils/strength';
 import { LANGUAGES } from '@/i18n';
 import { openWebPage, supportEmail } from '@/lib/links';
 import { colors, fonts, gradients, radius } from '@/theme';

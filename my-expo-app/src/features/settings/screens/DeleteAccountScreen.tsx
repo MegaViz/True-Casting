@@ -21,7 +21,7 @@ import {
 } from '@/components/ui';
 import { OtpBoxes } from '@/components/ui/OtpBoxes';
 import { googleClientId, requestGoogleToken } from '@/auth/google';
-import { useReauth } from '@/features/security/useReauth';
+import { useReauth } from '@/features/settings/hooks/useReauth';
 import { longDate } from '@/lib/format';
 import { colors } from '@/theme';
 

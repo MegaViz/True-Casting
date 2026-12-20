@@ -22,8 +22,8 @@ import {
   TextField,
 } from '@/components/ui';
 import { OtpBoxes } from '@/components/ui/OtpBoxes';
-import { QrCode } from '@/features/security/QrCode';
-import { useReauth } from '@/features/security/useReauth';
+import { QrCode } from '@/features/settings/components/QrCode';
+import { useReauth } from '@/features/settings/hooks/useReauth';
 import { colors } from '@/theme';
 import { email as emailRule } from '@truecasting/validation';
 

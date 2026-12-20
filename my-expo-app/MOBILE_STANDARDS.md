@@ -2,7 +2,7 @@
 
 ## Routes and data
 
-- Keep Expo Router files in `app/` and screen logic in `src/features/<domain>/`. Return typed `Href` values from navigation helpers. `npx expo customize tsconfig.json` generates route declarations before typechecking a fresh checkout.
+- Keep Expo Router files in `src/app/` as thin wrappers; screens live in `src/features/<domain>/screens/` (see the boundaries in `README.md`). Return typed `Href` values from navigation helpers. `npx expo customize tsconfig.json` generates route declarations before typechecking a fresh checkout.
 - Use `src/api/<domain>.ts` and TanStack Query for reads and mutations. Validate session, `/me`, and app configuration responses at the API boundary. Accept extra fields so additive server releases remain compatible.
 - Show API errors by code. The route error boundary displays generic copy and gives users a retry. Crash telemetry is disabled by product decision.
 - Use react-hook-form and Zod for forms. Save with the server version where the API supports optimistic concurrency. Confirm before discarding dirty listing steps.

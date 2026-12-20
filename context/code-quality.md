@@ -27,7 +27,7 @@ status: stable
 | API files | `modules/<domain>/<domain>.{module,controller,service,processor,admin}.ts`, DTOs in `dto/`, pure rules in `*.rules.ts` / `*.policy.ts` / `*.transitions.ts`; tests `*.test.ts` (unit, in `src`) and `test/*.e2e.test.ts` |
 | API data | Prisma models PascalCase mapped to snake_case tables via `@@map`; money in paise (integers); localized catalogs as `labels` JSON `{en,te,hi}` |
 | Errors | Throw `DomainError(code)`; add the code to `core/errors` and `docs/ERRORS.md`; keep the response envelope |
-| Mobile files | PascalCase component files (`Button.tsx`), expo-router files lower-case in `app/`, feature code in `src/features/<name>` |
+| Mobile files | PascalCase component files (`Button.tsx`), Expo Router routes in `src/app/` are 2-line wrappers, feature code in `src/features/<name>/{screens,components,hooks,services,utils}` with `index.ts` barrel; boundaries enforced by ESLint |
 | Folder-per-feature | Backend: one module folder per domain. Web: API hooks in `src/services/<domain>.ts`, cross-surface pieces in `src/components/common`, surface pieces in `<surface>/components`, page-local pieces in `<page>/components`. Mobile: `src/features/<name>` + `src/api/<domain>.ts` |
 
 ## Patterns to follow

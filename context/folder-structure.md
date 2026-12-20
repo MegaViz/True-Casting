@@ -74,9 +74,13 @@ True-Casting/
 │  └─ test/                     e2e suites + harness (embedded/real Postgres + Redis)
 │
 ├─ my-expo-app/                 Expo (React Native) app for talent and companies
-│  ├─ app/                      expo-router routes: (public), (system), (talent) tabs, company/(tabs), onboarding/{talent,company}, apply, application, chat, listing, l/[slug], settings, notifications
-│  ├─ src/                      api, auth, components, config, features, i18n (te/hi), lib, navigation, realtime, state, theme, upload
-│  ├─ e2e/, android/            E2E tests; native project
+│  ├─ src/
+│  │  ├─ app/                   expo-router thin route wrappers: (public), (system), (talent) tabs, company/(tabs), onboarding/{talent,company}, apply, application, chat, listing, l/[slug], settings, support, notifications, c/[handle], u/[handle]
+│  │  ├─ features/              12 domain slices (auth, system, listings, applications, chat, talent-profile, onboarding, settings, support, notifications, profiles, company) with screens/, components/, hooks/, services/, utils/, index.ts
+│  │  ├─ components/            ui/ (presentational), layout/ (chrome & frames), common/ (shared domain composites), icons.ts
+│  │  └─ api, auth, navigation, e2ee, realtime, upload, i18n (te/hi), lib, hooks, store, theme, config, assets, __tests__
+│  ├─ assets/                   app icons and splash referenced by app.config.ts
+│  ├─ e2e/, android/            Maestro E2E flows; generated native project (gitignored)
 │  └─ app.config.ts, eas.json   Expo + EAS build config
 │
 └─ .github/workflows/

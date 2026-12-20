@@ -7,7 +7,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useCompany, useCompanyVerification, useSubmitVerification } from '@/api/company';
 import { errorMessage } from '@/api/errors';
-import { CompanyStepFrame } from '@/components/onboarding/CompanyStepFrame';
+import { CompanyStepFrame } from '@/features/onboarding/components/CompanyStepFrame';
 import {
   AppText,
   Button,

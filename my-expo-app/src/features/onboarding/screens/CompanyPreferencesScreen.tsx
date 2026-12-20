@@ -7,7 +7,7 @@ import { useCatalog } from '@/api/account';
 import { useCompany, useUpdateCompany } from '@/api/company';
 import { errorMessage } from '@/api/errors';
 import type { Catalog, CompanyProfile } from '@/api/types';
-import { CompanyStepFrame } from '@/components/onboarding/CompanyStepFrame';
+import { CompanyStepFrame } from '@/features/onboarding/components/CompanyStepFrame';
 import {
   AppText,
   Button,

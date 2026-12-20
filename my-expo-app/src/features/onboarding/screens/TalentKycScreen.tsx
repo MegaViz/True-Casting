@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
 import { LoadingState } from '@/components/ui';
-import { useKycForm } from '@/features/onboarding/KycForm';
+import { useKycForm } from '@/features/onboarding/components/KycForm';
 import { useTalentStep } from '@/lib/talentSteps';
 import type { OwnTalentProfile } from '@/api/types';
 import { toast } from '@/store/toast';

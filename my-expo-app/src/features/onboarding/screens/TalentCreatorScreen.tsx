@@ -19,7 +19,7 @@ import {
   Tag,
   TextField,
 } from '@/components/ui';
-import { PLATFORM_LABEL, SocialSheet } from '@/features/onboarding/SocialSheet';
+import { PLATFORM_LABEL, SocialSheet } from '@/features/onboarding/components/SocialSheet';
 import { useTalentStep } from '@/lib/talentSteps';
 import { compactCount } from '@/lib/format';
 import { isSocialPostUrl } from '@/lib/socialLinks';

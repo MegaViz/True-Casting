@@ -13,8 +13,8 @@ import { useCompany, useUpdateCompany } from '@/api/company';
 import { HandleEditor } from '@/components/common/HandleEditor';
 import { errorMessage, isApiError } from '@/api/errors';
 import type { Catalog, CompanyProfile } from '@/api/types';
-import { CompanyStepFrame } from '@/components/onboarding/CompanyStepFrame';
-import { StateCityFields } from '@/components/onboarding/StateCityFields';
+import { CompanyStepFrame } from '@/features/onboarding/components/CompanyStepFrame';
+import { StateCityFields } from '@/features/onboarding/components/StateCityFields';
 import {
   AppText,
   Button,

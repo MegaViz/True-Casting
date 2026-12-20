@@ -13,7 +13,7 @@ import { errorMessage, isApiError } from '@/api/errors';
 import { useSaveBasic } from '@/api/talent';
 import type { Catalog, OwnTalentProfile } from '@/api/types';
 import { OnboardingLayout } from '@/components/layout/OnboardingLayout';
-import { StateCityFields } from '@/components/onboarding/StateCityFields';
+import { StateCityFields } from '@/features/onboarding/components/StateCityFields';
 import {
   AppText,
   Card,

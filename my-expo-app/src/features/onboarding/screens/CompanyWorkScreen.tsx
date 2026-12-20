@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { useCompany, useUpdateCompany } from '@/api/company';
 import { errorMessage } from '@/api/errors';
 import type { CompanyProfile } from '@/api/types';
-import { CompanyStepFrame } from '@/components/onboarding/CompanyStepFrame';
+import { CompanyStepFrame } from '@/features/onboarding/components/CompanyStepFrame';
 import { AppText, Button, InlineError, LoadingState, SelectChip } from '@/components/ui';
 import { HIRING_TYPES, companyInput } from '@/lib/companyInput';
 import { toast } from '@/store/toast';

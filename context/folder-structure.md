@@ -22,7 +22,7 @@ True-Casting/
 │  │  ├─ api/v1/[...path]       BFF proxy to API v1 routes
 │  │  ├─ api/health             Web health check
 │  │  ├─ .well-known/           apple-app-site-association, assetlinks.json (app links)
-│  │  ├─ globals.css            Tailwind 4 entry + design tokens (@theme inline)
+│  │  ├─ globals.css            Tailwind 4 entry: @source paths + imports of src/styles/*
 │  │  └─ global-error.tsx, global-not-found.tsx, manifest.ts, robots.ts, sitemap.ts
 │  ├─ components/               Used by 2+ surfaces only
 │  │  ├─ ui/                    Design-system primitives (button, dialog, select, table, tabs, icons/, ...)

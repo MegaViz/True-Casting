@@ -1,82 +1,215 @@
-# True Casting mobile app
+<div align="center">
 
-One React Native (Expo) app for **Talent** (influencers, actors, crew) and **Companies**
-(brands, agencies, producers). The role chosen at sign-up decides the whole inner app.
-Plan: [`docs/plans/PHASE_3_MOBILE.md`](../docs/plans/PHASE_3_MOBILE.md). API contract:
-[`docs/API.md`](../docs/API.md), realtime: [`docs/REALTIME.md`](../docs/REALTIME.md).
+# 📱 True Casting Mobile
 
-## Stack
+**One React Native app for talent (influencers, actors, crew) and companies (brands, agencies, producers).**
 
-Expo SDK 58 (development builds, New Architecture, Hermes) · Expo Router · TanStack Query
-(persisted in MMKV) · Zustand · react-hook-form + zod · expo-secure-store · socket.io-client ·
-i18next (en / te / hi) · FlashList · expo-image / expo-video / expo-image-picker · Jest + RNTL ·
-Maestro.
+[![Expo](https://img.shields.io/badge/Expo_SDK-58-000020?logo=expo&logoColor=white)](https://expo.dev/)
+[![React Native](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=black)](https://reactnative.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TanStack Query](https://img.shields.io/badge/TanStack_Query-5-FF4154?logo=reactquery&logoColor=white)](https://tanstack.com/query)
+[![Maestro](https://img.shields.io/badge/E2E-Maestro-5B21B6)](https://maestro.mobile.dev/)
+[![Status](https://img.shields.io/badge/status-active_development-F59E0B)](#)
+[![License: ISC](https://img.shields.io/badge/License-ISC-F2A93B)](../LICENSE)
 
-## Run
+</div>
 
-```powershell
-npm install
-$env:EXPO_PUBLIC_API_URL = "http://192.168.1.20:5003"   # your machine's LAN IP running nestjs-backend
-npx expo run:android                                      # development build (MMKV needs a native build)
+## 📑 Table of Contents
+
+- [About](#-about)
+- [Key Features](#-key-features)
+- [Tech Stack](#-tech-stack)
+- [Folder Structure](#️-folder-structure)
+- [Prerequisites](#-prerequisites)
+- [Getting Started](#-getting-started)
+- [Environment Variables](#-environment-variables)
+- [Third-Party Services](#-third-party-services)
+- [Available Scripts](#️-available-scripts)
+- [Main Screens](#-main-screens)
+- [Builds & Release](#-builds--release)
+- [How It Connects](#-how-it-connects)
+
+## 📖 About
+
+The True Casting mobile app. The role chosen at sign-up (talent or company) decides the whole inner app. It talks to the [True Casting API](../nestjs-backend/README.md) directly. Plan: [`docs/plans/PHASE_3_MOBILE.md`](../docs/plans/PHASE_3_MOBILE.md).
+
+## ✨ Key Features
+
+- 🔐 **Auth**: phone OTP, email/password, Google sign-in, 2FA; refresh token in the Keychain/Keystore, access token in memory only.
+- 🎭 **Talent**: onboarding (details, roles, interests), profile, opportunity feed, apply with audition media, applications.
+- 🏢 **Company**: profile, work-email verification, post and review listings.
+- 💬 **Chat**: realtime Socket.io chat with opt-in end-to-end encryption (MLS, pure-JS crypto on Hermes).
+- 🔔 **Notifications**: in-app list; native push behind `EXPO_PUBLIC_PUSH_ENABLED`.
+- 🌐 **i18n**: English, Telugu and Hindi.
+- 📶 **Offline-friendly**: TanStack Query cache persisted in MMKV.
+- 🔗 **Deep links**: `truecasting://` scheme and `https://<app-link-domain>/l/`, `/c/`, `/@` links.
+
+> Purchases are web-only on mobile. Push, SMS autofill and social OAuth are built behind flags and switched off.
+
+## 🧱 Tech Stack
+
+| Technology | Purpose |
+| --- | --- |
+| Expo SDK 58 (dev builds, New Architecture, Hermes) | Runtime and native modules |
+| Expo Router | File-based navigation |
+| TanStack Query 5 + MMKV persister | Server state, offline cache |
+| Zustand 5 | Global client state |
+| React Hook Form + Zod + `@truecasting/validation` | Forms and shared validation rules |
+| expo-secure-store | Refresh-token storage |
+| socket.io-client | Realtime chat |
+| `@noble/*`, `@hpke/*`, `ts-mls` | End-to-end encryption |
+| i18next / react-i18next | Translations |
+| FlashList, expo-image, expo-video, expo-image-picker | Lists and media |
+| `@react-native-google-signin/google-signin` | Google sign-in |
+| expo-notifications | Push notifications |
+| Jest + React Native Testing Library, Maestro | Unit and device e2e tests |
+
+## 🗂️ Folder Structure
+
+```text
+my-expo-app/
+├─ src/
+│  ├─ app/               Expo Router routes ONLY; each file re-exports a screen from a feature
+│  ├─ features/<name>/   auth, onboarding, talent-profile, company, listings, applications,
+│  │                     chat, notifications, profiles, settings, support, system
+│  │  ├─ screens/        <Name>Screen.tsx
+│  │  ├─ components/ hooks/ services/ utils/
+│  │  └─ index.ts        Public API: only what src/app needs
+│  ├─ components/        ui/ (primitives), layout/ (chrome), common/ (shared domain composites)
+│  ├─ api/ auth/ navigation/ realtime/ upload/ e2ee/ i18n/   Core services
+│  ├─ lib/ hooks/ store/ Pure helpers, generic hooks, Zustand stores
+│  └─ theme/ config/ assets/
+├─ e2e/                  Maestro flows
+├─ assets/               App icons and splash
+├─ app.config.ts         Expo config; reads env per build profile
+└─ eas.json              EAS build profiles
 ```
 
-| Profile (`eas.json`) | `APP_ENV`   | API                                              | App id                       |
-| -------------------- | ----------- | ------------------------------------------------ | ---------------------------- |
-| development          | development | `EXPO_PUBLIC_API_URL` or `http://localhost:5003` | `in.truecasting.app.dev`     |
-| preview              | preview     | `https://api-staging.truecasting.in`             | `in.truecasting.app.staging` |
-| production           | production  | `https://api.truecasting.in`                     | `in.truecasting.app`         |
+`android/` and `ios/` are generated by `expo prebuild` and not committed.
 
-Optional: `EXPO_PUBLIC_PUSH_ENABLED=true` (only after FCM/APNs and the backend push adapter
-exist), `EXPO_PUBLIC_APP_LINK_DOMAIN`, and `EXPO_PUBLIC_IOS_APP_STORE_ID` for a published iOS
-listing. Environment and release conventions are in [Mobile development standards](MOBILE_STANDARDS.md).
+**Where does new code go?** One feature → `src/features/<feature>/`. When a second feature needs it, `git mv` it down: pure function → `src/lib`, generic hook → `src/hooks`, presentational → `src/components/ui`, chrome → `src/components/layout`, data-bound UI → `src/components/common`.
 
-## Checks
+**Rules (enforced by ESLint):** `app → features → components/lib/core`. A feature never imports another feature; `src/app` imports features only via `@/features/<name>`; shared layers never import features or routes; `components/ui` has no data logic. Folders kebab-case, components `PascalCase.tsx`, hooks `useThing.ts`, imports via `@/…`, tests in `__tests__/` beside the code. Screens never call `fetch`; errors are handled by `error.code`. UI strings are English keys wrapped in `t()`, translated in `te.json` / `hi.json`.
+
+More: [Mobile development standards](MOBILE_STANDARDS.md).
+
+## ✅ Prerequisites
+
+| Tool | Version |
+| --- | --- |
+| Node.js | `>=24.0.0 <26.0.0` (same as the rest of the repo) |
+| Android Studio / Xcode | For local development builds (MMKV needs a native build; Expo Go is not supported) |
+| EAS CLI | `>= 16.0.0` (cloud builds) |
+| Maestro | For `e2e/` flows |
+| True Casting API | Reachable from the device ([setup](../nestjs-backend/README.md#-getting-started)) |
+
+## 🚀 Getting Started
+
+1. **Install**
+   ```powershell
+   cd my-expo-app
+   npm install
+   ```
+2. **Configure env**
+   ```powershell
+   Copy-Item .env.example .env.local
+   ```
+   Set `EXPO_PUBLIC_API_URL` to your machine's LAN IP running the API (for example `http://192.168.1.20:5003`).
+3. **Run a development build**
+   ```powershell
+   npx expo run:android      # or: npx expo run:ios
+   ```
+   Afterwards `npm start` serves JS to the installed dev build.
+4. **Build for release** with EAS (see [Builds & Release](#-builds--release)).
+
+## 🔑 Environment Variables
+
+Read by [`app.config.ts`](./app.config.ts) at build time. `EXPO_PUBLIC_*` values are inlined into the JS bundle, so put only public values there. Template: [`.env.example`](./.env.example).
+
+| Variable | Description | Required | Example |
+| --- | --- | --- | --- |
+| `APP_ENV` | `development` \| `preview` \| `production`; picks API URL, app id and app-link domain (set per EAS profile) | Optional | `development` |
+| `EXPO_PUBLIC_API_URL` | Overrides the profile's API URL (must be https in production) | Optional (local: yes) | `http://192.168.1.20:5003` |
+| `EXPO_PUBLIC_APP_LINK_DOMAIN` | Overrides the profile's app-link domain | Optional | `staging.truecasting.in` |
+| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | Google OAuth web client ID (for ID tokens) | For Google sign-in | `1234-abc.apps.googleusercontent.com` |
+| `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` | Google OAuth iOS client ID | For Google sign-in on iOS | `1234-ios.apps.googleusercontent.com` |
+| `EXPO_PUBLIC_IOS_APP_STORE_ID` | Numeric App Store listing ID | Optional | `1234567890` |
+| `EXPO_PUBLIC_PUSH_ENABLED` | Register for native push | Optional | `false` |
+| `GOOGLE_SERVICES_JSON` | Path to Firebase `google-services.json` (Android) | For push on Android | `./google-services.json` |
+| `EAS_PROJECT_ID` | EAS project ID | For EAS builds / push | `00000000-0000-0000-0000-000000000000` |
+
+Profile defaults:
+
+| Profile (`eas.json`) | `APP_ENV` | API | App id |
+| --- | --- | --- | --- |
+| development | development | `EXPO_PUBLIC_API_URL` or `http://localhost:5003` | `in.truecasting.app.dev` |
+| preview | preview | `https://api-staging.truecasting.in` | `in.truecasting.app.staging` |
+| production | production | `https://api.truecasting.in` | `in.truecasting.app` |
+
+## 🔌 Third-Party Services
+
+| Service | Website | Used for (feature) | Keys from |
+| --- | --- | --- | --- |
+| True Casting API | [nestjs-backend](../nestjs-backend/README.md) | All data, auth, chat | Your deployment |
+| Expo / EAS | [expo.dev](https://expo.dev/) | Cloud builds, submissions, push tokens | expo.dev → project → `EAS_PROJECT_ID` |
+| Google Sign-In | [developers.google.com/identity](https://developers.google.com/identity/sign-in/android) | "Continue with Google" | Google Cloud → Credentials (web + iOS client IDs; also add them to the API's `GOOGLE_CLIENT_IDS`) |
+| Firebase Cloud Messaging | [firebase.google.com](https://firebase.google.com/docs/cloud-messaging) | Android push (flagged off) | Firebase console → `google-services.json` |
+| Apple App Store | [developer.apple.com](https://developer.apple.com/) | iOS distribution, store link | App Store Connect → App ID |
+
+## 🛠️ Available Scripts
+
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Metro dev server for the dev build |
+| `npm run android` / `npm run ios` | Build and run a development build |
+| `npm run web` | Start for web (react-native-web) |
+| `npm run prebuild` | Generate `android/` and `ios/` |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm run lint` / `npm run format` | ESLint + Prettier |
+| `npm test` | Jest unit tests |
+| `npm run check` | Type check, lint, tests with coverage thresholds |
+| `maestro test e2e/<flow>.yaml` | Device e2e flows (see [`e2e/README.md`](./e2e/README.md)) |
+
+Extra release checks:
 
 ```powershell
-npx expo customize tsconfig.json
-npm run check
 $env:CI = "1"; npx expo export --platform android --platform ios
 npx expo-doctor
 ```
 
-## Folder Structure & Conventions
+## 🧭 Main Screens
 
-Root keeps config (`app.config.ts`, `eas.json`, babel/metro/eslint/prettier/tsconfig, `package.json`, `.env*`), app icons in `assets/`, Maestro flows in `e2e/`, and docs. `android/` and `ios/` are generated by `expo prebuild` and are not committed.
+| Area | Routes (`src/app`) | Feature module |
+| --- | --- | --- |
+| Public / auth | `(public)/` | `auth` |
+| Onboarding | `onboarding/` | `onboarding` |
+| Talent home and profile | `(talent)/` | `talent-profile`, `listings` |
+| Company | `company/`, `c/` | `company` |
+| Listings and applying | `listing/`, `apply/`, `application/` | `listings`, `applications` |
+| Chat | `chat/` | `chat` |
+| Public profiles | `u/` | `profiles` |
+| Notifications | `notifications.tsx` | `notifications` |
+| Settings and support | `settings/`, `support/` | `settings`, `support` |
+| Deep links and system | `l/`, `+native-intent.ts`, `(system)/` | `system` |
 
+## 📦 Builds & Release
+
+- `eas build --profile development|preview|production` builds with the profile's `APP_ENV` (`eas.json`). Production auto-increments the version; app version source is remote.
+- Production refuses a non-https API URL at config time.
+- Maestro flows run against a **preview** build and the API's OTP test numbers.
+
+## 🔗 How It Connects
+
+```text
+Mobile app ──HTTPS──▶ nestjs-backend /api/v1   (X-Client: mobile, refresh token in body, stored in Keychain/Keystore)
+Mobile app ──WSS────▶ nestjs-backend Socket.io (chat, presence, notifications)
+Mobile app ──PUT────▶ Backblaze B2 presigned URLs issued by the API (media uploads)
 ```
-src/
-├─ app/          Expo Router routes ONLY. Each file is a 2-line wrapper:
-│                import { XScreen } from '@/features/<name>'; export default XScreen;
-│                (_layout.tsx files hold navigators/providers; nothing else lives here: every file is a route)
-├─ features/<name>/
-│   ├─ screens/      <Name>Screen.tsx: the screen composition
-│   ├─ components/   used only inside this feature
-│   ├─ hooks/  services/  utils/
-│   └─ index.ts      public API: only what src/app needs
-├─ components/
-│   ├─ ui/          presentational primitives (no data, auth or store)
-│   ├─ layout/      app chrome: TabBar, headers, screen frames, banners
-│   └─ common/      domain composites shared by 2+ features (may call src/api)
-├─ api/ auth/ navigation/ realtime/ upload/ e2ee/ i18n/   core services
-├─ lib/  pure helpers    hooks/  generic hooks    store/  global Zustand stores
-├─ theme/  config/  assets/
-└─ __tests__/   tests that span several features
-```
 
-**Where does new code go?**
+- Same API and contract as the [web app](../README.md): [`docs/API.md`](../docs/API.md), [`docs/REALTIME.md`](../docs/REALTIME.md).
+- Form rules come from [`packages/validation`](../packages/validation/README.md) (mapped via `tsconfig.json`, `metro.config.js` and Jest).
+- The web app serves the Android/iOS app-link files for `/l/<slug>` (its `ANDROID_*` / `APPLE_*` / `IOS_*` variables).
 
-1. Used by one feature → `src/features/<feature>/…`.
-2. A second feature needs it → move it down (`git mv`): pure function → `src/lib`, generic hook → `src/hooks`, presentational → `src/components/ui`, chrome → `src/components/layout`, data-bound UI → `src/components/common`. Search with `git grep` first.
+## 📄 License
 
-**Rules (enforced by ESLint):** `app → features → components/lib/core`. A feature never imports another feature. `src/app` imports features only via `@/features/<name>`. Shared layers never import features or routes. `components/ui` has no data logic (except the pure `@/api/errors` copy helper used by `States.tsx`).
-
-**Naming:** folders kebab-case; components `PascalCase.tsx`; hooks `useThing.ts`; utils camelCase. Import with `@/…` (= `src/`). Tests in `__tests__/` beside the code.
-
-## Rules
-
-- Tokens: access token in memory, refresh token in the Keychain/Keystore only.
-- Screens never call `fetch`; every read goes through TanStack Query, every error is handled by
-  `error.code`.
-- Purchases are web-only on mobile (plan §5.10); push, SMS autofill and social OAuth are built
-  behind flags and switched off.
-- UI strings are English source keys wrapped in `t()`; add translations to `te.json` / `hi.json`.
+[ISC](../LICENSE)

@@ -1,0 +1,257 @@
+/* Small reusable helpers (scrollbar-hide, animation helpers, blur fallbacks) and @layer utilities overrides. */
+
+/* Global scrollbar hiding */
+.scrollbar-hide {
+  scrollbar-width: none !important;
+
+  -ms-overflow-style: none !important;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none !important;
+
+  width: 0 !important;
+
+  height: 0 !important;
+}
+@layer utilities {
+  /* Enhanced animations */
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  .skeleton-container {
+    animation: skeleton-container 1.5s ease-in-out infinite;
+  }
+}
+@keyframes skeleton-container {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+/* Enhanced scrollbar utilities */
+.scrollbar-hide {
+  scrollbar-width: none;
+
+  /* Firefox */
+
+  -ms-overflow-style: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide sidebar scrollbar chrome without disabling scrolling. */
+.sidebar-scrollbar {
+  scrollbar-width: none !important;
+
+  -ms-overflow-style: none;
+}
+
+.sidebar-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s ease-out;
+}
+
+/* Staggered animation delays for better visual flow */
+.animate-stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.animate-stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.animate-stagger-4 {
+  animation-delay: 0.4s;
+}
+
+.animate-stagger-5 {
+  animation-delay: 0.5s;
+}
+
+/* Loading animation performance optimizations */
+.animate-pulse,
+.animate-bounce {
+  /* GPU acceleration */
+
+  transform: translateZ(0);
+
+  will-change: transform, opacity;
+
+  /* Smooth animations */
+
+  animation-fill-mode: both;
+
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Spin animations need special handling - no transform override */
+.animate-spin {
+  will-change: transform;
+
+  /* Use linear timing for smooth, consistent spin */
+
+  animation-timing-function: linear;
+}
+@layer utilities {
+  /* Force destructive colors with high specificity */
+
+  html .text-destructive,
+  html [class~="text-destructive"] {
+    color: var(--destructive) !important;
+  }
+
+  html .bg-destructive,
+  html [class~="bg-destructive"] {
+    background-color: var(--destructive) !important;
+  }
+
+  html .border-destructive,
+  html [class~="border-destructive"] {
+    border-color: var(--destructive) !important;
+  }
+
+  /* Destructive muted backgrounds */
+
+  html [class~="bg-destructive/10"],
+  html .bg-destructive\/10 {
+    background-color: color-mix(
+      in srgb,
+      var(--destructive) 10%,
+      transparent
+    ) !important;
+  }
+
+  /* Destructive borders with opacity */
+
+  html [class~="border-destructive/20"],
+  html .border-destructive\/20 {
+    border-color: color-mix(
+      in srgb,
+      var(--destructive) 25%,
+      transparent
+    ) !important;
+  }
+
+  /* Destructive interactive states (visible only on hover / focus / highlighted) */
+
+  html [class*="hover:bg-destructive/10"]:hover,
+  html [class*="focus:bg-destructive/10"]:focus,
+  html [class*="data-[highlighted]:bg-destructive/10"][data-highlighted] {
+    background-color: color-mix(
+      in srgb,
+      var(--destructive) 10%,
+      transparent
+    ) !important;
+  }
+
+  html [class*="hover:text-destructive"]:hover,
+  html [class*="focus:text-destructive"]:focus {
+    color: var(--destructive) !important;
+  }
+
+  html [class*="hover:border-destructive/20"]:hover,
+  html [class*="focus:border-destructive/20"]:focus {
+    border-color: color-mix(
+      in srgb,
+      var(--destructive) 25%,
+      transparent
+    ) !important;
+  }
+}
+
+/* Additional data attribute animations for Radix UI accordion */
+.animate-in {
+  animation-name: enter;
+
+  animation-duration: 0.3s;
+
+  animation-timing-function: ease-out;
+
+  animation-fill-mode: both;
+}
+
+/* Keyframes for the slide-up and fade-in effect with glassmorphic blur */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+
+    transform: translateY(16px);
+
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+
+    filter: blur(0);
+  }
+}
+
+/* Base utility class for the animation (ultra smooth expo curve) */
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-stagger-2 {
+  animation-delay: 0.1s;
+}
+
+.animate-stagger-3 {
+  animation-delay: 0.15s;
+}
+
+.animate-stagger-4 {
+  animation-delay: 0.2s;
+}
+
+.animate-stagger-5 {
+  animation-delay: 0.25s;
+}
+
+.font-bold,
+.font-extrabold {
+  font-weight: 600;
+}
+
+.font-display.font-bold,
+.font-display.font-extrabold {
+  font-weight: 700;
+}
+
+/* Keep scrolling intact while removing vertical scrollbar chrome. */
+@supports selector(::-webkit-scrollbar) {
+  :where(*):not(
+    .scrollbar-hide,
+    .sidebar-scrollbar,
+    .no-scrollbar,
+    .sr-scroll-x,
+    [class*="[scrollbar-width:none]"]
+  ) {
+    scrollbar-width: auto !important;
+  }
+
+  ::-webkit-scrollbar:vertical {
+    width: 0 !important;
+  }
+
+  ::-webkit-scrollbar:horizontal {
+    height: 4px !important;
+  }
+}

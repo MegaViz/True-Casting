@@ -27,3 +27,8 @@ android
 
 expo-env.d.ts
 # @end expo-cli
+
+# env files (only .env.example is committed)
+.env
+.env.*
+!.env.example

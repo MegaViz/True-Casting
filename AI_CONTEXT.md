@@ -36,7 +36,7 @@ Ports: web 3000, API 5003, worker health/metrics 5010.
 
 ## Brand system ("Spotlight")
 
-Premiere Red `#D7263D` (dark `#FF5C70`) is the primary; Spotlight Gold `#F2A93B` the secondary highlight. Light mode is warm ivory (`--bg #FBF8F4`), dark mode velvet night (`--bg #0B0910`). Values live in `config/project.ts` (`colors`) and the tokens in `app/globals.css`; backgrounds are `.tc-stage` (hero spotlight), `.tc-velvet` (deep band), `.tc-grain-layer` and `.tc-gradient-text`. Type: Bricolage Grotesque (display, `font-display`), Plus Jakarta Sans (UI, `font-sans`), Noto Sans Telugu / Devanagari fallbacks, set in `app/layout.tsx`.
+Premiere Red `#D7263D` (dark `#FF5C70`) is the primary; Spotlight Gold `#F2A93B` the secondary highlight. Light mode is warm ivory (`--bg #FBF8F4`), dark mode velvet night (`--bg #0B0910`). Values live in `config/project.ts` (`colors`) and the tokens in `app/globals.css`; backgrounds are `.tc-stage` (hero spotlight), `.tc-velvet` (deep band), `.tc-grain-layer` (`src/styles/components.css`). Type: Bricolage Grotesque (display, `font-display`), Plus Jakarta Sans (UI, `font-sans`), Noto Sans Telugu / Devanagari fallbacks, set in `app/layout.tsx`.
 
 ## Data model (`nestjs-backend/prisma/schema.prisma`)
 
@@ -103,7 +103,7 @@ state is shown by `ApprovalCard` (mobile) and `ApprovalNotice` (web).
 2. Every new endpoint: the default global JWT guard (no `@Public()` unless the route is genuinely public), `@Roles(...)` when restricted, a zod DTO, a `@RateLimit(...)` policy, and `@RequireTrustedOrigin()` when it mutates state (the origin check applies to cookie-bearing requests; mobile bearer requests carry no cookies).
 3. Register new modules only in `nestjs-backend/src/app.module.ts`.
 4. A change to the HTTP contract updates `docs/API.md`.
-5. Read brand values from `config/project.ts` (`project.*`); never hardcode names, domains or colors. Colors come from the CSS tokens in `app/globals.css`.
+5. Read brand values from `config/project.ts` (`project.*`); never hardcode names, domains or colors. Colors come from the CSS tokens in `src/styles/theme.css`.
 6. Do not store tokens or personal data in `localStorage`/`sessionStorage`.
 7. TypeScript strict, no new `any`, Biome clean, Conventional Commits. No dead code or unused imports.
 8. Marketing copy: no invented testimonials, logos or usage numbers.

@@ -4,7 +4,7 @@ status: stable
 ---
 # Design system: "Spotlight"
 
-Source of truth: `DESIGN.md` (rationale), `src/app/globals.css` (`@theme inline` color/radius/font tokens, light + dark values), `packages/ui-tokens/src/tokens.css` (compact density tokens), `src/config/project.ts` (`colors` for brand constants). Mobile mirrors it in `my-expo-app/src/theme/{colors,typography}.ts`. Client designs live in `figma-designs/`: **match Figma exactly, add no extra flows** (see [guardrails.md](guardrails.md)).
+Source of truth: `DESIGN.md` (rationale), `src/styles/theme.css` (`@theme inline` color/radius/font tokens, light + dark values; imported by `src/app/globals.css` with `base`, `vendor-overrides`, `components`, `utilities`), `packages/ui-tokens/src/tokens.css` (compact density tokens), `src/config/project.ts` (`colors` for brand constants). Mobile mirrors it in `my-expo-app/src/theme/{colors,typography}.ts`. Client designs live in `figma-designs/`: **match Figma exactly, add no extra flows** (see [guardrails.md](guardrails.md)).
 
 ## Colors
 
@@ -17,7 +17,7 @@ Source of truth: `DESIGN.md` (rationale), `src/app/globals.css` (`@theme inline`
 | `--border` / `--border-strong` | `#E9E2D9` / `#D9CFC2` | `#2A2433` | 1px hairlines carry elevation |
 | Ink / muted text | `#16121C` / `#6F6878` | `#F7F3EF` / `#9D95A6` | Text |
 
-Use semantic Tailwind classes (`bg-surface`, `text-foreground`, `border-border-strong`, `text-text-secondary`, `bg-accent-soft`, ...). **Never hardcode hex** outside the tokens/brand config. Status colors have `*-muted` / `*-border` tokens (success, warning, info). Marketing utility surfaces: `.tc-stage` (hero spotlight), `.tc-velvet` (deep band), `.tc-grain-layer`, `.tc-gradient-text`.
+Use semantic Tailwind classes (`bg-surface`, `text-foreground`, `border-border-strong`, `text-text-secondary`, `bg-accent-soft`, ...). **Never hardcode hex** outside the tokens/brand config. Status colors have `*-muted` / `*-border` tokens (success, warning, info). Marketing utility surfaces: `.tc-stage` (hero spotlight), `.tc-velvet` (deep band), `.tc-grain-layer` (all in `src/styles/components.css`). Styling conventions: README "Styling Conventions".
 
 ## Typography
 
@@ -60,4 +60,4 @@ Same palette (`primary #D7263D`, `spotlight #F2A93B`, background `#FBF8F4`); fon
 
 ## Known inconsistencies
 
-- `src/app/globals.css` header documents legacy `tailwind.config.ts` overlap and ~349 `!important` declarations (audit refs F-01…F-04); `PRODUCT.md` still names Fraunces as the display serif while code uses Bricolage Grotesque.
+- Many `!important` declarations remain in `src/styles/` (scrollbar, destructive-color and Radix overrides); see [plans/tailwind-centralization.md](plans/tailwind-centralization.md). `PRODUCT.md` still names Fraunces as the display serif while code uses Bricolage Grotesque.

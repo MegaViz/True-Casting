@@ -59,7 +59,7 @@ const notoDevanagari = Noto_Sans_Devanagari({
 const siteUrl = getRequiredSiteUrl();
 
 // Brand accent colors from config/project.ts override the CSS tokens in
-// app/globals.css. Emitted after the stylesheet so equal-specificity rules win.
+// src/styles/theme.css. Emitted after the stylesheet so equal-specificity rules win.
 export const brandColorCss = `:root{--accent:${project.colors.accent};--accent-hover:${project.colors.accentHover};--spotlight:${project.colors.spotlight}}.dark{--accent:${project.colors.accentDark};--accent-hover:${project.colors.accentHoverDark};--spotlight:${project.colors.spotlightDark}}`;
 
 export const metadata: Metadata = {

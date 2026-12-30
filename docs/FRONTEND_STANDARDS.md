@@ -70,7 +70,7 @@ Format only the files you changed (`npx biome format --write <files>`), never a 
 
 ## Styling
 
-- Colours, radii and spacing come from the tokens in `src/app/globals.css` (`bg-brand`, `bg-accent`, `text-muted-foreground`, ...). No raw palette classes for brand colours (`check:slop` rejects purple/indigo/violet); no new `-[#hex]` classes.
+- Colours, radii and spacing come from the tokens in `src/styles/theme.css` (`bg-brand`, `bg-accent`, `text-muted-foreground`, ...). No raw palette classes for brand colours (`check:slop` rejects purple/indigo/violet); no new `-[#hex]` classes.
 - Dark mode via `next-themes`; every new colour needs its `dark:` pair or a token that already has one.
 - Inline `style` only for values computed at runtime.
 

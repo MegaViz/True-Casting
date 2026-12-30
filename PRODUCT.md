@@ -28,7 +28,7 @@ One profile covers both Brand Collabs and Casting Calls, backed by verified comp
 ## Capabilities and Constraints
 
 - `nestjs-backend/` is the sole API; the auth layer (Argon2id, refresh rotation with reuse detection, lockout, rate limits, anti-enumeration) remains intact and must not be weakened.
-- Brand identity strings and colors come from `config/project.ts` (`project.*`) and CSS tokens in `app/globals.css`.
+- Brand identity strings and colors come from `config/project.ts` (`project.*`) and CSS tokens in `src/styles/theme.css`.
 - No invented testimonials, logos, or usage metrics may appear in copy.
 - Tokens and personal data must never be stored in `localStorage` or `sessionStorage`.
 

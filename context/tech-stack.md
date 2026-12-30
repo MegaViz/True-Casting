@@ -13,7 +13,7 @@ Versions are from `package.json` files (root, `nestjs-backend/`, `my-expo-app/`)
 | Next.js (App Router) | 16.4.6 | Web framework; `src/proxy.ts` replaces middleware |
 | React / React DOM | 19.3.1 | UI; React Compiler enabled via `babel-plugin-react-compiler` |
 | TypeScript | 6.0.3 | Strict typing |
-| Tailwind CSS (+ `@tailwindcss/postcss`) | ^4.3.1 | Styling; tokens in `src/app/globals.css` `@theme inline` |
+| Tailwind CSS (+ `@tailwindcss/postcss`) | ^4.3.1 | Styling; tokens in `src/styles/theme.css` `@theme inline` |
 | Radix UI (dialog, dropdown, label, popover, select, slot, switch, toast, tooltip) | ^1.x–2.x | Accessible primitives under `src/components/ui` |
 | class-variance-authority, clsx, tailwind-merge | ^0.7 / ^2 / 3.7 | Variant + class composition |
 | TanStack Query / Table | 5.108.4 / 8.21.3 | Server state, data tables |

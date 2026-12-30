@@ -12,8 +12,7 @@
       "!node_modules",
       "!.next",
       "!dist",
-      "!build",
-      "!src/app/globals.css"
+      "!build"
     ],
     "maxSize": 500000
   },

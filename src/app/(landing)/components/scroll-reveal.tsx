@@ -1,7 +1,7 @@
 /**
  * Scroll-reveal helpers for the marketing site (no client JS of their own:
  * MotionRoot in motion.tsx flips `data-in` when an element enters the viewport).
- * Variants and the reduced-motion fallback live in app/(landing)/landing.css.
+ * Variants and the reduced-motion fallback live in src/styles/landing.css.
  */
 import {
   Children,

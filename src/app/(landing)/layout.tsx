@@ -2,7 +2,7 @@
  * Root layout of the marketing site. No request-time APIs, so pages can be statically rendered and served from the CDN.
  */
 import "@/app/globals.css";
-import "./landing.css";
+import "@/styles/landing.css";
 import { LandingShell } from "@/app/(landing)/components/shell/landing-shell";
 import {
   fontClassNames,

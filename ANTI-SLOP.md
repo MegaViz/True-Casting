@@ -3,7 +3,7 @@
 Read before any UI, copy or error-handling change. `npm run check:slop` enforces the mechanical ones and runs inside `npm run check`.
 
 ## Visual
-- Tokens live in `DESIGN.md` and `app/globals.css` (crimson primary, spotlight amber accent, ivory/velvet neutrals). Do not add new hues. Purple, indigo and violet are banned; status colors are for status only.
+- Tokens live in `DESIGN.md` and `src/styles/theme.css` (crimson primary, spotlight amber accent, ivory/velvet neutrals). Do not add new hues. Purple, indigo and violet are banned; status colors are for status only.
 - No decorative glows, orbs, blurred blobs, glass cards or gradient text. Gradients are allowed only as a scrim so text stays legible over a photo.
 - Radius scale: 6px for data and media frames, 8px controls, 12px cards, 16px sheets and dialogs, full only for avatars and pills. No `rounded-2xl` on everything.
 - Shadows: `shadow-sm` on resting cards, `shadow-md` on popovers, `shadow-lg` on drawers. No colored or `shadow-2xl` shadows, no `drop-shadow` on text.

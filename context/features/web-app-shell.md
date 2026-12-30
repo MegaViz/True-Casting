@@ -28,7 +28,7 @@ None directly.
 Access by `accountType` and staff role/permission (enforced in layouts and by the API). Company wallet/credits UI is shown only to companies; admin sections by permission.
 
 ## Related File Paths
-- `src/proxy.ts`, `next.config.ts`, `src/app/(app)/**`, `src/app/api/**`, `src/app/globals.css`, `src/app/global-error.tsx`, `src/app/global-not-found.tsx`.
+- `src/proxy.ts`, `next.config.ts`, `src/app/(app)/**`, `src/app/api/**`, `src/app/globals.css` + `src/styles/*.css`, `src/app/global-error.tsx`, `src/app/global-not-found.tsx`.
 - `src/components/layout/` (shell), `src/components/providers/` (`root-providers.tsx`, theme, cookie consent), `src/components/shared/` (including `sign-out-confirm-dialog.tsx` over `ConfirmDialog`), `src/components/ui/` (including unified `src/components/ui/icons/` wrapper over `@animateicons/react` + `lucide-react` fallbacks), `src/components/toast/`, `src/components/realtime/`.
 - `src/lib/api/`, `src/lib/auth-context.tsx`, `src/lib/bff-api-client.ts`, `src/lib/auth/{routes,session-scope}.ts`, `src/lib/server/{backend-proxy,bff-security,config,public-api}.ts`, `src/lib/query-client.tsx`, `src/lib/root-layout.ts`, `src/lib/safe-redirect.ts`, `src/app/(app)/(admin)/admin/utils/permissions.ts`, `src/lib/shared/**`.
 - Config: `.env.example` (all `NEXT_PUBLIC_*`, `BACKEND_URL`, `BFF_SHARED_SECRET`, `ADMIN_ON_MAIN_HOST`, `TRUSTED_CLIENT_IP_HEADER`), `tsconfig.json`, `tsconfig.next.json`, `vercel.json`.

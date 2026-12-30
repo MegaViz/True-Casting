@@ -132,7 +132,7 @@ Surfaces rely primarily on `1px` warm hairline borders (`#E9E2D9` light / `#2A24
 ### Do:
 - **Do** use Bricolage Grotesque (`font-display`) for primary headings and Plus Jakarta Sans for controls and body copy.
 - **Do** ground brand showcases with real True Casting studio/creator photography from `public/images/landing/` and honest `Sample` labels.
-- **Do** read brand copy and palette constants from `config/project.ts` and CSS tokens in `app/globals.css`.
+- **Do** read brand copy and palette constants from `config/project.ts` and CSS tokens in `src/styles/theme.css`.
 
 ### Don't:
 - **Don't** use tilted 3D generic SaaS dashboard windows, fake progress bars, or placeholder `A / M / J` avatar circles.

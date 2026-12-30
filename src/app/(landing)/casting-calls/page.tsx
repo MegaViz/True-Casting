@@ -1,5 +1,5 @@
 /**
- * Casting Calls page (/casting-calls, MARKETING_BLUEPRINT §0, §3.3, §4.2, §4.3):
+ * Casting Calls page (/casting-calls):
  * Full-bleed dark hero with UI-CC-01 card, Verified company rule, Read disclosures
  * before applying, Audition tracking status line, For casting teams, Service JSON-LD, and FAQ.
  */

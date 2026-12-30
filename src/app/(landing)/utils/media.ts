@@ -1,5 +1,5 @@
 /**
- * Master image slot manifest matching docs/LANDING_REDESIGN.md §15 & docs/assets/image-log.md.
+ * Master image slot manifest for landing assets.
  * Every image lives under public/images/landing/<page>/<slug>.<ext> (plus an optional -dark variant).
  */
 

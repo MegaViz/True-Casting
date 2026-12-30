@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-20
+last_updated: 2026-12-30
 status: stable
 ---
 # Folder structure
@@ -44,6 +44,7 @@ True-Casting/
 │  ├─ types/                    Shared web types
 │  └─ proxy.ts                  Next 16 proxy: admin host routing, CSP nonce, security headers, noindex
 ├─ packages/ui-tokens/          Compact density CSS tokens (tokens.css)
+├─ packages/shared/             Source-only shared modules (india-districts, india-languages, MLS E2EE engine + subtle-shim)
 ├─ packages/validation/         Import-free field rules + form hook factory shared by web and mobile (@truecasting/validation)
 ├─ e2e/, playwright.config.ts   Playwright smoke suite (public pages, signed-out redirects, headers)
 ├─ test/, jest.setup.dom.ts     Jest helpers for the jsdom component-test project
@@ -51,7 +52,7 @@ True-Casting/
 ├─ public/                      Static assets, brand marks, images, llms.txt/ai.txt/humans.txt
 ├─ scripts/                     sync-project-config.mjs (copies src/config/project.ts into the API), check-anti-slop.mjs, bundle-budget.mjs
 ├─ nixpacks.toml, vercel.json   Web deployment configs
-├─ docs/                        Human docs: API.md, ERRORS.md, REALTIME.md, WEB.md, PROJECT_SPEC.md, adr/, plans/, runbooks/ (incl. production postgresql.conf), postman/
+├─ docs/                        Production docs: API.md, ERRORS.md, REALTIME.md, adr/, runbooks/ (incl. postgresql.conf), postman/
 ├─ figma-designs/               Figma exports (design reference)
 ├─ context/                     THIS folder: AI context system
 │
@@ -90,4 +91,3 @@ True-Casting/
 
 Notes
 - Generated/ignored: `.next/`, `node_modules/`, `nestjs-backend/dist/`, `*.tsbuildinfo`.
-- Large binaries at repo root (`True Casting.pdf`, `True_Casting_Project_Document_v1.0.pdf`) are the product documents; do not read them wholesale.

@@ -1,7 +1,7 @@
 /**
  * Talent visibility rules (pure, unit tested). A profile is visible to a
  * company only if it is VISIBLE, nobody blocked anybody, and minors are shown
- * to verified companies only (docs/BACKEND_ARCHITECTURE.md §4.6).
+ * to verified companies only.
  */
 import type {
   MediaKind,

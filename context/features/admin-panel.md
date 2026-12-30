@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-20
+last_updated: 2026-12-30
 status: stable
 ---
 ## Purpose
@@ -36,7 +36,6 @@ Permission-based, not plan-based: `common/auth/permissions.ts` maps sections to 
 ## Known Issues / Edge Cases
 
 - The open JOB filter includes `OUTBOX_PARKED` incidents with the event ID and type. Resolving an incident acknowledges it. The outbox row stays parked and its payload stays private.
-- Gap list and definitions of every figure: `docs/ADMIN_PANEL_AUDIT.md`.
 - Two-factor controls: the team page shows each person's method and lock, "Reset two-factor" (reason required, never your own, Super Admin only) and the "Require two-factor for Super Admins" switch (`PUT /admin/security-policy`; shown on and disabled when `STAFF_MFA_REQUIRED` forces it). The user detail page shows a member's method and lets a Super Admin reset it. Audit has a "Sign-in and security" tab over `/admin/auth-events` (180 days, CSV export). Settings uses `src/components/common/security-settings.tsx`; staff contact changes go through `useReauth`.
 - Activity is measured from the first day `member_activity_days` was written; earlier usage is never estimated and unmeasurable retention cells are null, not 0.
 - The Prisma pg adapter sends and reads dates as UTC wall time, so the database session must run in UTC. `system/health` raises a critical alert otherwise. Compare `Member."createdAt"` (timestamp without zone) with `${date}::timestamp`.

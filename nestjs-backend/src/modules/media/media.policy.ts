@@ -1,5 +1,5 @@
 /**
- * Per-kind media policy (docs/plans/PHASE_1_BACKEND.md §M3.3): allowed MIME
+ * Per-kind media policy: allowed MIME
  * types, size and duration limits, bucket, who may upload, who may view.
  * Pure functions; unit tested.
  */

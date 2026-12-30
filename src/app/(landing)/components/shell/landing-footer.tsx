@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 /**
- * Spotlight Marketing Footer (MARKETING_BLUEPRINT §3.1 & §5.2):
+ * Spotlight Marketing Footer:
  * - Deep velvet architectural ground (#07060B) with crisp light ink (#F7F3EF)
  * - Brand block (wordmark, tagline, Hyderabad mission, support contact, StoreBadges) + 6 link columns
  * - Copyright, cookie preferences trigger, social links (when populated), Ask AI links

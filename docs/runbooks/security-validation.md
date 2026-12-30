@@ -1,7 +1,6 @@
 # Security validation runbook
 
-Deployment checks that the repository cannot prove (NV-01 to NV-06 in
-[`../plans/SECURITY_REMEDIATION.md`](../plans/SECURITY_REMEDIATION.md)), the
+Deployment checks that the repository cannot prove (NV-01 to NV-06), the
 production data clean-up that goes with the remediation release, and the plan
 for certificate pinning (MOB-02). Run the checks against **staging with your own
 account**; the commands only read.
@@ -94,7 +93,7 @@ certificate that production actually serves. Do it as its own release:
 
 API: `npx tsc --noEmit; npm run lint; npm run test:unit; npm run test:e2e`.
 Web: `npm run type-check; npm run lint; npm test`. Mobile: `npm run typecheck;
-npm run lint; npm test` (see `AI_CONTEXT.md`).
+npm run lint; npm test` (see `context/setup.md`).
 
 ## 6. Two-factor authentication
 

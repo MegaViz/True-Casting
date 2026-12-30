@@ -4,8 +4,8 @@ import { api } from "@/lib/api/client";
 import { keys } from "@/lib/api/keys";
 import type { AppConfig, Catalog } from "@/lib/api/types";
 import { useAuth } from "@/lib/auth-context";
-import { resolveIndiaCities } from "@/lib/india-districts";
-import { resolveIndiaLanguages } from "@/lib/india-languages";
+import { resolveIndiaCities } from "@truecasting/shared/india-districts";
+import { resolveIndiaLanguages } from "@truecasting/shared/india-languages";
 
 export function useCatalog() {
   const { user } = useAuth();

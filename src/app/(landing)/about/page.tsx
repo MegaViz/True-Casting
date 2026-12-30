@@ -1,5 +1,5 @@
 /**
- * About page (/about, MARKETING_BLUEPRINT §1.1, §3.3, §4.1):
+ * About page (/about):
  * Hero over IMG-ABT-01, Mission (uses canonical §1.1 sentence), 4 principles,
  * Where we're starting (absorbs "Made in Hyderabad"), Press and partnerships card, CTA.
  */

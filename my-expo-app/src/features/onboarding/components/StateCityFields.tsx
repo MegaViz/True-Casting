@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import type { Catalog } from '@/api/types';
 import { InlineError, PickerSheet, SelectField } from '@/components/ui';
-import { resolveIndiaCities } from '@/lib/indiaDistricts';
+import { resolveIndiaCities } from '@truecasting/shared/india-districts';
 
 /** State then City / District pickers matching web `StateCityFields`: the city list narrows to the chosen state. */
 export function StateCityFields({

@@ -323,7 +323,7 @@ export const envConfig = {
   ENCRYPTION_KEYS: encryptionKeys(),
   HMAC_PEPPER: derivedSecret("HMAC_PEPPER", "hmac-pepper"),
 
-  // Integration adapters (docs/plans/PHASE_1_BACKEND.md §1.3).
+  // Integration adapters.
   OTP_PROVIDER: oneOf("OTP_PROVIDER", OTP_PROVIDERS, "console"),
   OTP_TEST_NUMBERS: (optional("OTP_TEST_NUMBERS") ?? "")
     .split(",")

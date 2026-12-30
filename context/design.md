@@ -1,10 +1,10 @@
 ---
-last_updated: 2026-12-20
+last_updated: 2026-12-30
 status: stable
 ---
 # Design system: "Spotlight"
 
-Source of truth: `DESIGN.md` (rationale), `src/styles/theme.css` (`@theme inline` color/radius/font tokens, light + dark values; imported by `src/app/globals.css` with `base`, `vendor-overrides`, `components`, `utilities`), `packages/ui-tokens/src/tokens.css` (compact density tokens), `src/config/project.ts` (`colors` for brand constants). Mobile mirrors it in `my-expo-app/src/theme/{colors,typography}.ts`. Client designs live in `figma-designs/`: **match Figma exactly, add no extra flows** (see [guardrails.md](guardrails.md)).
+Source of truth: `src/styles/theme.css` (`@theme inline` color/radius/font tokens, light + dark values; imported by `src/app/globals.css` with `base`, `vendor-overrides`, `components`, `utilities`), `packages/ui-tokens/src/tokens.css` (compact density tokens), `src/config/project.ts` (`colors` for brand constants). Mobile mirrors it in `my-expo-app/src/theme/{colors,typography}.ts`. Client designs live in `figma-designs/`: **match Figma exactly, add no extra flows** (see [guardrails.md](guardrails.md)).
 
 ## Colors
 
@@ -60,4 +60,4 @@ Same palette (`primary #D7263D`, `spotlight #F2A93B`, background `#FBF8F4`); fon
 
 ## Known inconsistencies
 
-- Many `!important` declarations remain in `src/styles/` (scrollbar, destructive-color and Radix overrides); see [plans/tailwind-centralization.md](plans/tailwind-centralization.md). `PRODUCT.md` still names Fraunces as the display serif while code uses Bricolage Grotesque.
+- Many `!important` declarations remain in `src/styles/` (scrollbar, destructive-color and Radix overrides).

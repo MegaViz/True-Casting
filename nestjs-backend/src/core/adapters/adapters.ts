@@ -1,5 +1,5 @@
 /**
- * Integration adapter contracts (docs/plans/PHASE_1_BACKEND.md §1.3).
+ * Integration adapter contracts.
  * Business code injects these tokens and never imports an adapter directly;
  * AdaptersModule picks the implementation from the environment.
  */

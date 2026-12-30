@@ -1,5 +1,5 @@
 /**
- * Direct-to-storage uploads (docs/plans/PHASE_3_MOBILE.md §5.5):
+ * Direct-to-storage uploads:
  * `POST /media/uploads` → one presigned PUT (< 8 MB) or multipart (8 MB parts,
  * 3 in parallel, 3 retries each, fresh URLs on expiry) → `complete` → wait
  * until the asset is READY. Finished parts are persisted in MMKV, so a retry

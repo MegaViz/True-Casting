@@ -1,7 +1,7 @@
 import {
   resolveIndiaLanguages,
   STATIC_INDIA_LANGUAGES,
-} from "@/lib/india-languages";
+} from "./india-languages";
 
 describe("india-languages static fallback", () => {
   it("puts Hindi, Telugu, and Tamil at the top of the static list", () => {

@@ -2,7 +2,7 @@ import { secure } from '@/auth/secure';
 
 /**
  * Access token in memory only; refresh token in the secure store
- * (docs/plans/PHASE_3_MOBILE.md §5.1).
+ * Refresh token storage in SecureStore.
  */
 const REFRESH_KEY = 'tc.refreshToken';
 

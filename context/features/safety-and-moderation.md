@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-09
+last_updated: 2026-12-30
 status: stable
 ---
 ## Purpose
@@ -35,4 +35,12 @@ Reporting/blocking is free for every signed-in member (also allowed while suspen
 
 ## Figma gap implementation
 
-Company-targeted reports route to the owner. Blocking a talent or active company member affects the whole workspace. Suspended users can open a support appeal. See [support and appeals](support-and-appeals.md).
+Company-targeted reports route to the owner. Blocking a talent or active company member affects the whole workspace.
+
+## Support and appeals
+
+Private, text-only support threads and account appeals between marketplace members and eligible platform staff (`docs/REALTIME.md`).
+- **Flow:** Staff with `users.read` + `support.manage` can start Team Broadcasting from Admin Users for active or suspended members (one `OTHER` thread keyed by recipient member UUID; excluded from the unresolved ticket quota). Ordinary tickets use generated UUIDs. Suspended members can appeal from their account notice; blocked users cannot sign in. Staff assign, resolve, reopen, or reactivate (`users.moderate`).
+- **API:** `GET /support/threads/team/summary`, `GET|POST /admin/support/threads/team/:memberId/messages`, `GET|POST /support/threads`, `GET /support/threads/:id`, `GET|POST /support/threads/:id/messages`, `POST /support/threads/:id/read`, and `/admin/support` actions.
+- **Models:** `SupportThread`, `SupportMessage`, `Notification`, `AuditLog`, `OutboxEvent`.
+- **Limits & paths:** Per-member conversation/message limits with client message ID idempotency. Paths: `nestjs-backend/src/modules/support/`, `src/components/common/support/`, `src/services/support.ts`, `src/app/(app)/(admin)/admin/support/`, `my-expo-app/src/app/support/`.

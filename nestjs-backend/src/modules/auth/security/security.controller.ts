@@ -1,6 +1,6 @@
 /**
  * Managing two-factor authentication, re-authentication and the account email
- * (context/plans/auth-security.md 4.8). Mounted on /api/auth and /api/v1/auth.
+ * Security routes. Mounted on /api/auth and /api/v1/auth.
  *
  * Every mutation is behind `@RequireReauth()` (403 REAUTH_REQUIRED, never a 401,
  * so clients do not refresh and resend, T1). Responses are `no-store`.

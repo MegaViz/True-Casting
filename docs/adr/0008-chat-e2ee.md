@@ -5,8 +5,7 @@ Status: Accepted, shipped behind the `e2eeChat` flag (off) — 29 Nov 2026
 ## Context
 Company ↔ talent chat text was server-readable (masked plaintext plus server-key originals). The
 owner asked for end-to-end encryption with a standard, vetted protocol and no custom cryptography.
-Support conversations and appeals stay server-readable. See
-`docs/plans/PHASE_REALTIME_EMAIL_E2EE_PLAN.md` §6 for the full analysis.
+Support conversations and appeals stay server-readable.
 
 ## Decision
 - **Protocol**: MLS (RFC 9420). Each device is a group member; the server is the Delivery Service.

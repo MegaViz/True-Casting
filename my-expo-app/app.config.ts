@@ -1,7 +1,7 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 /**
- * One app, three build profiles (docs/plans/PHASE_3_MOBILE.md §17).
+ * One app, three build profiles (development, preview, production).
  * APP_ENV is set per EAS build profile (eas.json); URLs can be overridden with
  * EXPO_PUBLIC_* variables (for example a LAN IP for the local API). Nothing
  * secret is bundled.

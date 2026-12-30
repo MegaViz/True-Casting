@@ -1,5 +1,5 @@
 /**
- * For Talent page (/talent, MARKETING_BLUEPRINT §0, §3.3, §4.2):
+ * For Talent page (/talent):
  * Covers zero fees, Brand Collabs vs Casting Calls links, one profile with Creator/Casting tabs,
  * phone auditions & negotiation, application status tracking, safety, 12 talent categories,
  * minor/guardian path, talent FAQ, and talent CTA.

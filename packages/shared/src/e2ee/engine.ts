@@ -1,8 +1,8 @@
 /**
  * End-to-end encryption engine for company ↔ talent chat (MLS, RFC 9420,
  * via ts-mls; docs/adr/0008-chat-e2ee.md). Platform-neutral: storage, the
- * API and the crypto provider are injected. The same file ships in
- * my-expo-app/src/e2ee/engine.ts; keep the two copies identical.
+ * API and the crypto provider are injected. Shared by web and mobile via
+ * `@truecasting/shared/e2ee/engine`.
  *
  * - One MLS device per browser profile / app install; its signature key never
  *   leaves the device. The server stores public material and orders commits.
@@ -11,9 +11,9 @@
  * - Plaintext is padded to size buckets before encryption (Q-X12).
  * Never log message text, keys, key packages or ciphertext.
  */
-import { gcm } from '@noble/ciphers/aes.js';
-import { pbkdf2Async } from '@noble/hashes/pbkdf2.js';
-import { sha256 } from '@noble/hashes/sha2.js';
+import { gcm } from "@noble/ciphers/aes.js";
+import { pbkdf2Async } from "@noble/hashes/pbkdf2.js";
+import { sha256 } from "@noble/hashes/sha2.js";
 import {
   acceptAll,
   type CiphersuiteImpl,
@@ -39,11 +39,11 @@ import {
   processMessage,
   processPrivateMessage,
   zeroOutUint8Array,
-} from 'ts-mls';
-import { defaultClientConfig } from 'ts-mls/clientConfig.js';
-import { makeKeyPackageRef } from 'ts-mls/keyPackage.js';
+} from "ts-mls";
+import { defaultClientConfig } from "ts-mls/clientConfig.js";
+import { makeKeyPackageRef } from "ts-mls/keyPackage.js";
 
-export const CIPHERSUITE = 'MLS_128_MLKEM512_CHACHA20POLY1305_SHA256_Ed25519';
+export const CIPHERSUITE = "MLS_128_MLKEM512_CHACHA20POLY1305_SHA256_Ed25519";
 const KEY_PACKAGE_TARGET = 30;
 const KEY_PACKAGE_REFILL_BELOW = 10;
 const PAD_BUCKETS = [256, 1024, 4096, 8192];
@@ -69,7 +69,7 @@ export interface ServerDevice {
 
 export interface ThreadDevices {
   threadId: string;
-  encryption: 'NONE' | 'MLS';
+  encryption: "NONE" | "MLS";
   epoch: string;
   groupId: string | null;
   canStart: boolean;
@@ -79,7 +79,7 @@ export interface ThreadDevices {
 export interface InboxItem {
   id: string;
   threadId: string;
-  kind: 'WELCOME' | 'COMMIT';
+  kind: "WELCOME" | "COMMIT";
   epoch: string;
   payload: string;
 }
@@ -87,13 +87,13 @@ export interface InboxItem {
 export interface E2eeApi {
   registerDevice(
     deviceId: string,
-    body: { platform: string; credential: string }
+    body: { platform: string; credential: string },
   ): Promise<{ id: string }>;
   uploadKeyPackages(deviceId: string, keyPackages: string[]): Promise<unknown>;
   keyPackageCount(deviceId: string): Promise<{ available: number }>;
   claim(
     threadId: string,
-    deviceIds: string[]
+    deviceIds: string[],
   ): Promise<{ items: { deviceId: string; keyPackage: string | null }[] }>;
   threadDevices(threadId: string): Promise<ThreadDevices>;
   commit(
@@ -105,9 +105,12 @@ export interface E2eeApi {
       commit?: string;
       welcome?: string;
       welcomeDeviceIds: string[];
-    }
+    },
   ): Promise<{ epoch: string }>;
-  inbox(deviceId: string, after: number): Promise<{ items: InboxItem[]; hasMore: boolean }>;
+  inbox(
+    deviceId: string,
+    after: number,
+  ): Promise<{ items: InboxItem[]; hasMore: boolean }>;
   ack(deviceId: string, upToId: number): Promise<unknown>;
   putBackup(version: number, blob: string): Promise<unknown>;
   getBackup(): Promise<{ version: number; blob: string } | null>;
@@ -115,7 +118,12 @@ export interface E2eeApi {
 }
 
 export type DecryptFailure =
-  'NO_GROUP' | 'EPOCH_MISSING' | 'BAD_MESSAGE' | 'WELCOME_FAILED' | 'COMMIT_FAILED' | 'STATE_LOST';
+  | "NO_GROUP"
+  | "EPOCH_MISSING"
+  | "BAD_MESSAGE"
+  | "WELCOME_FAILED"
+  | "COMMIT_FAILED"
+  | "STATE_LOST";
 
 export interface EncryptedMessageLike {
   id: string;
@@ -135,7 +143,7 @@ const enc = new TextEncoder();
 const dec = new TextDecoder();
 
 export function toB64(bytes: Uint8Array): string {
-  let binary = '';
+  let binary = "";
   for (let i = 0; i < bytes.length; i += 0x8000)
     binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(binary);
@@ -149,11 +157,11 @@ export function fromB64(value: string): Uint8Array {
 }
 
 const hex = (bytes: Uint8Array) =>
-  Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
 
 /** UTF-8 then zero-padded to the next size bucket; text never contains NUL. */
 export function pad(text: string): Uint8Array {
-  const raw = enc.encode(text.replace(/\0/g, ''));
+  const raw = enc.encode(text.replace(/\0/g, ""));
   const size = PAD_BUCKETS.find((b) => b >= raw.length) ?? raw.length;
   const out = new Uint8Array(size);
   out.set(raw);
@@ -166,7 +174,8 @@ export function unpad(bytes: Uint8Array): string {
   return dec.decode(bytes.subarray(0, end));
 }
 
-const identityOf = (memberId: string, deviceId: string) => `${memberId}:${deviceId}`;
+const identityOf = (memberId: string, deviceId: string) =>
+  `${memberId}:${deviceId}`;
 
 function errorCode(error: unknown): string | undefined {
   const e = error as { code?: string; error?: { code?: string } };
@@ -195,10 +204,10 @@ export class E2eeEngine {
     private readonly options: {
       store: E2eeStore;
       api: E2eeApi;
-      platform: 'WEB' | 'IOS' | 'ANDROID';
+      platform: "WEB" | "IOS" | "ANDROID";
       provider?: CryptoProvider;
       newDeviceId: () => string;
-    }
+    },
   ) {}
 
   private get store() {
@@ -229,9 +238,10 @@ export class E2eeEngine {
         // A leaf must carry the signature key the server registered for that device identity.
         validateCredential: async (
           credential: { credentialType: string; identity?: Uint8Array },
-          signaturePublicKey: Uint8Array
+          signaturePublicKey: Uint8Array,
         ) => {
-          if (credential.credentialType !== 'basic' || !credential.identity) return false;
+          if (credential.credentialType !== "basic" || !credential.identity)
+            return false;
           const known = this.directory.get(dec.decode(credential.identity));
           return known !== undefined && known === toB64(signaturePublicKey);
         },
@@ -242,7 +252,7 @@ export class E2eeEngine {
   private async suite(): Promise<CiphersuiteImpl> {
     this.cs ??= await getCiphersuiteImpl(
       getCiphersuiteFromName(CIPHERSUITE),
-      this.options.provider
+      this.options.provider,
     );
     return this.cs;
   }
@@ -262,7 +272,7 @@ export class E2eeEngine {
   start(memberId: string): Promise<void> {
     return this.lock(async () => {
       const cs = await this.suite();
-      const stored = await this.store.get('identity');
+      const stored = await this.store.get("identity");
       let identity = stored ? (JSON.parse(stored) as Identity) : undefined;
       if (identity && identity.memberId !== memberId) {
         // Another account signed in on this device: never reuse its keys.
@@ -284,20 +294,23 @@ export class E2eeEngine {
       });
       identity.serverId = registered.id;
       this.identity = identity;
-      this.directory.set(identityOf(identity.memberId, identity.deviceId), identity.publicKey);
-      await this.store.set('identity', JSON.stringify(identity));
+      this.directory.set(
+        identityOf(identity.memberId, identity.deviceId),
+        identity.publicKey,
+      );
+      await this.store.set("identity", JSON.stringify(identity));
       await this.refillUnlocked();
     });
   }
 
   private requireIdentity(): Identity {
-    if (!this.identity?.serverId) throw new Error('E2EE device not started');
+    if (!this.identity?.serverId) throw new Error("E2EE device not started");
     return this.identity;
   }
 
   private credential(identity: Identity) {
     return {
-      credentialType: 'basic' as const,
+      credentialType: "basic" as const,
       identity: enc.encode(identityOf(identity.memberId, identity.deviceId)),
     };
   }
@@ -314,7 +327,7 @@ export class E2eeEngine {
         signKey: fromB64(identity.signKey),
         publicKey: fromB64(identity.publicKey),
       },
-      cs
+      cs,
     );
   }
 
@@ -327,14 +340,14 @@ export class E2eeEngine {
         pub: toB64(
           encodeMlsMessage({
             keyPackage: pub,
-            wireformat: 'mls_key_package',
-            version: 'mls10',
-          })
+            wireformat: "mls_key_package",
+            version: "mls10",
+          }),
         ),
         init: toB64(priv.initPrivateKey),
         hpke: toB64(priv.hpkePrivateKey),
         sig: toB64(priv.signaturePrivateKey),
-      })
+      }),
     );
   }
 
@@ -355,13 +368,14 @@ export class E2eeEngine {
         toB64(
           encodeMlsMessage({
             keyPackage: kp.publicPackage,
-            wireformat: 'mls_key_package',
-            version: 'mls10',
-          })
-        )
+            wireformat: "mls_key_package",
+            version: "mls10",
+          }),
+        ),
       );
     }
-    if (batch.length) await this.api.uploadKeyPackages(identity.deviceId, batch);
+    if (batch.length)
+      await this.api.uploadKeyPackages(identity.deviceId, batch);
   }
 
   // -------------------------------------------------------------- group state
@@ -387,16 +401,19 @@ export class E2eeEngine {
   private async refreshDirectory(threadId: string): Promise<ThreadDevices> {
     const info = await this.api.threadDevices(threadId);
     for (const device of info.devices)
-      this.directory.set(identityOf(device.memberId, device.deviceId), device.credential);
+      this.directory.set(
+        identityOf(device.memberId, device.deviceId),
+        device.credential,
+      );
     return info;
   }
 
   private leaves(state: ClientState) {
     const out: { identity: string; leafIndex: number }[] = [];
     state.ratchetTree.forEach((node, nodeIndex) => {
-      if (node?.nodeType !== 'leaf') return;
+      if (node?.nodeType !== "leaf") return;
       const credential = node.leaf.credential;
-      if (credential.credentialType === 'basic')
+      if (credential.credentialType === "basic")
         out.push({
           identity: dec.decode(credential.identity),
           leafIndex: nodeIndex / 2,
@@ -409,16 +426,16 @@ export class E2eeEngine {
     if (devices.length === 0) return { proposals: [], ids: [] as string[] };
     const { items } = await this.api.claim(
       threadId,
-      devices.map((d) => d.id)
+      devices.map((d) => d.id),
     );
     const proposals: Proposal[] = [];
     const ids: string[] = [];
     for (const item of items) {
       if (!item.keyPackage) continue;
       const decoded = decodeMlsMessage(fromB64(item.keyPackage), 0)?.[0];
-      if (decoded?.wireformat !== 'mls_key_package') continue;
+      if (decoded?.wireformat !== "mls_key_package") continue;
       proposals.push({
-        proposalType: 'add',
+        proposalType: "add",
         add: { keyPackage: decoded.keyPackage },
       });
       ids.push(item.deviceId);
@@ -435,19 +452,21 @@ export class E2eeEngine {
     return this.lock(async () => {
       const identity = this.requireIdentity();
       const info = await this.refreshDirectory(threadId);
-      if (info.encryption !== 'NONE' || !info.canStart) return false;
+      if (info.encryption !== "NONE" || !info.canStart) return false;
       const cs = await this.suite();
       const others = info.devices.filter((d) => d.id !== identity.serverId);
       const { proposals, ids } = await this.claimAdds(threadId, others);
       const members = new Set(others.map((d) => d.memberId));
-      const covered = new Set(others.filter((d) => ids.includes(d.id)).map((d) => d.memberId));
+      const covered = new Set(
+        others.filter((d) => ids.includes(d.id)).map((d) => d.memberId),
+      );
       // Every other participant needs at least one reachable device.
       if ([...members].some((m) => !covered.has(m))) return false;
       const groupIdBytes = cs.rng.randomBytes(16);
       const groupId = toB64(groupIdBytes)
-        .replace(/\+/g, '-')
-        .replace(/\//g, '_')
-        .replace(/=+$/, '');
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_")
+        .replace(/=+$/, "");
       const own = await this.newKeyPackage();
       const state = await createGroup(
         groupIdBytes,
@@ -455,11 +474,11 @@ export class E2eeEngine {
         own.privatePackage,
         [],
         cs,
-        this.config()
+        this.config(),
       );
       const result = await createCommit(
         { state, cipherSuite: cs },
-        { extraProposals: proposals, ratchetTreeExtension: true }
+        { extraProposals: proposals, ratchetTreeExtension: true },
       );
       try {
         await this.api.commit(threadId, {
@@ -470,15 +489,15 @@ export class E2eeEngine {
             ? toB64(
                 encodeMlsMessage({
                   welcome: result.welcome,
-                  wireformat: 'mls_welcome',
-                  version: 'mls10',
-                })
+                  wireformat: "mls_welcome",
+                  version: "mls10",
+                }),
               )
             : undefined,
           welcomeDeviceIds: ids,
         });
       } catch (error) {
-        if (errorCode(error) === 'E2EE_EPOCH_CONFLICT') return false;
+        if (errorCode(error) === "E2EE_EPOCH_CONFLICT") return false;
         throw error;
       }
       result.consumed.forEach(zeroOutUint8Array);
@@ -496,23 +515,30 @@ export class E2eeEngine {
     return this.lock(() => this.reconcileUnlocked(threadId));
   }
 
-  private async reconcileUnlocked(threadId: string, retried = false): Promise<void> {
+  private async reconcileUnlocked(
+    threadId: string,
+    retried = false,
+  ): Promise<void> {
     const identity = this.requireIdentity();
     const state = await this.loadGroup(threadId);
     if (!state) return;
     const info = await this.refreshDirectory(threadId);
-    if (info.encryption !== 'MLS') return;
+    if (info.encryption !== "MLS") return;
     const mine = identityOf(identity.memberId, identity.deviceId);
     const inTree = this.leaves(state);
     const treeIds = new Set(inTree.map((l) => l.identity));
-    const serverIds = new Set(info.devices.map((d) => identityOf(d.memberId, d.deviceId)));
+    const serverIds = new Set(
+      info.devices.map((d) => identityOf(d.memberId, d.deviceId)),
+    );
     const toAdd = info.devices.filter(
-      (d) => d.id !== identity.serverId && !treeIds.has(identityOf(d.memberId, d.deviceId))
+      (d) =>
+        d.id !== identity.serverId &&
+        !treeIds.has(identityOf(d.memberId, d.deviceId)),
     );
     const removals: Proposal[] = inTree
       .filter((l) => l.identity !== mine && !serverIds.has(l.identity))
       .map((l) => ({
-        proposalType: 'remove',
+        proposalType: "remove",
         remove: { removed: l.leafIndex },
       }));
     if (toAdd.length === 0 && removals.length === 0) return;
@@ -522,7 +548,7 @@ export class E2eeEngine {
     if (proposals.length === 0) return;
     const result = await createCommit(
       { state, cipherSuite: cs },
-      { extraProposals: proposals, ratchetTreeExtension: true }
+      { extraProposals: proposals, ratchetTreeExtension: true },
     );
     try {
       await this.api.commit(threadId, {
@@ -533,15 +559,15 @@ export class E2eeEngine {
           ? toB64(
               encodeMlsMessage({
                 welcome: result.welcome,
-                wireformat: 'mls_welcome',
-                version: 'mls10',
-              })
+                wireformat: "mls_welcome",
+                version: "mls10",
+              }),
             )
           : undefined,
         welcomeDeviceIds: adds.ids,
       });
     } catch (error) {
-      if (errorCode(error) !== 'E2EE_EPOCH_CONFLICT' || retried) throw error;
+      if (errorCode(error) !== "E2EE_EPOCH_CONFLICT" || retried) throw error;
       // Someone else committed first: apply theirs, then try again.
       await this.syncUnlocked();
       return this.reconcileUnlocked(threadId, true);
@@ -563,10 +589,13 @@ export class E2eeEngine {
       const { items, hasMore } = await this.api.inbox(identity.deviceId, 0);
       if (items.length === 0) return;
       for (const item of items) {
-        if (item.kind === 'WELCOME') await this.applyWelcome(item);
+        if (item.kind === "WELCOME") await this.applyWelcome(item);
         else await this.applyCommit(item);
       }
-      await this.api.ack(identity.deviceId, Number(items[items.length - 1]?.id ?? 0));
+      await this.api.ack(
+        identity.deviceId,
+        Number(items[items.length - 1]?.id ?? 0),
+      );
       if (!hasMore) return;
     }
   }
@@ -578,10 +607,15 @@ export class E2eeEngine {
       await this.refreshDirectory(item.threadId);
       const cs = await this.suite();
       const decoded = decodeMlsMessage(fromB64(item.payload), 0)?.[0];
-      if (decoded?.wireformat !== 'mls_welcome') throw new Error('not a welcome');
-      const refs = new Set(decoded.welcome.secrets.map((s) => hex(s.newMember)));
-      const match = (await this.store.keys('kp:')).find((key) => refs.has(key.slice(3)));
-      if (!match) throw new Error('no matching key package');
+      if (decoded?.wireformat !== "mls_welcome")
+        throw new Error("not a welcome");
+      const refs = new Set(
+        decoded.welcome.secrets.map((s) => hex(s.newMember)),
+      );
+      const match = (await this.store.keys("kp:")).find((key) =>
+        refs.has(key.slice(3)),
+      );
+      if (!match) throw new Error("no matching key package");
       const kp = JSON.parse((await this.store.get(match)) as string) as {
         pub: string;
         init: string;
@@ -589,7 +623,8 @@ export class E2eeEngine {
         sig: string;
       };
       const pub = decodeMlsMessage(fromB64(kp.pub), 0)?.[0];
-      if (pub?.wireformat !== 'mls_key_package') throw new Error('bad key package');
+      if (pub?.wireformat !== "mls_key_package")
+        throw new Error("bad key package");
       const state = await joinGroup(
         decoded.welcome,
         pub.keyPackage,
@@ -602,12 +637,12 @@ export class E2eeEngine {
         cs,
         undefined,
         undefined,
-        this.config()
+        this.config(),
       );
       await this.saveGroup(item.threadId, state);
       await this.store.delete(match);
     } catch {
-      void this.api.telemetry('WELCOME_FAILED').catch(() => undefined);
+      void this.api.telemetry("WELCOME_FAILED").catch(() => undefined);
     }
   }
 
@@ -617,24 +652,31 @@ export class E2eeEngine {
     const target = BigInt(item.epoch);
     if (state.groupContext.epoch >= target) return; // Already applied (own commit).
     try {
-      if (state.groupContext.epoch !== target - BigInt(1)) throw new Error('gap');
+      if (state.groupContext.epoch !== target - BigInt(1))
+        throw new Error("gap");
       await this.refreshDirectory(item.threadId);
       const cs = await this.suite();
       const decoded = decodeMlsMessage(fromB64(item.payload), 0)?.[0];
       if (
-        decoded?.wireformat !== 'mls_private_message' &&
-        decoded?.wireformat !== 'mls_public_message'
+        decoded?.wireformat !== "mls_private_message" &&
+        decoded?.wireformat !== "mls_public_message"
       )
-        throw new Error('not a commit');
-      const result = await processMessage(decoded, state, emptyPskIndex, acceptAll, cs);
+        throw new Error("not a commit");
+      const result = await processMessage(
+        decoded,
+        state,
+        emptyPskIndex,
+        acceptAll,
+        cs,
+      );
       result.consumed.forEach(zeroOutUint8Array);
-      if (result.newState.groupActiveState.kind === 'removedFromGroup')
+      if (result.newState.groupActiveState.kind === "removedFromGroup")
         await this.store.delete(`group:${item.threadId}`);
       else await this.saveGroup(item.threadId, result.newState);
     } catch {
       // Unrecoverable for this group: drop it so a peer can re-add this device.
       await this.store.delete(`group:${item.threadId}`);
-      void this.api.telemetry('COMMIT_FAILED').catch(() => undefined);
+      void this.api.telemetry("COMMIT_FAILED").catch(() => undefined);
     }
   }
 
@@ -644,12 +686,12 @@ export class E2eeEngine {
   encrypt(
     threadId: string,
     text: string,
-    clientMsgId: string
+    clientMsgId: string,
   ): Promise<{ ciphertext: string; epoch: number; deviceId: string }> {
     return this.lock(async () => {
       const identity = this.requireIdentity();
       const state = await this.loadGroup(threadId);
-      if (!state) throw new Error('E2EE_NO_GROUP');
+      if (!state) throw new Error("E2EE_NO_GROUP");
       const cs = await this.suite();
       const result = await createApplicationMessage(state, pad(text), cs);
       result.consumed.forEach(zeroOutUint8Array);
@@ -660,9 +702,9 @@ export class E2eeEngine {
         ciphertext: toB64(
           encodeMlsMessage({
             privateMessage: result.privateMessage,
-            wireformat: 'mls_private_message',
-            version: 'mls10',
-          })
+            wireformat: "mls_private_message",
+            version: "mls10",
+          }),
         ),
         epoch: Number(state.groupContext.epoch),
         deviceId: identity.deviceId,
@@ -677,7 +719,7 @@ export class E2eeEngine {
 
   private async decryptUnlocked(
     message: EncryptedMessageLike,
-    retried: boolean
+    retried: boolean,
   ): Promise<string | null> {
     const cacheKey = `pt:${message.threadId}:${message.id}`;
     const cached = await this.store.get(cacheKey);
@@ -694,21 +736,30 @@ export class E2eeEngine {
     if (message.senderDeviceId === this.identity.serverId) return null;
     const state = await this.loadGroup(message.threadId);
     const needSync =
-      !state || (message.epoch != null && BigInt(message.epoch) > state.groupContext.epoch);
+      !state ||
+      (message.epoch != null &&
+        BigInt(message.epoch) > state.groupContext.epoch);
     if (needSync && !retried) {
       await this.syncUnlocked();
       return this.decryptUnlocked(message, true);
     }
     if (!state) {
-      void this.api.telemetry('NO_GROUP').catch(() => undefined);
+      void this.api.telemetry("NO_GROUP").catch(() => undefined);
       return null;
     }
     try {
       const cs = await this.suite();
       const decoded = decodeMlsMessage(fromB64(message.ciphertext), 0)?.[0];
-      if (decoded?.wireformat !== 'mls_private_message') throw new Error('not a private message');
-      const result = await processPrivateMessage(state, decoded.privateMessage, emptyPskIndex, cs);
-      if (result.kind !== 'applicationMessage') throw new Error('not an application message');
+      if (decoded?.wireformat !== "mls_private_message")
+        throw new Error("not a private message");
+      const result = await processPrivateMessage(
+        state,
+        decoded.privateMessage,
+        emptyPskIndex,
+        cs,
+      );
+      if (result.kind !== "applicationMessage")
+        throw new Error("not an application message");
       result.consumed.forEach(zeroOutUint8Array);
       await this.saveGroup(message.threadId, result.newState);
       const text = unpad(result.message);
@@ -717,9 +768,10 @@ export class E2eeEngine {
     } catch {
       void this.api
         .telemetry(
-          message.epoch != null && BigInt(message.epoch) < state.groupContext.epoch - BigInt(15)
-            ? 'EPOCH_MISSING'
-            : 'BAD_MESSAGE'
+          message.epoch != null &&
+            BigInt(message.epoch) < state.groupContext.epoch - BigInt(15)
+            ? "EPOCH_MISSING"
+            : "BAD_MESSAGE",
         )
         .catch(() => undefined);
       return null;
@@ -737,9 +789,9 @@ export class E2eeEngine {
     return this.lock(async () => {
       const entries: Record<string, string> = {};
       // Decrypted history plus own sent messages not yet matched to a server id.
-      for (const prefix of ['pt:', 'own:'])
+      for (const prefix of ["pt:", "own:"])
         for (const key of await this.store.keys(prefix))
-          entries[key] = (await this.store.get(key)) ?? '';
+          entries[key] = (await this.store.get(key)) ?? "";
       const cs = await this.suite();
       const salt = cs.rng.randomBytes(16);
       const nonce = cs.rng.randomBytes(12);
@@ -758,9 +810,9 @@ export class E2eeEngine {
               salt: toB64(salt),
               nonce: toB64(nonce),
               ct: toB64(ct),
-            })
-          )
-        )
+            }),
+          ),
+        ),
       );
     });
   }
@@ -777,14 +829,17 @@ export class E2eeEngine {
           nonce: string;
           ct: string;
         };
-        const key = await pbkdf2Async(sha256, enc.encode(passphrase), fromB64(box.salt), {
-          c: box.iter,
-          dkLen: 32,
-        });
+        const key = await pbkdf2Async(
+          sha256,
+          enc.encode(passphrase),
+          fromB64(box.salt),
+          { c: box.iter, dkLen: 32 },
+        );
         const plain = gcm(key, fromB64(box.nonce)).decrypt(fromB64(box.ct));
         const entries = JSON.parse(dec.decode(plain)) as Record<string, string>;
         for (const [k, v] of Object.entries(entries))
-          if (k.startsWith('pt:') || k.startsWith('own:')) await this.store.set(k, v);
+          if (k.startsWith("pt:") || k.startsWith("own:"))
+            await this.store.set(k, v);
         return true;
       } catch {
         return false;

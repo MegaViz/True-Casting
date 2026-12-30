@@ -14,7 +14,7 @@ import {
   type E2eeStore,
   fromB64,
   toB64,
-} from "./engine";
+} from "@truecasting/shared/e2ee/engine";
 
 const DB_NAME = "tc-e2ee";
 const STORE = "kv";

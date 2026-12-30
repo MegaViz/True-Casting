@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-09
+last_updated: 2026-12-30
 status: stable
 ---
 ## Purpose
@@ -30,8 +30,13 @@ An unverified company can draft Brand Collabs, but creating a Casting draft and 
 
 ## Figma gap implementation
 
-The profile now accepts an HTTP(S) website or a plain `@handle`, and company types come from the four-entry catalog. Company owners manage verification, GST, billing, and invitations. See [company teams](company-teams.md).
+The profile accepts an HTTP(S) website or a plain `@handle`, and company types come from the four-entry catalog. Public URLs (`/@handle`, `/c/handle`), handle editor and old-handle redirects live in [public profiles](public-profiles.md).
 
-## Public handles
+## Company teams
 
-Public profile URLs (`/@handle`, `/c/handle`), the handle editor and old-handle redirects are described in [public profiles](public-profiles.md).
+Multiple people can hold separate accounts in one company workspace with shared records and wallet (`docs/adr/0007-company-teams.md`).
+- **Flow:** Owner invites teammates by email (7-day expiry, revocable) and removes teammates from Team settings. Recipients verify a new phone and accept terms on web (`/auth/company/accept`). Active members post, review applications, shortlist, invite talent, unlock chats and chat; owners manage profile, verification, GST, billing and team. Seat-locked teammates keep support and session access.
+- **API:** `GET /company/team`, `GET /company/activity`, `POST /company/team/invites`, `DELETE /company/team/invites/:id`, `DELETE /company/team/:memberId`, `GET /auth/company-invites/:token`, `POST /auth/company-invites/accept`.
+- **Models:** `CompanyMember`, `CompanyInvite`, `Member`, `RefreshToken`, `ChatThread`, `ChatReadState`, `ApplicationEvent`, `Listing`, `AuditLog`, `OutboxEvent`.
+- **Gating & edge cases:** Pay-as-you-go includes the owner seat; active members + open invites consume plan seats under a company row lock. Downgrades seat-lock newer members first; restored seats unlock oldest first. Owner account status gates teammates. Removal keeps company threads and unlock actor history. Ownership transfer is out of scope; acceptance depends on production SMS delivery.
+- **Paths:** `nestjs-backend/src/modules/company/company-team.*`, `company-directory.service.ts`, `nestjs-backend/src/modules/auth/company-invites.controller.ts`, `src/app/(app)/(company)/company/settings/team/`, `my-expo-app/src/app/company/team.tsx`.

@@ -84,7 +84,7 @@ Versions are from `package.json` files (root, `nestjs-backend/`, `my-expo-app/`)
 | Payments | `disabled` (prod default) / `fake` (dev checkout) adapter | No real gateway yet (ADR 0006); webhook route exists |
 | KYC / social stats / captcha / push / WhatsApp | `manual` / `manual` / `noop` / `noop` / `noop` | Providers are interfaces with local adapters |
 | Web hosting | Vercel (`vercel.json`, region `bom1`) or Nixpacks (Coolify) | |
-| API hosting | Node process on a VPS (Hostinger plan in `docs/BACKEND_ARCHITECTURE.md`); worker runs in the api process by default (`RUN_WORKER_IN_API`), or as a second process | |
+| API hosting | Node process on a VPS; worker runs in the api process by default (`RUN_WORKER_IN_API`), or as a second process | |
 | CI | GitHub Actions `ci-backend.yml` (backend only) | No web or mobile CI workflow exists |
 | Observability | pino logs, Prometheus `/metrics` (token-protected in prod); no Sentry SDK yet | |
 

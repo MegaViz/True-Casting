@@ -2,7 +2,7 @@
 
 /**
  * Spotlight Marketing Kit — shared design primitives for all public pages.
- * Follows docs/LANDING_REDESIGN.md §3:
+ * Marketing surface primitives:
  * - Warm ivory (#FBF8F4) / Velvet night (#0B0910) + Premiere Red + Spotlight Gold
  * - Bricolage Grotesque display typography + Plus Jakarta Sans UI/body
  * - Sentence-case eyebrows, clean 1px hairlines, 20px cards / 24px media

@@ -1,9 +1,9 @@
 ---
-last_updated: 2026-12-07
+last_updated: 2026-12-30
 status: stable
 ---
 ## Purpose
-Public, human-readable profile URLs: talent at `/@handle`, companies at `/c/handle`. The handle is public-facing only; relations, APIs and private dashboard routes (`/company/talent/[id]`, `/admin/users/[id]`) keep the UUID. Plan and reasoning: [plans/done/public-handles.md](../plans/done/public-handles.md).
+Public, human-readable profile URLs: talent at `/@handle`, companies at `/c/handle`. The handle is public-facing only; relations, APIs and private dashboard routes (`/company/talent/[id]`, `/admin/users/[id]`) keep the UUID.
 
 ## User Flow
 - Every new talent or company profile gets a handle at creation, from the member's name (phone sign-ups with no name get `talent_<random>` / `company_<random>`).

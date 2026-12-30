@@ -1,5 +1,5 @@
 /**
- * Redis clients (docs/BACKEND_ARCHITECTURE.md §5.1):
+ * Redis clients:
  *  - cache: cache, session snapshots, rate limits, OTP state, presence
  *    (redis-cache, allkeys-lru, no persistence)
  *  - queue: BullMQ and idempotency keys (redis-queue, noeviction, AOF)

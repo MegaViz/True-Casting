@@ -1,9 +1,9 @@
 ---
-last_updated: 2026-12-20
-status: draft
+last_updated: 2026-12-30
+status: stable
 ---
 ## Purpose
-The signed-in web application: Next.js 16 surfaces for talent (`/member`), companies (`/company`) and staff (`/admin`), the auth screens, the same-origin BFF proxy to the API, the typed API/query layer, theming and the realtime client. `draft` because the route groups were just reorganized under `src/app/(app)/` and are uncommitted. All three signed-in shells share `WorkspaceShell` (`bg-sidebar` outer frame—always-dark `#111114` via `[data-app-sidebar]` and `--sidebar` tokens in `src/app/globals.css`—with `.app-panel` `#ffffff` inner canvas and hairline border, and `border-l-[3px] border-brand bg-accent-soft` / `text-accent-text` active sidebar items).
+The signed-in web application: Next.js 16 surfaces for talent (`/home`), companies (`/company`) and staff (`/admin`), the auth screens, the same-origin BFF proxy to the API, the typed API/query layer, theming and the realtime client. All three signed-in shells share `WorkspaceShell` (`bg-sidebar` outer frame—always-dark `#111114` via `[data-app-sidebar]` and `--sidebar` tokens in `src/styles/theme.css`—with `.app-panel` `#ffffff` inner canvas and hairline border, and `border-l-[3px] border-brand bg-accent-soft` / `text-accent-text` active sidebar items).
 
 ## User Flow
 - `src/proxy.ts` runs first: host routing (`admin.<domain>` serves `/admin/*`; `/admin` and `/auth/staff` on the main host 404 in production unless `ADMIN_ON_MAIN_HOST=true` or the request is on `*.vercel.app` with `NEXT_PUBLIC_ADMIN_URL` unset), per-request CSP nonce, security headers, noindex on private surfaces. The app root layout also supplies robots metadata and robots.txt lets crawlers read it.
@@ -32,11 +32,9 @@ Access by `accountType` and staff role/permission (enforced in layouts and by th
 - `src/components/layout/` (shell), `src/components/providers/` (`root-providers.tsx`, theme, cookie consent), `src/components/shared/` (including `sign-out-confirm-dialog.tsx` over `ConfirmDialog`), `src/components/ui/` (including unified `src/components/ui/icons/` wrapper over `@animateicons/react` + `lucide-react` fallbacks), `src/components/toast/`, `src/components/realtime/`.
 - `src/lib/api/`, `src/lib/auth-context.tsx`, `src/lib/bff-api-client.ts`, `src/lib/auth/{routes,session-scope}.ts`, `src/lib/server/{backend-proxy,bff-security,config,public-api}.ts`, `src/lib/query-client.tsx`, `src/lib/root-layout.ts`, `src/lib/safe-redirect.ts`, `src/app/(app)/(admin)/admin/utils/permissions.ts`, `src/lib/shared/**`.
 - Config: `.env.example` (all `NEXT_PUBLIC_*`, `BACKEND_URL`, `BFF_SHARED_SECRET`, `ADMIN_ON_MAIN_HOST`, `TRUSTED_CLIENT_IP_HEADER`), `tsconfig.json`, `tsconfig.next.json`, `vercel.json`.
-- Docs: `docs/WEB.md` (partly stale about route paths), `docs/plans/PHASE_2_WEB.md`.
 - Tests: `src/lib/**/*.test.ts` (`bff-security`, `safe-redirect`, `phone`, `permissions`, `format`, `domain`, `identity`, `api/errors`).
 
 ## Known Issues / Edge Cases
-- `docs/WEB.md` and `AI_CONTEXT.md` still list `src/app/(talent)`, `src/app/(company)`, `src/app/(admin)` at the app root; the real paths are under `src/app/(app)/`. Old paths show as deleted in `git status` until the refactor is committed.
 - Portal language switching changes the API locale only; UI strings are English until dictionaries exist.
 - No "current subscription" view; no generated OpenAPI types; no Playwright/MSW suite.
 - CSP: signed-in pages must stay dynamic so the nonce reaches scripts; new third-party origins must be added to `src/proxy.ts` env-driven lists, not hardcoded.

@@ -43,8 +43,9 @@ This repository is a monorepo. The web app lives at the root:
 | 🎬 Web app (this one) | `/` (`src/`) | you are here |
 | ⚙️ API + worker | `nestjs-backend/` | [README](./nestjs-backend/README.md) |
 | 📱 Mobile app (Expo) | `my-expo-app/` | [README](./my-expo-app/README.md) |
-| ✅ Shared validation | `packages/validation/` | [README](./packages/validation/README.md) |
-| 🎨 Shared UI tokens | `packages/ui-tokens/` | [README](./packages/ui-tokens/README.md) |
+| ✅ Shared validation | `packages/validation/` | Source-only (`@truecasting/validation`) |
+| 🔁 Shared helpers & E2EE | `packages/shared/` | Source-only (`@truecasting/shared/*`) |
+| 🎨 Shared UI tokens | `packages/ui-tokens/` | CSS custom properties (`tokens.css`) |
 
 ## ✨ Key Features
 
@@ -89,7 +90,7 @@ This repository is a monorepo. The web app lives at the root:
 │  ├─ providers/ hooks/ store/ types/
 │  ├─ config/              project.ts (brand source of truth), feature flags
 │  └─ proxy.ts             Next 16 proxy: host routing, CSP, security headers
-├─ packages/               Code shared with the mobile app (validation, ui-tokens)
+├─ packages/               Source-only shared code (validation, shared, ui-tokens)
 ├─ nestjs-backend/         API + worker (own README)
 ├─ my-expo-app/            Mobile app (own README)
 ├─ e2e/                    Playwright specs
@@ -260,7 +261,7 @@ Mobile app ──────▶ nestjs-backend directly (X-Client: mobile)
 
 - `BACKEND_URL` points the BFF at the API; `BFF_SHARED_SECRET` must match on both sides.
 - The API's `FRONTEND_URL`, `ADMIN_URL` and `CORS_ALLOWED_ORIGINS` must list this app's origins.
-- `packages/validation` gives web and mobile the same form rules; `packages/ui-tokens` holds the web's density tokens.
+- `packages/validation` gives web and mobile the same form rules; `packages/shared` shares catalog fallbacks and the MLS E2EE engine; `packages/ui-tokens` holds the web's density tokens.
 - `src/config/project.ts` is the brand source of truth; `npm run sync:project` copies it to the API.
 
 ## 📚 Docs

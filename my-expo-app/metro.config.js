@@ -6,6 +6,7 @@ const config = getDefaultConfig(__dirname);
 config.watchFolders = [
   ...(config.watchFolders ?? []),
   path.resolve(__dirname, '../packages/validation'),
+  path.resolve(__dirname, '../packages/shared'),
 ];
 // Babel helpers injected into that source must come from the app's node_modules.
 config.resolver.nodeModulesPaths = [path.resolve(__dirname, 'node_modules')];

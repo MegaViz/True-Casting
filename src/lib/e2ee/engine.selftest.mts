@@ -2,7 +2,7 @@
  * Protocol self-check for the E2EE engine against an in-memory Delivery
  * Service that applies the same rules as nestjs-backend/src/modules/e2ee
  * (one commit per epoch, one claim per key package, per-device inbox).
- *   node --experimental-transform-types lib/e2ee/engine.selftest.mts
+ *   node --experimental-transform-types src/lib/e2ee/engine.selftest.mts
  *   E2EE_PROVIDER=noble … (the pure-JS provider the mobile app uses on Hermes)
  * Covers: group start, both directions, a new teammate device, removal of a
  * device (removed device cannot read later messages), an epoch conflict and
@@ -17,7 +17,7 @@ if (process.argv[2] === "hermes") {
   });
 }
 
-import { installSubtleShim } from "./subtle-shim.ts";
+import { installSubtleShim } from "../../../packages/shared/src/e2ee/subtle-shim.ts";
 
 if (process.argv[2] === "hermes") installSubtleShim();
 
@@ -31,7 +31,7 @@ import {
   type InboxItem,
   pad,
   unpad,
-} from "./engine.ts";
+} from "../../../packages/shared/src/e2ee/engine.ts";
 
 class MemoryStore implements E2eeStore {
   data = new Map<string, string>();

@@ -1,5 +1,5 @@
 /**
- * For Companies page (/companies, MARKETING_BLUEPRINT §0, §3.3, §4.2):
+ * For Companies page (/companies):
  * Covers company types, Without vs With comparison, manual verification, 3-step posting,
  * free applicant review, talent search, masked chat & terms, live pricing teaser,
  * optional web access note, company FAQ, and company CTA.

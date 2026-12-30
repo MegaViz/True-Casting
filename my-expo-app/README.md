@@ -31,7 +31,7 @@
 
 ## 📖 About
 
-The True Casting mobile app. The role chosen at sign-up (talent or company) decides the whole inner app. It talks to the [True Casting API](../nestjs-backend/README.md) directly. Plan: [`docs/plans/PHASE_3_MOBILE.md`](../docs/plans/PHASE_3_MOBILE.md).
+The True Casting mobile app. The role chosen at sign-up (talent or company) decides the whole inner app. It talks to the [True Casting API](../nestjs-backend/README.md) directly.
 
 ## ✨ Key Features
 
@@ -91,7 +91,7 @@ my-expo-app/
 
 **Rules (enforced by ESLint):** `app → features → components/lib/core`. A feature never imports another feature; `src/app` imports features only via `@/features/<name>`; shared layers never import features or routes; `components/ui` has no data logic. Folders kebab-case, components `PascalCase.tsx`, hooks `useThing.ts`, imports via `@/…`, tests in `__tests__/` beside the code. Screens never call `fetch`; errors are handled by `error.code`. UI strings are English keys wrapped in `t()`, translated in `te.json` / `hi.json`.
 
-More: [Mobile development standards](MOBILE_STANDARDS.md).
+More: [`context/code-quality.md`](../context/code-quality.md).
 
 ## ✅ Prerequisites
 
@@ -207,7 +207,7 @@ Mobile app ──PUT────▶ Backblaze B2 presigned URLs issued by the AP
 ```
 
 - Same API and contract as the [web app](../README.md): [`docs/API.md`](../docs/API.md), [`docs/REALTIME.md`](../docs/REALTIME.md).
-- Form rules come from [`packages/validation`](../packages/validation/README.md) (mapped via `tsconfig.json`, `metro.config.js` and Jest).
+- Form rules and shared helpers come from `packages/validation` and `packages/shared` (mapped via `tsconfig.json`, `metro.config.js` and Jest).
 - The web app serves the Android/iOS app-link files for `/l/<slug>` (its `ANDROID_*` / `APPLE_*` / `IOS_*` variables).
 
 ## 📄 License

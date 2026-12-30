@@ -1,5 +1,5 @@
 /**
- * Brand Collabs page (/brand-collabs, MARKETING_BLUEPRINT §0, §3.3, §4.2, §4.3):
+ * Brand Collabs page (/brand-collabs):
  * Covers Paid/Barter/Affiliate/Reimbursement models, what's in every brief,
  * 5-step talent flow, ASCI #ad disclosure protection, verified brand post CTA, Service JSON-LD, and FAQ.
  */

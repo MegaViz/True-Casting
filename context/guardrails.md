@@ -32,7 +32,7 @@ What agents must NOT do (or must confirm first). Safe commands live in [setup.md
 | `credit_ledger`, `audit_logs`, `application_events` | Append-only by design; never add update/delete paths. |
 | `invoice_sequences` / `Invoice` numbering | Gap-free; never renumber or delete invoices (issue a credit note instead). |
 | `AGENTS.md` block between `<!-- BEGIN:nextjs-agent-rules -->` and `<!-- END:nextjs-agent-rules -->` | Written and re-added by `next dev`; keep it. |
-| `figma-designs/`, `True Casting.pdf`, `True_Casting_Project_Document_v1.0.pdf` | Source design/product documents. Read-only; the 32 MB PDF should not be read whole. |
+| `figma-designs/` | Source design reference. Read-only. |
 | `public/llms.txt`, `llms-full.txt`, `ai.txt`, `humans.txt`, marketing copy | No invented testimonials, logos or usage numbers. |
 | Existing client behavior vs Figma | Match `figma-designs/` exactly; do not add screens, options or flows Figma does not show. Keep "True Casting" (not the Figma's stray "HypeKyte"). Approved exception: company onboarding (designation, GSTIN, work-email confirmation optional). |
 

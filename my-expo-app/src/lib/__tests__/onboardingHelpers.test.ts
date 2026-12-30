@@ -1,5 +1,5 @@
-import { resolveIndiaCities } from '@/lib/indiaDistricts';
-import { resolveIndiaLanguages } from '@/lib/indiaLanguages';
+import { resolveIndiaCities } from '@truecasting/shared/india-districts';
+import { resolveIndiaLanguages } from '@truecasting/shared/india-languages';
 import { isSocialPostUrl } from '@/lib/socialLinks';
 import { websiteProblem } from '@/lib/website';
 

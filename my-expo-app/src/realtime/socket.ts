@@ -1,6 +1,6 @@
 /**
- * One Socket.io connection per signed-in app session (docs/REALTIME.md,
- * docs/plans/PHASE_3_MOBILE.md §5.4): connected in the foreground,
+ * One Socket.io connection per signed-in app session (docs/REALTIME.md):
+ * connected in the foreground,
  * disconnected 30 s after going to the background, resynced on reconnect.
  * Events update the TanStack Query cache; REST stays the source of truth.
  */

@@ -1,6 +1,6 @@
 /**
  * Community Guidelines page (/community-guidelines, §10.3):
- * Uses the upgraded LegalLayout with all 9 sections from docs/LANDING_REDESIGN.md.
+ * Uses LegalLayout with all 9 community guidelines sections.
  */
 import type { Metadata } from "next";
 import { LegalLayout } from "@/app/(landing)/components/legal-layout";

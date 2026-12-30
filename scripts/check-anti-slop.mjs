@@ -1,4 +1,4 @@
-// Fails when a UI file reintroduces a pattern listed in ANTI-SLOP.md.
+// Fails when a UI file reintroduces a banned pattern (see context/code-quality.md).
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -42,6 +42,6 @@ function scan(path) {
 
 for (const root of roots) walk(root);
 if (failures) {
-  console.error(`\n${failures} anti-slop violation(s). See ANTI-SLOP.md.`);
+  console.error(`\n${failures} anti-slop violation(s). See context/code-quality.md.`);
   process.exit(1);
 }

@@ -1,5 +1,5 @@
 /**
- * Home route metadata and composition (MARKETING_BLUEPRINT §2 & §4.2).
+ * Home route metadata and composition.
  */
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";

@@ -1,5 +1,5 @@
 /**
- * English, Telugu and Hindi (docs/plans/PHASE_3_MOBILE.md §5.6).
+ * English, Telugu and Hindi localization setup.
  *
  * Keys are the English source strings, so an untranslated string falls back
  * to English. Translators fill `te.json` / `hi.json` with

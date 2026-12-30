@@ -1,5 +1,5 @@
 /**
- * Queue and job registry (docs/BACKEND_ARCHITECTURE.md §5.3). Every job name
+ * Queue and job registry. Every job name
  * belongs to exactly one queue; producers only name the job.
  */
 import type { JobsOptions } from "bullmq";

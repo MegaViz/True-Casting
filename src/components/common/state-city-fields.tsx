@@ -4,7 +4,7 @@
 import { useMemo, useState } from "react";
 import { Field } from "@/components/common/page-parts";
 import { Combobox } from "@/components/ui/combobox";
-import { resolveIndiaCities } from "@/lib/india-districts";
+import { resolveIndiaCities } from "@truecasting/shared/india-districts";
 
 type CatalogCity = {
   id: number;

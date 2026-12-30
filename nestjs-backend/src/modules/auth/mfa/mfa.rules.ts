@@ -1,5 +1,5 @@
 /**
- * Pure 2FA rules (context/plans/auth-security.md 4.5, 4.7, 5-4.5). No I/O, so they are unit tested.
+ * Pure 2FA rules. No I/O, so they are unit tested.
  */
 import crypto from "node:crypto";
 

@@ -31,7 +31,7 @@ export const FAQ_CATEGORIES: readonly FaqCategory[] = [
 ] as const;
 
 /**
- * The 6 core Home page FAQs matching MARKETING_BLUEPRINT §2 S9 and §4.4 verbatim.
+ * The 6 core Home page FAQs.
  */
 export const homeFaqData: readonly FAQItem[] = [
   {

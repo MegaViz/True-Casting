@@ -1,6 +1,6 @@
 /**
  * Forgot password, email-code 2FA, authenticator 2FA, re-authentication and
- * their races (context/plans/auth-security.md, section 7).
+ * their races.
  */
 import crypto from "node:crypto";
 import { generateSync } from "otplib";

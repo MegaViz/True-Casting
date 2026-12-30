@@ -1,5 +1,5 @@
 /**
- * Session owner (docs/plans/PHASE_3_MOBILE.md §5.1): restores the session on
+ * Session owner: restores the session on
  * start, keeps the access token fresh (refresh 1 minute before expiry),
  * registers the device, and clears every store on sign-out.
  */

@@ -5,7 +5,6 @@
 | `True-Casting.postman_collection.json` | Every API endpoint (v2.1), one folder per module |
 | `True-Casting.postman_environment.json` | `base_url`, tokens, test credentials and path ids |
 | `openapi.json` | The OpenAPI document the collection is built from |
-| `generate-collection.mjs` | Rebuilds the two Postman files |
 
 ## Use
 
@@ -16,11 +15,10 @@
 
 Requests send `X-Client: mobile` from the collection pre-request script, so tokens come back in the body and no cookies are involved.
 
-## Regenerate after API changes
+## Regenerate OpenAPI after API changes
 
 ```bash
-cd nestjs-backend && npm run openapi:generate -- ../docs/postman/openapi.json && cd ..
-node docs/postman/generate-collection.mjs
+cd nestjs-backend && npm run openapi:generate -- ../docs/postman/openapi.json
 ```
 
 `openapi:generate` boots the app context, so it needs Redis reachable and a valid `.env` (no database queries are made).

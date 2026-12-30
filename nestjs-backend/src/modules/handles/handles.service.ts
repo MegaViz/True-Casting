@@ -1,5 +1,5 @@
 /**
- * Public profile handles (context/plans/public-handles.md): availability,
+ * Public profile handles: availability,
  * the first handle on profile creation, self-service and admin changes, and
  * resolution of current or retired handles. The only writer of
  * profile_handles and of the `handle` columns on talent/company profiles.

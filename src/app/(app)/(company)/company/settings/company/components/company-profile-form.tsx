@@ -19,7 +19,7 @@ import { OptionSelect } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { isApiError } from "@/lib/api/errors";
 import type { CompanyProfile, MediaView } from "@/lib/api/types";
-import { resolveIndiaCities } from "@/lib/india-districts";
+import { resolveIndiaCities } from "@truecasting/shared/india-districts";
 import { normalizeWebsite, websiteProblem } from "@/lib/website";
 import { useCatalog } from "@/services/catalog";
 import { useUpdateCompany } from "@/services/company";

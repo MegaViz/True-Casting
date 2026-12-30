@@ -20,7 +20,8 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@truecasting/validation": ["./packages/validation/src/index.ts"]
+      "@truecasting/validation": ["./packages/validation/src/index.ts"],
+      "@truecasting/shared/*": ["./packages/shared/src/*"]
     }
   },
   "include": [

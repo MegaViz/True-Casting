@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-20
+last_updated: 2026-12-30
 status: stable
 ---
 ## Purpose
@@ -26,7 +26,7 @@ Same as the API: talent free; company credits/verification gates surfaced via er
 - `my-expo-app/src/app/**` (expo-router thin route wrappers), `src/features/<name>/{screens,components,hooks,services,utils,index.ts}` (12 domains: `auth`, `system`, `listings`, `applications`, `chat`, `talent-profile`, `onboarding`, `settings`, `support`, `notifications`, `profiles`, `company`), `src/components/{ui,layout,common,icons.ts}` (including `ui/Motion.tsx` Reanimated primitives and `common/SignOutSheet.tsx` over `BottomSheet`), `src/api/` (client, hooks, keys, queryClient, errors, types, whatsappConsent), `src/auth/` (`session.ts`, `tokens.ts`, `secure.ts`, `device.ts`, `google.ts`), `src/i18n/{index,te.json,hi.json}`, `src/realtime/socket.ts`, `src/upload/`, `src/e2ee/`, `src/hooks/` (`useDebounced`, `useFieldErrors`), `src/store/` (`toast.ts`), `src/assets/` (`index.ts`, `images/`), `src/theme/` (`colors.ts`, `motion.ts`, `typography.ts`, `index.ts`), `src/config/env.ts`, `src/lib/` (`deepLinks`, `push`, `phone`, `storage`, `listingPresent`, `listingShare`, `profileShare`, `handleLink`, `attachments`, `talentSteps`).
 - Config: `app.config.ts` (per-profile API URL and app id: dev `in.truecasting.app.dev`, preview `…app.staging`, production `in.truecasting.app`), `eas.json`, `metro.config.js`, `babel.config.js`.
 - Tests: `src/**/__tests__/`, `jest.setup.ts`; Maestro flows `e2e/company-post-and-review.yaml`, `e2e/talent-signup-onboarding.yaml`.
-- Docs: `my-expo-app/README.md`, `docs/plans/PHASE_3_MOBILE.md`.
+- Docs: `my-expo-app/README.md`, `my-expo-app/e2e/README.md`.
 
 ## Known Issues / Edge Cases
 - Match `figma-designs/` exactly: no extra screens, option lists or flows (the language chooser, consent screen and work-email code step were removed for this reason). Use "True Casting", not the Figma's stray "HypeKyte".
@@ -59,4 +59,3 @@ Public profile URLs (`/@handle`, `/c/handle`), the handle editor and old-handle 
 - Listing revisions use per-step components and a React Hook Form draft with Zod validation. Leaving a dirty step asks for confirmation. Chat send and retry share the same client message ID through the pending queue, and company talent discovery splits cards and filters into `src/features/company/components/talent-search/`.
 - Android 15 chat and support composers (`src/features/chat/screens/ChatThreadScreen.tsx`, `src/features/support/screens/SupportThreadScreen.tsx`) use `KeyboardAvoidingView` `behavior="height"` on Android (`keyboardVerticalOffset` disabled on Android chat) so the edge-to-edge keyboard does not obscure inputs. Fixed-height tab, badge, and filter chrome (`TabBar`, `ChatList`, `TalentHomeScreen`) caps `maxFontSizeMultiplier` and wraps section headers cleanly at 200% system font scale.
 - Release builds use store updates. Android uses its current application ID for the store link. iOS uses `EXPO_PUBLIC_IOS_APP_STORE_ID` when configured and otherwise opens the web download page. The iOS config declares privacy reasons for UserDefaults, timestamps, boot time and disk space.
-- See [Mobile development standards](../../my-expo-app/MOBILE_STANDARDS.md) and the [hardening audit status](../../docs/MOBILE_AUDIT.md#implementation-status).

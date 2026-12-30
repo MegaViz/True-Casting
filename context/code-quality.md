@@ -1,12 +1,12 @@
 ---
-last_updated: 2026-12-20
+last_updated: 2026-12-30
 status: stable
 ---
 # Code quality
 
 ## Non-negotiable rules
 
-1. **Do not weaken the auth layer** (token hashing, refresh rotation + reuse detection, per-request session check, lockout, anti-enumeration). Planned auth changes (`docs/PROJECT_SPEC.md` §4) are reviewed additions.
+1. **Do not weaken the auth layer** (token hashing, refresh rotation + reuse detection, per-request session check, lockout, anti-enumeration).
 2. **Every new endpoint**: keep the default global JWT guard (no `@Public()` unless genuinely public); `@Roles(...)` for staff-only; `@AccountType(...)` for talent/company-only; a zod DTO via `ZBody/ZQuery/ZParam`; a `@RateLimit('<policy>')`; `@RequireTrustedOrigin()` on state-changing routes; `@Idempotent` on money or unlock operations. Then update [api-routes.md](api-routes.md) and `docs/API.md`.
 3. Register new Nest modules **only** in `nestjs-backend/src/app.module.ts` (worker-side processors in `processors.module.ts`).
 4. Change the schema only with `npm run db:migrate` in `nestjs-backend/` against a local DB; raw SQL goes in the migration; `prisma migrate diff` stays empty. Update [schema.md](schema.md).
@@ -46,7 +46,11 @@ status: stable
 - Mobile: ESLint + Prettier (`npm run lint` runs both).
 - Web lint scope: `src next.config.ts e2e playwright.config.ts`; API lint scope: `src`.
 
-Web frontend conventions and the checks that enforce them: [`docs/FRONTEND_STANDARDS.md`](../docs/FRONTEND_STANDARDS.md).
+## Platform-specific standards
+
+- **Web (Next.js 16 + React Compiler):** Keep `src/app/(landing)` static/ISR (no `cookies()`/`headers()`); keep `src/app/(app)` `force-dynamic` for CSP nonces. Don't add manual `useMemo`/`useCallback` for perf. Heavy dialogs/charts/libs load via `next/dynamic` or `import()`. Static assets use `next/image`; expiring signed media URLs use `<img>` with backend variants (`w720`/`w320`). Use semantic tokens (`src/styles/theme.css`), WCAG 2.1 AA (alt text, button `type`, labels, valid ARIA, `role="status"` skeletons, `aria-label` on icon buttons). Anti-slop check (`scripts/check-anti-slop.mjs`) bans `href="#"`, gradient text, `radial-gradient(`, purple/indigo/violet/fuchsia classes, `"something went wrong"`, hype buzzwords, UI emojis, and placeholder names (`lorem ipsum`, `john doe`, `acme inc`).
+- **API (NestJS 12 + Fastify 5):** Controllers own transport/Zod/metadata; services own business logic and Prisma transactions. Scope reads/writes to the member, company membership, or explicit staff permission; use conditional updates for racy transitions. Keyset pagination reads `limit + 1` rows with a tiebreaker. Keep migrations forward-only and backward-compatible during rollout (see `docs/runbooks/deploy.md`).
+- **Mobile (Expo 58):** Routes in `src/app/` stay thin wrappers; ESLint enforces `app → features → components/lib/core`. Validate session, `/me`, and app config responses at the API boundary. Keep access tokens in memory and refresh tokens in SecureStore. Open member links through `src/lib/links.ts` (HTTP/HTTPS only). Use `FlashList` for growing lists; check 200% Android font scale and Android 15 keyboard handling.
 
 ## Commits
 

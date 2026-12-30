@@ -1,5 +1,5 @@
 /**
- * Staff permissions (docs/BACKEND_ARCHITECTURE.md §4.5). Staff roles grant
+ * Staff permissions. Staff roles grant
  * admin panel *sections*; each section maps to the permissions below. Admin
  * members (Super Admin) hold every permission. A Support member without a
  * staff role keeps the original static set. The admin UI reads

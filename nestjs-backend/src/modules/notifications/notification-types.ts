@@ -1,5 +1,5 @@
 /**
- * Notification type registry (docs/BACKEND_ARCHITECTURE.md §5.4): category
+ * Notification type registry: category
  * (drives preferences), channels beyond in-app + socket, and deep links.
  * Titles/bodies are rendered from core/i18n at read time in the member's
  * locale, so a stored notification never goes stale when copy changes.

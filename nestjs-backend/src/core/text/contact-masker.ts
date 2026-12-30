@@ -1,6 +1,6 @@
 /**
  * Contact masking for chat messages and free-text fields (bios, pitches,
- * listing descriptions). docs/BACKEND_ARCHITECTURE.md §4.8.
+ * listing descriptions).
  *
  * Pipeline: Unicode NFKC → strip zero-width/format characters → detect
  * emails → links → handles/contact intents → phone numbers. Phone detection

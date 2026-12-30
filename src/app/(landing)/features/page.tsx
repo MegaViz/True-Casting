@@ -1,5 +1,5 @@
 /**
- * All Features page (/features, MARKETING_BLUEPRINT §0, §1.1, §3.3):
+ * All Features page (/features):
  * Hero, canonical AEO direct-answer block, sticky category sub-nav,
  * 9 grouped feature grids (Profiles, Opportunities, Applying, Auditions,
  * Negotiation, Chat, Safety, Company tools, Admin review), Features FAQ, CTA.

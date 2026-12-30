@@ -1,5 +1,5 @@
 ---
-last_updated: 2026-12-20
+last_updated: 2026-12-30
 status: stable
 ---
 ## Purpose
@@ -20,8 +20,7 @@ None directly (reads through the API): `CreditPack`, `Plan`, `PricingSetting` (p
 ## Related File Paths
 - Routes: `src/app/(landing)/**` (own `layout.tsx` and `error.tsx`), `src/app/{robots,sitemap,manifest}.ts`, `src/app/.well-known/**`.
 - Components: `src/components/landing/` (full-landing-page, navbar, footer, hero, home-sections, how-it-works, safety, contact-form, companies-hero, marketing-kit, motion, scroll-reveal, landing media provider, legal layout); styles in `src/app/(landing)/landing.css`, `src/components/faq/`, `src/components/seo/` (`JsonLd`, `Breadcrumbs`, `FAQSchema`, `SiteSchema`), `src/components/cookie-*.tsx`.
-- Libs: `src/lib/landing/` (media registry/scanner), `src/app/(landing)/utils/og-image.tsx`, `src/lib/shared/seo/{metadata-generator,schema-generator}.ts`, `src/lib/site-config.ts`, `src/lib/server/public-api.ts`, `src/config/{project,features}.ts`, `seed/demo/content/` (FAQ content), `public/{llms.txt,llms-full.txt,ai.txt,humans.txt,images/landing,badges,brand}`.
-- Docs: `docs/LANDING_REDESIGN.md`, `docs/MARKETING_BLUEPRINT.md`, `docs/assets/image-log.md`, `PRODUCT.md`, `DESIGN.md`.
+- Libs: `src/app/(landing)/utils/{media,og-image}.tsx`, `src/lib/seo/metadata-generator.ts`, `src/lib/site-config.ts`, `src/lib/server/public-api.ts`, `src/config/{project,features}.ts`, `public/{llms.txt,llms-full.txt,ai.txt,humans.txt,images/landing,badges,brand}`.
 
 ## Known Issues / Edge Cases
 - No invented testimonials, customer logos or usage numbers anywhere (rule). Imagery under `public/images/landing/` carries honest "Sample" labels.

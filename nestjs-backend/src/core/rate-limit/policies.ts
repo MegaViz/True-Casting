@@ -1,5 +1,5 @@
 /**
- * Rate-limit policy catalogue (docs/BACKEND_ARCHITECTURE.md §5.5).
+ * Rate-limit policy catalogue.
  *
  * `key` decides what a policy counts:
  *  - ip:           client IP (pre-auth guard)
@@ -47,7 +47,7 @@ export const RATE_LIMIT_POLICIES = {
   emailAction: policy("ipIdentifier", [{ windowMs: HOUR, limit: 5 }], true),
   tokenRedeem: policy("ip", [{ windowMs: 15 * MINUTE, limit: 10 }], true),
 
-  // Forgot password and 2FA (context/plans/auth-security.md 4.9).
+  // Forgot password and 2FA.
   passwordResetIp: policy("ip", [{ windowMs: HOUR, limit: 10 }], true),
   passwordResetEmail: policy(
     "custom",

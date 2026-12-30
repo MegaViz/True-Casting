@@ -1,0 +1,1241 @@
+/* Shared component classes that cannot be a React component or utility: skeletons, spinners, dialog motion, auth canvas, app sidebar/panel, spotlight stage, workspace loader. Each keeps its keyframes and reduced-motion fallback next to it. */
+
+/* Shared loading surface: quiet contrast, one composited shimmer, no layout motion. */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background-color: color-mix(in srgb, var(--muted) 84%, var(--background));
+  /* Space is reserved immediately; only the paint waits. Ready content never waits. */
+  animation: skeleton-appear 0s 80ms backwards;
+}
+
+@keyframes skeleton-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--foreground) 7%, transparent) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: skeleton-sweep 1.65s ease-in-out infinite;
+  animation-delay: var(--skeleton-delay, 0ms);
+}
+
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tc-surface-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tc-surface-enter {
+  animation: tc-surface-enter 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton::after {
+    animation: none;
+  }
+  .tc-surface-enter {
+    animation: none;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .skeleton {
+    outline: 1px solid var(--border);
+  }
+}
+@layer components {
+  .select-trigger-3d {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    text-shadow: none;
+    transition:
+      background-color 120ms ease-out,
+      border-color 120ms ease-out;
+  }
+  .select-trigger-3d::before {
+    content: none;
+  }
+  .select-trigger-3d {
+    background: var(--bg);
+    border-color: var(--input);
+  }
+  .select-trigger-3d:is(:focus, :focus-visible, [data-state="open"]) {
+    border-color: var(--ring);
+    box-shadow: none !important;
+    outline: none !important;
+  }
+}
+@layer components {
+  /* Badge destructive variant enforcement */
+
+  .badge[data-variant="destructive"] {
+    background-color: var(--destructive) !important;
+
+    color: var(--destructive-foreground) !important;
+
+    border-color: var(--destructive) !important;
+  }
+
+  /* Text color enforcement */
+
+  .text-destructive {
+    color: var(--destructive) !important;
+  }
+
+  /* Background color enforcement */
+
+  .bg-destructive {
+    background-color: var(--destructive) !important;
+  }
+
+  /* Border color enforcement */
+
+  .border-destructive {
+    border-color: var(--destructive) !important;
+  }
+
+  /* Badge component destructive variant */
+
+  .inline-flex.items-center.rounded-lg[class~="bg-destructive"],
+  .inline-flex.items-center.rounded-lg.bg-destructive {
+    background-color: var(--destructive) !important;
+
+    color: var(--destructive-foreground) !important;
+  }
+
+  /* Text destructive override */
+
+  [class~="text-destructive"],
+  .text-destructive {
+    color: var(--destructive) !important;
+  }
+
+  /* Background destructive override */
+
+  [class~="bg-destructive/10"],
+  .bg-destructive\/10 {
+    background-color: color-mix(
+      in srgb,
+      var(--destructive) 10%,
+      transparent
+    ) !important;
+  }
+
+  /* Border destructive override */
+
+  [class~="border-destructive/20"],
+  .border-destructive\/20 {
+    border-color: color-mix(
+      in srgb,
+      var(--destructive) 25%,
+      transparent
+    ) !important;
+  }
+}
+
+/* Improved backdrop blur */
+.backdrop-blur-sm {
+  -webkit-backdrop-filter: blur(8px);
+
+  backdrop-filter: blur(8px);
+}
+@supports (
+    (-webkit-backdrop-filter: blur(12px)) or
+    (backdrop-filter: blur(12px))
+  ) {
+  .backdrop-blur-sm {
+    -webkit-backdrop-filter: blur(12px);
+
+    backdrop-filter: blur(12px);
+  }
+}
+@supports not (
+    (-webkit-backdrop-filter: blur(12px)) or
+    (backdrop-filter: blur(12px))
+  ) {
+  .backdrop-blur-sm {
+    background-color: rgba(255, 255, 255, 0.85);
+  }
+
+  .dark .backdrop-blur-sm {
+    background-color: rgba(22, 22, 24, 0.85);
+  }
+}
+.spinner {
+  border: 3px solid rgba(0, 0, 0, 0.1);
+
+  border-radius: 50%;
+
+  border-top: 3px solid var(--brand-primary) !important;
+
+  border-right: 3px solid var(--brand-secondary) !important;
+
+  width: 1.5rem;
+
+  height: 1.5rem;
+
+  animation: spin 1s linear infinite;
+}
+
+/* Modern Skeleton Loading Animations - Professional Zinc Theme */
+
+/* Primary breathing animation with zinc colors */
+@keyframes skeleton-breathe {
+  100% {
+    opacity: 1;
+
+    background-color: var(--muted);
+  }
+
+  50% {
+    opacity: 0.6;
+
+    background-color: hsla(var(--muted), 0.8);
+  }
+}
+
+/* Gentle glow animation with brand color accents */
+@keyframes skeleton-glow {
+  0%,
+  100% {
+    opacity: 0.8;
+
+    box-shadow: 0 0 0 rgba(239, 127, 26, 0);
+
+    background-color: var(--muted);
+  }
+
+  50% {
+    opacity: 1;
+
+    box-shadow: 0 0 12px rgba(239, 127, 26, 0.1);
+
+    background-color: hsla(25, 85%, 52%, 0.05);
+  }
+}
+
+/* Enhanced shimmer animation for modern loading effect */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+/* Wave animation for flowing effect */
+@keyframes skeleton-wave {
+  0%,
+  100% {
+    transform: translateX(-100%);
+
+    opacity: 0;
+  }
+
+  50% {
+    transform: translateX(0%);
+
+    opacity: 1;
+  }
+}
+
+/* New shimmer variant for modern loading */
+.skeleton-shimmer {
+  background: var(--surface-2);
+
+  background-size: 200px 100%;
+
+  animation: skeleton-shimmer 2s infinite linear;
+
+  will-change: background-position;
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Production loading spinner used across app-level loading states. */
+.modern-spinner {
+  position: relative;
+
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  border-radius: 9999px;
+
+  background: var(--surface-2);
+
+  animation: spin 0.9s linear infinite;
+
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--foreground) 8%, transparent);
+
+  will-change: transform;
+}
+
+.modern-spinner::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 2px;
+
+  border-radius: inherit;
+
+  background: var(--spinner-surface, var(--background));
+}
+
+.modern-spinner-solid {
+  background: transparent !important;
+
+  border: 2px solid currentColor;
+
+  border-right-color: transparent;
+
+  box-shadow: none !important;
+
+  animation: spin 0.7s linear infinite;
+}
+
+.modern-spinner-solid::after {
+  display: none;
+}
+
+.dark .modern-spinner {
+  background: var(--surface-2);
+}
+
+/* Professional Zinc Skeleton Animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.8;
+
+    box-shadow: 0 0 0 rgba(228, 228, 231, 0);
+  }
+
+  50% {
+    opacity: 1;
+
+    box-shadow: 0 0 8px rgba(228, 228, 231, 0.3);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  @keyframes glow {
+    0%,
+    100% {
+      opacity: 0.8;
+
+      box-shadow: 0 0 0 rgba(39, 39, 42, 0);
+    }
+
+    50% {
+      opacity: 1;
+
+      box-shadow: 0 0 8px rgba(63, 63, 70, 0.3);
+    }
+  }
+}
+
+/* Enhanced spinner animations */
+@keyframes progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Container breathing for cards with subtle brand hints */
+.skeleton-container {
+  animation: skeleton-breathe 3.5s ease-in-out infinite;
+
+  background: var(--surface-2);
+
+  border: 1px solid hsla(var(--border), 0.8);
+
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.skeleton-container:hover {
+  border-color: hsla(25, 85%, 52%, 0.2);
+
+  box-shadow: 0 4px 12px hsla(25, 85%, 52%, 0.05);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .skeleton-container {
+    animation: none !important;
+
+    opacity: 0.75;
+
+    background: var(--muted) !important;
+
+    transform: none !important;
+  }
+
+  .skeleton-container {
+    background: var(--card) !important;
+
+    border-color: var(--border) !important;
+  }
+}
+
+/* Enhanced performance optimizations */
+.skeleton-shimmer,
+.skeleton-container {
+  /* Use GPU acceleration for better performance */
+
+  transform: translateZ(0);
+
+  backface-visibility: hidden;
+
+  perspective: 1000px;
+
+  /* Optimize for animations */
+
+  will-change: opacity, transform, background-position;
+
+  /* Ensure smooth rendering */
+
+  -webkit-font-smoothing: antialiased;
+
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Reduce layout thrashing */
+
+  contain: layout style paint;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer,
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+  }
+
+  .skeleton-container {
+    animation: none !important;
+  }
+}
+
+/* Dark mode optimizations */
+.dark .skeleton-shimmer {
+  /* Slightly more visible in dark mode */
+
+  opacity: 0.9;
+}
+@media (prefers-contrast: high) {
+  .skeleton-shimmer {
+    background: var(--muted) !important;
+
+    border: 1px solid var(--border);
+
+    opacity: 0.8;
+  }
+}
+
+/* ===== ACCORDION ANIMATIONS ===== */
+
+/* Smooth accordion animations for the task cards */
+@keyframes accordion-down {
+  from {
+    height: 0;
+
+    opacity: 0;
+  }
+
+  to {
+    height: var(--radix-accordion-content-height);
+
+    opacity: 1;
+  }
+}
+
+/* Fade animations */
+@keyframes fade-in-0 {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Custom Animations */
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+
+    transform: scale(0.95);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+
+   Orbit (CI) chat markdown rendering
+
+   Scoped, compact prose for CI answer bubbles. Inherits text color from the
+
+   surrounding surface so it stays readable in light and dark themes.
+
+   ───────────────────────────────────────────────────────────── */
+
+/* Orbit backdrop restrained, enterprise-grade.
+
+   Layer 1: a soft brand-tinted focal glow anchored at the top, so the
+
+   gradient identity reads as a quiet halo rather than a full-bleed wash.
+
+   ::before adds a fine structural dot-grid for depth; ::after grounds the
+
+   content with a gentle vignette that fades into the page background. */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  header,
+  footer,
+  main,
+  section,
+  nav,
+  aside,
+  button,
+  input,
+  textarea,
+  select,
+  .bg-card,
+  .bg-background,
+  .bg-surface,
+  .bg-surface-2,
+  .bg-muted,
+  .border,
+  .border-border,
+  .text-foreground,
+  .text-muted-foreground,
+  .text-brand {
+    transition:
+      background-color 200ms cubic-bezier(0, 0, 0.2, 1),
+      border-color 200ms cubic-bezier(0, 0, 0.2, 1),
+      color 200ms cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+/* Animated rotating conic gradient border for active Orbit AI border */
+
+/* Static Mask Wrapper */
+
+/* When the parent composer is active, fade in the border */
+
+/* Background gradient dot drifting and swirling animations */
+
+/* Unified Icon wrapper sizing, color/fill/stroke inheritance, and reduced-motion Lucide micro-transition */
+[data-tc-icon] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+[data-tc-icon] svg {
+  width: 100%;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+[data-tc-icon][class*="fill-"] svg {
+  fill: inherit;
+}
+
+[data-tc-icon][class*="stroke-"] svg {
+  stroke-width: inherit;
+}
+
+[data-tc-icon][data-custom-stroke] svg {
+  stroke-width: var(--tc-icon-stroke);
+}
+
+[data-tc-icon-kind="lucide"][data-interactive] svg {
+  transition: transform 180ms var(--ease-out, cubic-bezier(0.2, 0, 0, 1));
+}
+
+[data-tc-icon-kind="lucide"][data-interactive][data-animating="true"] svg {
+  transform: scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-tc-icon-kind="lucide"][data-interactive] svg {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Dialog & Modal Opening / Closing Animations (Tarang Reference)
+   ========================================================================== */
+
+/* Dialog & Alert Dialog Overlay Animations */
+.dialog-overlay-animated {
+  will-change: opacity;
+}
+
+[data-state="open"].dialog-overlay-animated {
+  animation: dialog-overlay-fade-in 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+}
+
+[data-state="closed"].dialog-overlay-animated {
+  animation: dialog-overlay-fade-out 0.3s cubic-bezier(0.25, 1, 0.5, 1) forwards !important;
+}
+
+@keyframes dialog-overlay-fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-overlay-fade-out {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Dialog & Alert Dialog Content Animations */
+.dialog-content-animated {
+  will-change: transform, opacity;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+@media (min-width: 640px) {
+  [data-state="open"].dialog-content-animated {
+    animation: dialog-content-scale-in 0.3s cubic-bezier(0.25, 1, 0.5, 1)
+      forwards !important;
+  }
+
+  [data-state="closed"].dialog-content-animated {
+    animation: dialog-content-scale-out 0.3s cubic-bezier(0.25, 1, 0.5, 1)
+      forwards !important;
+  }
+
+  @keyframes dialog-content-scale-in {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0) scale3d(0.96, 0.96, 1);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  @keyframes dialog-content-scale-out {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0) scale3d(0.96, 0.96, 1);
+    }
+  }
+}
+@media (max-width: 639px) {
+  [data-state="open"].dialog-content-animated {
+    animation: dialog-content-mobile-in 0.3s cubic-bezier(0.25, 1, 0.5, 1)
+      forwards !important;
+  }
+
+  [data-state="closed"].dialog-content-animated {
+    animation: dialog-content-mobile-out 0.3s cubic-bezier(0.25, 1, 0.5, 1)
+      forwards !important;
+  }
+
+  @keyframes dialog-content-mobile-in {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0) scale3d(0.98, 0.98, 1);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+  }
+
+  @keyframes dialog-content-mobile-out {
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0) scale3d(0.98, 0.98, 1);
+    }
+  }
+}
+
+/* Reduced motion accessibility support */
+
+/* Shared authentication composition */
+.auth-form-canvas {
+  background-color: var(--bg);
+  background-image: none;
+  transition: background-color 0.25s ease;
+}
+
+.auth-form-canvas-warm::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse 65% 45% at 15% 0%,
+      color-mix(in oklab, var(--spotlight) 10%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 40% at 90% 100%,
+      color-mix(in oklab, var(--accent) 6%, transparent) 0%,
+      transparent 70%
+    );
+}
+
+.dark .auth-form-canvas {
+  background-color: var(--bg);
+  background-image: none;
+}
+
+.auth-showcase {
+  color: #f7f3ef;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% -8%,
+      rgba(247, 189, 87, 0.2) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 88% 96%,
+      rgba(215, 38, 61, 0.42) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 0% 65%,
+      rgba(124, 30, 90, 0.28) 0%,
+      transparent 70%
+    ),
+    linear-gradient(180deg, #17101d 0%, #0b0910 100%);
+}
+
+.dark .auth-showcase {
+  background:
+    radial-gradient(
+      ellipse 70% 55% at 50% -8%,
+      rgba(247, 189, 87, 0.14) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 80% 60% at 88% 96%,
+      rgba(255, 92, 112, 0.28) 0%,
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 0% 65%,
+      rgba(124, 30, 90, 0.24) 0%,
+      transparent 70%
+    ),
+    linear-gradient(180deg, #130e19 0%, #07060a 100%);
+}
+
+.auth-showcase-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 3vh, 32px);
+  width: 100%;
+  height: 100%;
+  padding: clamp(28px, 3.5vw, 52px);
+}
+
+.auth-showcase-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: none;
+}
+
+.auth-showcase-footer {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (max-height: 740px) {
+  .auth-showcase-inner {
+    padding: 24px 32px;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state="open"].dialog-content-animated,
+  [data-state="closed"].dialog-content-animated,
+  [data-state="open"].dialog-overlay-animated,
+  [data-state="closed"].dialog-overlay-animated {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Glassy backdrop blur header effect (Claude Docs / Linear finish) */
+.glass-header {
+  background-color: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: none;
+  transition:
+    background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .glass-header {
+  background-color: rgba(13, 14, 17, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: none;
+}
+
+/* ── Always-dark workspace sidebar ─────────────────────────────────────────
+   Re-declaring the semantic token aliases on [data-app-sidebar] keeps the
+   sidebar black (#111114) with crisp light ink in both light and dark modes,
+   while Radix portals (dropdowns, popovers) keep the active page theme. */
+[data-app-sidebar] {
+  color-scheme: dark;
+  --bg: #111114;
+  --surface: #1b1920;
+  --surface-raised: #24222a;
+  --surface-2: #1d1b22;
+  --hover: #1d1b22;
+  --selected: #242228;
+  --border: #26232d;
+  --border-strong: #3a3644;
+  --text: #f7f3ef;
+  --text-secondary: #c8c2d0;
+  --text-muted: #9d95a6;
+  --accent: #d7263d;
+  --accent-soft: #242228;
+  --accent-text: #f7f3ef;
+  --brand: #d7263d;
+  --brand-foreground: #ffffff;
+  --destructive: #f87171;
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-muted);
+  --sidebar: var(--bg);
+  --sidebar-foreground: var(--text);
+  --sidebar-accent: var(--hover);
+  --sidebar-accent-foreground: var(--text);
+  --sidebar-border: var(--border);
+  color: var(--text);
+}
+
+/* ── Custom sidebar theme ──────────────────────────────────────────────
+   Appearance (lib/appearance) writes --sb-* on <html> when the member enables a custom
+   sidebar theme. Re-declaring the token aliases here re-resolves them against the sidebar's
+   own values, so every sidebar descendant restyles without per-component changes. */
+html[data-sidebar-theme] [data-app-sidebar] {
+  --bg: var(--sb-bg);
+  --surface: var(--sb-surface);
+  --surface-raised: var(--sb-surface-raised);
+  --surface-2: var(--sb-surface-2);
+  --popover: var(--sb-popover);
+  --input: var(--sb-input);
+  --border: var(--sb-border);
+  --text: var(--sb-text);
+  --text-secondary: var(--sb-text-secondary);
+  --text-muted: var(--sb-text-muted);
+  --selected: var(--sb-selected);
+  --sidebar: var(--sb-sidebar);
+  --sidebar-border: var(--sb-sidebar-border);
+  --link: var(--sb-link);
+  --link-hover: var(--sb-link-hover);
+  --ring: var(--sb-ring);
+  --control-on: var(--sb-control-on);
+  --control-on-ink: var(--sb-control-on-ink);
+  --selection: var(--sb-selection);
+  --selection-border: var(--sb-selection-border);
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover-foreground: var(--text);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--text-muted);
+  --sidebar-foreground: var(--text);
+  --sidebar-accent: var(--selected);
+  --sidebar-accent-foreground: var(--text);
+  --sidebar-ring: var(--ring);
+  color: var(--text);
+}
+
+html[data-sidebar-theme="dark"] [data-app-sidebar] {
+  color-scheme: dark;
+}
+
+html[data-sidebar-theme="light"] [data-app-sidebar] {
+  color-scheme: light;
+}
+
+.dark [data-slot="card"] {
+  box-shadow: none;
+}
+
+/* Linear app shell: seamless edge-to-edge workspace with layered surfaces
+   and calm hairline micro-borders across light and dark modes.
+   Scoped to .app-panel so marketing and auth keep the canvas (#010102). */
+.app-panel {
+  --bg: #ffffff;
+  --background: #ffffff;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --surface-raised: #f7f7f8;
+  --surface-2: #f0f0f2;
+  --secondary: #f0f0f2;
+  --muted: #f0f0f2;
+  --border: #e6e6e9;
+  --sidebar-border: #e6e6e9;
+}
+
+.app-panel[class] {
+  background-color: var(--bg);
+}
+
+.dark .app-panel {
+  --bg: #131418;
+  --background: #131418;
+  --surface: #181a1f;
+  --card: #181a1f;
+  --surface-raised: #1e2026;
+  --surface-2: #21232a;
+  --secondary: #21232a;
+  --muted: #21232a;
+  --surface-1: 24 26 31;
+  --surface-2-rgb: 33 35 42;
+  --surface-3: 19 20 24;
+  --border: #2a2d35;
+  --sidebar-border: #24262e;
+}
+
+.dark .app-panel[class] {
+  background-color: var(--bg);
+}
+
+/* Shared dropdown/select/popover entrance + exit. Matches the Attendance export
+   menu: fade + 10px rise + scale 0.95 -> 1. Applied through `.dropdown-pop`. */
+@keyframes dropdown-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--dropdown-pop-y, 10px)) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropdown-pop-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(var(--dropdown-pop-y, 10px)) scale(0.95);
+  }
+}
+
+.dropdown-pop[data-state="open"] {
+  animation: dropdown-pop-in 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dropdown-pop[data-state="closed"] {
+  animation: dropdown-pop-out 150ms ease-in both;
+}
+
+.dropdown-pop[data-side="top"] {
+  --dropdown-pop-y: -10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-pop[data-state="open"],
+  .dropdown-pop[data-state="closed"] {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   SPOTLIGHT BRAND BACKGROUNDS
+   Stage-light washes in Premiere Red and Spotlight Gold, plus film grain.
+   Colors come from the tokens above; dark mode deepens the glow.
+   ========================================================================== */
+.tc-stage {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--bg);
+}
+
+.tc-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 42% 60% at 50% -12%,
+      color-mix(in oklab, var(--spotlight) 30%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 38% 46% at 8% 18%,
+      color-mix(in oklab, var(--accent) 16%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 36% 44% at 94% 30%,
+      color-mix(in oklab, #e8336f 13%, transparent) 0%,
+      transparent 70%
+    ),
+    linear-gradient(180deg, transparent 60%, var(--bg) 100%);
+}
+
+/* Soft spotlight cone from the top of the stage. */
+.tc-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: -1;
+  width: min(1100px, 140vw);
+  height: 78%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: conic-gradient(
+    from 180deg at 50% 0%,
+    transparent 155deg,
+    color-mix(in oklab, var(--spotlight) 12%, transparent) 172deg,
+    color-mix(in oklab, var(--spotlight) 18%, transparent) 180deg,
+    color-mix(in oklab, var(--spotlight) 12%, transparent) 188deg,
+    transparent 205deg
+  );
+  mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  filter: blur(18px);
+}
+
+.dark .tc-stage::before {
+  background:
+    radial-gradient(
+      ellipse 42% 60% at 50% -12%,
+      color-mix(in oklab, var(--spotlight) 22%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 40% 50% at 6% 20%,
+      color-mix(in oklab, var(--accent) 24%, transparent) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 38% 46% at 96% 32%,
+      color-mix(in oklab, #b0287a 22%, transparent) 0%,
+      transparent 70%
+    ),
+    linear-gradient(180deg, transparent 60%, var(--bg) 100%);
+}
+
+/* Film grain overlay; place inside any positioned container. */
+.tc-grain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+.dark .tc-grain-layer {
+  opacity: 0.22;
+}
+
+/* ============================================================================
+   WORKSPACE SPOTLIGHT LOADER
+   Cinematic aperture + stage light sweep for full-screen workspace hand-offs.
+   Composited transforms/opacity only; degrades cleanly under reduced motion.
+   ========================================================================== */
+@keyframes tc-aperture-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tc-brackets-lock {
+  from {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tc-tally-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes tc-focus-pull {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes tc-stage-beam {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.tc-loader-orbit {
+  animation: tc-aperture-orbit 1.45s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    infinite;
+  will-change: transform;
+}
+
+.tc-loader-brackets {
+  animation: tc-brackets-lock 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tc-loader-tally {
+  animation: tc-tally-pulse 1.8s ease-in-out infinite;
+}
+
+.tc-loader-focus-pull {
+  animation: tc-focus-pull 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.tc-loader-beam {
+  animation: tc-stage-beam 1.65s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc-loader-orbit,
+  .tc-loader-brackets,
+  .tc-loader-tally,
+  .tc-loader-focus-pull,
+  .tc-loader-beam {
+    animation: none !important;
+    filter: none !important;
+    transform: none !important;
+  }
+  .tc-loader-beam {
+    opacity: 0.65;
+  }
+}

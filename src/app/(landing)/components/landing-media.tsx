@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LandingMedia: unified renderer for every IMG-* slot in docs/LANDING_REDESIGN.md.
+ * LandingMedia: unified renderer for every marketing IMG-* slot.
  * - If the user has dropped the image into public/images/landing/<page>/<slug>.<ext>,
  *   renders next/image with proper width, height, sizes, alt, and preload.
  * - For illustrations without a file on disk yet, renders built-in vector art.

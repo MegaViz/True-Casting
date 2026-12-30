@@ -1,6 +1,6 @@
 /**
- * Push notifications: built and switched off (docs/plans/PHASE_3_MOBILE.md
- * §5.10). With EXPO_PUBLIC_PUSH_ENABLED=true (after FCM/APNs credentials and
+ * Push notifications: built and switched off.
+ * With EXPO_PUBLIC_PUSH_ENABLED=true (after FCM/APNs credentials and
  * the backend push adapter exist) the app asks for permission, sends the
  * device token with `PUT /me/devices/:deviceId`, and opens the notification's
  * deep link on tap. Until then nothing here runs and no prompt is shown.

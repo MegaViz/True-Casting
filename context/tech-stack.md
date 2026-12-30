@@ -13,7 +13,7 @@ Versions are from `package.json` files (root, `nestjs-backend/`, `my-expo-app/`)
 | Next.js (App Router) | 16.4.6 | Web framework; `src/proxy.ts` replaces middleware |
 | React / React DOM | 19.3.1 | UI; React Compiler enabled via `babel-plugin-react-compiler` |
 | TypeScript | 6.0.3 | Strict typing |
-| Tailwind CSS (+ `@tailwindcss/postcss`) | ^4.3.1 | Styling; tokens in `src/app/globals.css` `@theme inline` |
+| Tailwind CSS (+ `@tailwindcss/postcss`) | ^4.3.1 | Styling; tokens in `src/styles/theme.css` `@theme inline` |
 | Radix UI (dialog, dropdown, label, popover, select, slot, switch, toast, tooltip) | ^1.x–2.x | Accessible primitives under `src/components/ui` |
 | class-variance-authority, clsx, tailwind-merge | ^0.7 / ^2 / 3.7 | Variant + class composition |
 | TanStack Query / Table | 5.108.4 / 8.21.3 | Server state, data tables |
@@ -84,7 +84,7 @@ Versions are from `package.json` files (root, `nestjs-backend/`, `my-expo-app/`)
 | Payments | `disabled` (prod default) / `fake` (dev checkout) adapter | No real gateway yet (ADR 0006); webhook route exists |
 | KYC / social stats / captcha / push / WhatsApp | `manual` / `manual` / `noop` / `noop` / `noop` | Providers are interfaces with local adapters |
 | Web hosting | Vercel (`vercel.json`, region `bom1`) or Nixpacks (Coolify) | |
-| API hosting | Node process on a VPS (Hostinger plan in `docs/BACKEND_ARCHITECTURE.md`); worker runs in the api process by default (`RUN_WORKER_IN_API`), or as a second process | |
+| API hosting | Node process on a VPS; worker runs in the api process by default (`RUN_WORKER_IN_API`), or as a second process | |
 | CI | GitHub Actions `ci-backend.yml` (backend only) | No web or mobile CI workflow exists |
 | Observability | pino logs, Prometheus `/metrics` (token-protected in prod); no Sentry SDK yet | |
 

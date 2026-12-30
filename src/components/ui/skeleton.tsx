@@ -47,7 +47,7 @@ export const Skeleton = React.forwardRef<HTMLDivElement, SkeletonProps>(
       )}
       style={
         {
-          // Read by the shimmer animation in globals.css to stagger starts.
+          // Read by the shimmer animation in src/styles/components.css to stagger starts.
           "--skeleton-delay": delay ? `${delay}ms` : undefined,
           ...style,
         } as React.CSSProperties

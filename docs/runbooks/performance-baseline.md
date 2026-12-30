@@ -1,6 +1,6 @@
 # Performance baseline and observability
 
-Companion to [PERFORMANCE_OPTIMIZATION.md](../plans/PERFORMANCE_OPTIMIZATION.md), Phase 0. Every performance change is checked against numbers taken with the tools below.
+Every performance change is checked against numbers taken with the tools below.
 
 ## 1. Database and pool (0.1)
 

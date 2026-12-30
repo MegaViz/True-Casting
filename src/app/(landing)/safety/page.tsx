@@ -1,5 +1,5 @@
 /**
- * Trust & Safety page (/safety, MARKETING_BLUEPRINT §0, §3.3, §4.2, §4.3, §4.5):
+ * Trust & Safety page (/safety):
  * Velvet hero, 5 illustrated safety rules, ID verification, disclosures,
  * Report & block timeline + UI-SAF-01, What we will never do, 6 safety tips,
  * Safety FAQ (5) with FAQPage schema, Last updated note, and direct safety team contact.

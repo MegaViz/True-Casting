@@ -8,12 +8,14 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
-      "@truecasting/validation": ["../packages/validation/src/index.ts"]
+      "@truecasting/validation": ["../packages/validation/src/index.ts"],
+      "@truecasting/shared/*": ["../packages/shared/src/*"]
     },
     "types": ["jest"]
   },
   "include": [
     "../packages/validation/src/**/*.ts",
+    "../packages/shared/src/**/*.ts",
     "**/*.ts",
     "**/*.tsx",
     ".expo/types/**/*.ts",

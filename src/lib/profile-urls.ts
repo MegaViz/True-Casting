@@ -1,6 +1,6 @@
 /**
  * Public profile URLs: talent at `/@handle`, companies at `/c/handle`
- * (context/plans/public-handles.md). The API owns the full rules; this copy
+ * Public profile URL helpers. The API owns the full rules; this copy
  * only decides whether a URL segment is worth asking the API about.
  */
 import { getRequiredSiteUrl } from "@/lib/site-config";

@@ -26,7 +26,7 @@ import {
   TextField,
   mediaUrl,
 } from '@/components/ui';
-import { resolveIndiaCities } from '@/lib/indiaDistricts';
+import { resolveIndiaCities } from '@truecasting/shared/india-districts';
 import { toast } from '@/store/toast';
 import { normalizeWebsite, websiteProblem } from '@/lib/website';
 import { colors, fonts, radius } from '@/theme';

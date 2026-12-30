@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Home S6 — How it works (MARKETING_BLUEPRINT §2 S6):
+ * Home S6 — How it works:
  * AudienceSwitch ("For talent" / "For companies") + interactive 4-step StepTimeline
  * paired with a sticky PhoneMockup that swaps screen per active step.
  */

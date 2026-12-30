@@ -1,0 +1,1024 @@
+/* Design tokens: the single source of truth. Tailwind theme (@theme inline) maps utilities to the semantic CSS variables below; light values live in :root, dark values in .dark. Density tokens (control sizes, type, radius, motion) come from packages/ui-tokens. Add a token here before using a new value anywhere. */
+
+@import "../../packages/ui-tokens/src/tokens.css";
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+
+  --color-foreground: var(--foreground);
+
+  --font-display:
+    var(--font-display), var(--font-telugu), var(--font-devanagari),
+    var(--font-sans), system-ui, sans-serif;
+
+  --font-serif:
+    var(--font-display), var(--font-telugu), var(--font-devanagari),
+    var(--font-sans), system-ui, sans-serif;
+
+  --font-sans:
+    RupeeFont, var(--font-sans), var(--font-telugu), var(--font-devanagari);
+
+  --font-mono: var(--font-geist-mono);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-sidebar-border: var(--sidebar-border);
+
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --color-sidebar-accent: var(--sidebar-accent);
+
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+  --color-sidebar-primary: var(--sidebar-primary);
+
+  --color-sidebar-foreground: var(--sidebar-foreground);
+
+  --color-sidebar: var(--sidebar);
+
+  --color-chart-5: var(--chart-5);
+
+  --color-chart-4: var(--chart-4);
+
+  --color-chart-3: var(--chart-3);
+
+  --color-chart-2: var(--chart-2);
+
+  --color-chart-1: var(--chart-1);
+
+  --color-ring: var(--ring);
+
+  --color-input: var(--input);
+
+  --color-border: var(--border);
+
+  --color-destructive: var(--destructive);
+
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-success: var(--success);
+
+  --color-success-foreground: var(--success-foreground);
+
+  --color-warning: var(--warning);
+
+  --color-warning-foreground: var(--warning-foreground);
+
+  --color-info: var(--info);
+
+  --color-info-foreground: var(--info-foreground);
+
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-accent: var(--accent);
+
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-muted: var(--muted);
+
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-secondary: var(--secondary);
+
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-primary: var(--primary);
+
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-popover: var(--popover);
+
+  --color-card-foreground: var(--card-foreground);
+
+  --color-card: var(--card);
+
+  --color-brand: var(--brand);
+
+  --color-brand-foreground: var(--brand-foreground);
+
+  --color-ink: var(--ink);
+
+  --color-paper: var(--paper);
+
+  --color-success-muted: var(--success-muted);
+
+  --color-success-border: var(--success-border);
+
+  --color-warning-muted: var(--warning-muted);
+
+  --color-warning-border: var(--warning-border);
+
+  --color-info-muted: var(--info-muted);
+
+  --color-info-border: var(--info-border);
+
+  --color-surface-1: rgb(var(--surface-1));
+
+  --color-surface-2: rgb(var(--surface-2-rgb));
+
+  --color-surface-3: rgb(var(--surface-3));
+
+  /* Semantic design tokens */
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
+  --color-ring-soft: var(--ring-soft);
+  --color-control-on: var(--control-on);
+  --color-control-on-ink: var(--control-on-ink);
+  --color-selection: var(--selection);
+  --color-selection-border: var(--selection-border);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-border-strong: var(--border-strong);
+  --color-text-disabled: var(--text-disabled);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft-ink: var(--accent-soft-ink);
+  --color-destructive-fill: var(--destructive-fill);
+  --color-danger: var(--danger);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-border: var(--danger-border);
+  --color-success-bg: var(--success-bg);
+  --color-warning-bg: var(--warning-bg);
+  --color-info-bg: var(--info-bg);
+  --color-neutral-bg: var(--neutral-bg);
+  --color-neutral-text: var(--neutral-text);
+  --color-label-default-bg: var(--label-default-bg);
+  --color-label-default-text: var(--label-default-text);
+  --color-label-gray-bg: var(--label-gray-bg);
+  --color-label-gray-text: var(--label-gray-text);
+  --color-label-brown-bg: var(--label-brown-bg);
+  --color-label-brown-text: var(--label-brown-text);
+  --color-label-orange-bg: var(--label-orange-bg);
+  --color-label-orange-text: var(--label-orange-text);
+  --color-label-yellow-bg: var(--label-yellow-bg);
+  --color-label-yellow-text: var(--label-yellow-text);
+  --color-label-green-bg: var(--label-green-bg);
+  --color-label-green-text: var(--label-green-text);
+  --color-label-blue-bg: var(--label-blue-bg);
+  --color-label-blue-text: var(--label-blue-text);
+  --color-label-purple-bg: var(--label-purple-bg);
+  --color-label-purple-text: var(--label-purple-text);
+  --color-label-pink-bg: var(--label-pink-bg);
+  --color-label-pink-text: var(--label-pink-text);
+  --color-label-red-bg: var(--label-red-bg);
+  --color-label-red-text: var(--label-red-text);
+  --shadow-xs: var(--elevation-1);
+  --shadow-sm: var(--elevation-2);
+  --shadow-md: var(--elevation-3);
+  --shadow-lg: var(--elevation-dialog);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+
+  --height-control-sm: var(--control-height-sm);
+  --height-control-md: var(--control-height-md);
+  --height-control-lg: var(--control-height-lg);
+  --radius-control: var(--control-radius);
+  --radius-card: var(--card-radius);
+  --radius-modal: var(--modal-radius);
+  --radius-sheet: var(--sheet-radius);
+  --radius-popover: var(--popover-radius);
+  --radius-tooltip: var(--tooltip-radius);
+  --text-control: var(--font-size-control);
+  --text-label: var(--font-size-label);
+  --text-helper: var(--font-size-helper);
+}
+:root {
+  color-scheme: light;
+  /* Spotlight brand: Premiere Red + Spotlight Gold on warm ivory / velvet night */
+  --spotlight: #f2a93b;
+  --spotlight-soft: #fef3df;
+  --spotlight-ink: #7a4a00;
+
+  --ink: #16121c;
+
+  --paper: #fffdfa;
+
+  --slate: #6f6878;
+
+  --brand-primary: var(--accent);
+
+  --brand-secondary: var(--surface-2);
+
+  --brand-accent: var(--accent);
+
+  --brand-accent-hover: var(--accent-hover);
+
+  /* Monochrome theme styling. */
+
+  --brand-gradient: linear-gradient(
+    120deg,
+    #d7263d 0%,
+    #ee4b3b 55%,
+    #f2a93b 100%
+  );
+
+  --brand-gradient-135: linear-gradient(
+    135deg,
+    #d7263d 0%,
+    #ee4b3b 55%,
+    #f2a93b 100%
+  );
+
+  --brand-gradient-90: linear-gradient(
+    90deg,
+    #d7263d 0%,
+    #ee4b3b 55%,
+    #f2a93b 100%
+  );
+
+  --brand-electric-gradient: linear-gradient(
+    120deg,
+    #d7263d 0%,
+    #e8336f 50%,
+    #f2a93b 100%
+  );
+
+  /* Standardized Border Radius Tokens (aligned with packages/ui-tokens/src/tokens.css) */
+  --radius: 0.75rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Modern spacing scale */
+
+  --spacing-xs: 0.25rem;
+
+  --spacing-sm: 0.5rem;
+
+  --spacing-md: 1rem;
+
+  --spacing-lg: 1.5rem;
+
+  --spacing-xl: 2rem;
+
+  --spacing-2xl: 3rem;
+
+  --spacing-3xl: 4rem;
+
+  /* ── LIGHT MODE ── */
+
+  --bg: #fbf8f4;
+
+  --surface: #ffffff;
+
+  --surface-raised: #f7f3ee;
+
+  --surface-2: #f1ece5;
+
+  --border: #e9e2d9;
+
+  --text: #16121c;
+
+  --text-secondary: #4a4351;
+
+  --text-muted: #6f6878;
+
+  --accent: #d7263d;
+
+  --accent-soft: #fdecee;
+
+  --accent-foreground: var(--accent-ink);
+
+  --accent-ink: #ffffff;
+
+  --accent-text: #b81b31;
+
+  --ring: #d7263d;
+
+  --background: var(--bg);
+
+  --foreground: var(--text);
+
+  --card: var(--surface);
+
+  --card-foreground: var(--text);
+
+  --popover: #ffffff;
+
+  --popover-foreground: var(--text);
+
+  --primary: var(--accent);
+
+  --primary-foreground: var(--accent-ink);
+
+  --secondary: var(--surface-2);
+
+  --secondary-foreground: var(--text);
+
+  --muted: var(--surface-2);
+
+  --muted-foreground: var(--text-muted);
+
+  /* Semantic Colors */
+
+  --destructive: #dc2626;
+
+  --destructive-foreground: #ffffff;
+
+  --success: #15803d;
+
+  --success-foreground: #ffffff;
+
+  --success-muted: var(--success-bg);
+
+  --success-border: #4ade80;
+
+  --warning: #b45309;
+
+  --warning-foreground: var(--text);
+
+  --warning-muted: var(--warning-bg);
+
+  --warning-border: #fbbf24;
+
+  --info: #2563eb;
+
+  --info-foreground: #ffffff;
+
+  --info-muted: var(--info-bg);
+
+  --info-border: #60a5fa;
+
+  /* Monochrome theme styling. */
+
+  --brand: var(--accent);
+
+  --brand-foreground: var(--accent-ink);
+
+  /* Border & Input */
+
+  --input: #ddd4c8;
+
+  /* Sidebar */
+
+  --sidebar: #111114;
+
+  --sidebar-foreground: #f7f3ef;
+
+  --sidebar-primary: var(--accent);
+
+  --sidebar-primary-foreground: var(--accent-ink);
+
+  --sidebar-accent: #1d1b22;
+
+  --sidebar-accent-foreground: #f7f3ef;
+
+  --sidebar-border: #26232d;
+
+  --sidebar-ring: var(--ring);
+
+  /* Charts: brand series first, then ink, then status hues */
+
+  --chart-1: #d7263d;
+
+  --chart-2: #f2a93b;
+
+  --chart-3: #16121c;
+
+  --chart-4: #0f9d8a;
+
+  --chart-5: #7c4dff;
+
+  /* Category Tones Light Theme */
+  --category-task-1-start: #4d7c0f;
+  --category-task-1-stop: #a3e635;
+  --category-task-2-start: #3f6212;
+  --category-task-2-stop: #84cc16;
+  --category-task-3-start: #365314;
+  --category-task-3-stop: #65a30d;
+  --category-task-4-start: #1a2e05;
+  --category-task-4-stop: #4d7c0f;
+  --category-task-5-start: #65a30d;
+  --category-task-5-stop: #d4ff3a;
+
+  --category-sprint-1-start: #0b0f14;
+  --category-sprint-1-stop: #5b6472;
+  --category-sprint-2-start: #1e293b;
+  --category-sprint-2-stop: #64748b;
+  --category-sprint-3-start: #334155;
+  --category-sprint-3-stop: #94a3b8;
+  --category-sprint-4-start: #1a212b;
+  --category-sprint-4-stop: #475569;
+  --category-sprint-5-start: #3f4a3a;
+  --category-sprint-5-stop: #4d7c0f;
+
+  --category-attendance-1-start: #2e7d32;
+  --category-attendance-1-stop: #81c784;
+  --category-attendance-2-start: #00897b;
+  --category-attendance-2-stop: #4db6ac;
+  --category-attendance-3-start: #00c853;
+  --category-attendance-3-stop: #b9f6ca;
+  --category-attendance-4-start: #1b5e20;
+  --category-attendance-4-stop: #4caf50;
+  --category-attendance-5-start: #004d40;
+  --category-attendance-5-stop: #00796b;
+
+  --category-leave-1-start: #e65100;
+  --category-leave-1-stop: #ffb74d;
+  --category-leave-2-start: #f57c00;
+  --category-leave-2-stop: #ffcc80;
+  --category-leave-3-start: #ff8f00;
+  --category-leave-3-stop: #ffe082;
+  --category-leave-4-start: #ff6f00;
+  --category-leave-4-stop: #ffb300;
+  --category-leave-5-start: #e5a93c;
+  --category-leave-5-stop: #f3d382;
+
+  --category-workload-1-start: #0288d1;
+  --category-workload-1-stop: #4fc3f7;
+  --category-workload-2-start: #1565c0;
+  --category-workload-2-stop: #64b5f6;
+  --category-workload-3-start: #00bcd4;
+  --category-workload-3-stop: #80deea;
+  --category-workload-4-start: #0d47a1;
+  --category-workload-4-stop: #1e88e5;
+  --category-workload-5-start: #00838f;
+  --category-workload-5-stop: #00acc1;
+
+  --category-team-1-start: #3f51b5;
+  --category-team-1-stop: #7986cb;
+  --category-team-2-start: #303f9f;
+  --category-team-2-stop: #5c6bc0;
+  --category-team-3-start: #1a237e;
+  --category-team-3-stop: #3f51b5;
+  --category-team-4-start: #5c6bc0;
+  --category-team-4-stop: #9fa8da;
+  --category-team-5-start: #3d5afe;
+  --category-team-5-stop: #8c9eff;
+
+  --category-project-1-start: #00838f;
+  --category-project-1-stop: #4dd0e1;
+  --category-project-2-start: #006064;
+  --category-project-2-stop: #00acc1;
+  --category-project-3-start: #00bcd4;
+  --category-project-3-stop: #80deea;
+  --category-project-4-start: #006064;
+  --category-project-4-stop: #00838f;
+  --category-project-5-start: #26c6da;
+  --category-project-5-stop: #80deea;
+
+  --category-success-1-start: #10b981;
+  --category-success-1-stop: #34d399;
+  --category-success-2-start: #059669;
+  --category-success-2-stop: #10b981;
+  --category-success-3-start: #047857;
+  --category-success-3-stop: #059669;
+  --category-success-4-start: #065f46;
+  --category-success-4-stop: #047857;
+  --category-success-5-start: #0f766e;
+  --category-success-5-stop: #14b8a6;
+
+  --category-speed-1-start: #3b82f6;
+  --category-speed-1-stop: #60a5fa;
+  --category-speed-2-start: #2563eb;
+  --category-speed-2-stop: #3b82f6;
+  --category-speed-3-start: #1d4ed8;
+  --category-speed-3-stop: #2563eb;
+  --category-speed-4-start: #1e40af;
+  --category-speed-4-stop: #1d4ed8;
+  --category-speed-5-start: #0284c7;
+  --category-speed-5-stop: #38bdf8;
+
+  --category-risk-1-start: #ef4444;
+  --category-risk-1-stop: #f87171;
+  --category-risk-2-start: #dc2626;
+  --category-risk-2-stop: #ef4444;
+  --category-risk-3-start: #b91c1c;
+  --category-risk-3-stop: #dc2626;
+  --category-risk-4-start: #991b1b;
+  --category-risk-4-stop: #b91c1c;
+  --category-risk-5-start: #f43f5e;
+  --category-risk-5-stop: #fb7185;
+
+  --category-default-1-start: #455a64;
+  --category-default-1-stop: #90a4ae;
+  --category-default-2-start: #37474f;
+  --category-default-2-stop: #78909c;
+  --category-default-3-start: #263238;
+  --category-default-3-stop: #546e7a;
+  --category-default-4-start: #607d8b;
+  --category-default-4-stop: #b0bec5;
+  --category-default-5-start: #78909c;
+  --category-default-5-stop: #cfd8dc;
+
+  /* Glass Effects */
+
+  --glass-bg: rgba(255, 253, 250, 0.72);
+
+  --glass-border: rgba(22, 18, 28, 0.07);
+
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+
+  --glass-blur: 16px;
+
+  /* --- Primary Segmented Control / Tabs Custom Default Stylings --- */
+
+  --tabs-list-bg-default: color-mix(in srgb, var(--text) 3.5%, transparent);
+
+  --tabs-list-border-default: color-mix(in srgb, var(--text) 6%, transparent);
+
+  --tabs-active-bg-default: var(--surface);
+
+  --tabs-active-text-default: var(--text);
+
+  --tabs-muted-text-default: var(--text-muted);
+
+  --tabs-hover-bg-default: color-mix(in srgb, var(--text) 4%, transparent);
+
+  --tabs-hover-text-default: var(--text);
+
+  --tabs-active-border-default: color-mix(in srgb, var(--text) 8%, transparent);
+
+  --tabs-active-shadow-default: 0 1px 2px rgba(22, 18, 28, 0.06);
+  --border-strong: #d9cfc2;
+  --text-disabled: #aaa2ae;
+  --hover: rgba(22, 18, 28, 0.045);
+  --selected: rgba(22, 18, 28, 0.07);
+  --accent-hover: #b81b31;
+  --accent-soft-ink: #9f1428;
+  --link: #b81b31;
+  --link-hover: #8f1426;
+  --ring-soft: transparent;
+  --control-on: #d7263d;
+  --control-on-ink: #ffffff;
+  --selection: rgba(215, 38, 61, 0.08);
+  --selection-border: rgba(215, 38, 61, 0.4);
+  --success-bg: #dcfce7;
+  --warning-bg: #fef3c7;
+  --danger: #dc2626;
+  --destructive-fill: #dc2626;
+  --danger-bg: #fee2e2;
+  --danger-border: #f87171;
+  --info-bg: #dbeafe;
+  --neutral-bg: #f2ede6;
+  --neutral-text: #4a4351;
+  --surface-1: 255 255 255;
+  --surface-2-rgb: 241 236 229;
+  --surface-3: 251 248 244;
+  --focus-ring: 215 38 61;
+  --elevation-1: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --elevation-2: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.04);
+  --elevation-3: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.08);
+  --elevation-dialog:
+    0 0 0 1px rgba(0, 0, 0, 0.06), 0 16px 48px rgba(0, 0, 0, 0.12);
+  --label-default-bg: #f1f1ef;
+  --label-default-text: #37352f;
+  --label-gray-bg: #e9e9e7;
+  --label-gray-text: #4d4d4d;
+  --label-brown-bg: #f4eeee;
+  --label-brown-text: #6b4f3a;
+  --label-orange-bg: #fbecdd;
+  --label-orange-text: #9a4a0b;
+  --label-yellow-bg: #fbf3db;
+  --label-yellow-text: #7a5b00;
+  --label-green-bg: #edf3ec;
+  --label-green-text: #2b6b3f;
+  --label-blue-bg: #e7f0fb;
+  --label-blue-text: #1e4f99;
+  --label-purple-bg: #f3eefb;
+  --label-purple-text: #5b3a99;
+  --label-pink-bg: #faeef4;
+  --label-pink-text: #99335f;
+  --label-red-bg: #fdebec;
+  --label-red-text: #9f2f2d;
+  /* Motion tokens */
+  /* Animation Timing Tokens */
+
+  --duration-instant: 75ms;
+
+  --duration-fast: 150ms;
+
+  --duration-normal: 200ms;
+
+  --duration-base: 200ms;
+
+  /* alias of --duration-normal */
+
+  --duration-slow: 300ms;
+
+  --duration-slower: 400ms;
+
+  --duration-slowest: 500ms;
+
+  /* Easing Tokens - Spring-like and smooth */
+
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --ease-snappy: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* App surfaces (auth + signed-in pages) use the product radius scale; the public
+   marketing pages keep Tailwind's defaults. proxy.ts sets data-surface on <html>. */
+html[data-surface="app"] {
+  --radius-none: 0px;
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-2xl: var(--radius-xl);
+  --radius-3xl: var(--radius-xl);
+}
+
+.dark {
+  color-scheme: dark;
+  /* ── DARK MODE ── */
+  --spotlight: #f7bd57;
+  --spotlight-soft: #2e2210;
+  --spotlight-ink: #fcd99a;
+
+  /* Monochrome theme styling. */
+
+  --brand-gradient: linear-gradient(
+    120deg,
+    #ff5c70 0%,
+    #ff7a4d 55%,
+    #f7bd57 100%
+  );
+
+  --brand-gradient-135: linear-gradient(
+    135deg,
+    #ff5c70 0%,
+    #ff7a4d 55%,
+    #f7bd57 100%
+  );
+
+  --brand-gradient-90: linear-gradient(
+    90deg,
+    #ff5c70 0%,
+    #ff7a4d 55%,
+    #f7bd57 100%
+  );
+
+  --brand-electric-gradient: linear-gradient(
+    120deg,
+    #ff5c70 0%,
+    #ff4f93 50%,
+    #f7bd57 100%
+  );
+
+  --bg: #0b0910;
+
+  --surface: #14111a;
+
+  --surface-raised: #1a1621;
+
+  --surface-2: #201b28;
+
+  --border: #2a2433;
+
+  --text: #f7f3ef;
+
+  --text-secondary: #d0c8d4;
+
+  --text-muted: #9d95a6;
+
+  --accent: #ff5c70;
+
+  --accent-soft: #2f1219;
+
+  --accent-foreground: var(--accent-ink);
+
+  --accent-ink: #1a0509;
+
+  --accent-text: #ff8494;
+
+  --ring: #ff5c70;
+
+  --background: var(--bg);
+
+  --foreground: var(--text);
+
+  --card: var(--surface);
+
+  --card-foreground: var(--text);
+
+  --popover: #1c1824;
+
+  --popover-foreground: var(--text);
+
+  --primary: var(--accent);
+
+  --primary-foreground: var(--accent-ink);
+
+  --secondary: var(--surface-2);
+
+  --secondary-foreground: var(--text);
+
+  --muted: var(--surface-2);
+
+  --muted-foreground: var(--text-muted);
+
+  --destructive: #f87171;
+
+  --destructive-foreground: #f2f3f5;
+
+  --success: #4ade80;
+
+  --success-foreground: #090a0c;
+
+  --success-muted: var(--success-bg);
+
+  --success-border: #238653;
+
+  --warning: #fbbf24;
+
+  --warning-foreground: #090a0c;
+
+  --warning-muted: var(--warning-bg);
+
+  --warning-border: #b67b19;
+
+  --info: #60a5fa;
+
+  --info-foreground: #090a0c;
+
+  --info-muted: var(--info-bg);
+
+  --info-border: #3b82f6;
+
+  --brand: var(--accent);
+
+  --brand-foreground: var(--accent-ink);
+
+  --input: rgba(255, 255, 255, 0.12);
+
+  /* Sidebar Dark */
+
+  --sidebar: #07060a;
+
+  --sidebar-foreground: var(--text);
+
+  --sidebar-primary: var(--accent);
+
+  --sidebar-primary-foreground: var(--accent-ink);
+
+  --sidebar-accent: #1d1b22;
+
+  --sidebar-accent-foreground: var(--text);
+
+  --sidebar-border: #26232d;
+
+  --sidebar-ring: var(--ring);
+
+  /* Charts Dark palette */
+
+  --chart-1: #ff5c70;
+
+  --chart-2: #f7bd57;
+
+  --chart-3: #f7f3ef;
+
+  --chart-4: #2dd4bf;
+
+  --chart-5: #a78bfa;
+
+  /* Category Tones Dark Theme */
+  --category-task-1-start: #d4ff3a;
+  --category-task-1-stop: #f7f6f1;
+  --category-task-2-start: #a3e635;
+  --category-task-2-stop: #ecfccb;
+  --category-task-3-start: #84cc16;
+  --category-task-3-stop: #d9f99d;
+  --category-task-4-start: #65a30d;
+  --category-task-4-stop: #bef264;
+  --category-task-5-start: #4d7c0f;
+  --category-task-5-stop: #a3e635;
+
+  --category-sprint-1-start: #f4f6f1;
+  --category-sprint-1-stop: #e7e5e4;
+  --category-sprint-2-start: #a3abb8;
+  --category-sprint-2-stop: #e2e8f0;
+  --category-sprint-3-start: #94a3b8;
+  --category-sprint-3-stop: #cbd5e1;
+  --category-sprint-4-start: #64748b;
+  --category-sprint-4-stop: #94a3b8;
+  --category-sprint-5-start: #d4ff3a;
+  --category-sprint-5-stop: #ecfccb;
+
+  --category-attendance-1-start: #81c784;
+  --category-attendance-1-stop: #e8f5e9;
+  --category-attendance-2-start: #4db6ac;
+  --category-attendance-2-stop: #e0f2f1;
+  --category-attendance-3-start: #69f0ae;
+  --category-attendance-3-stop: #b9f6ca;
+  --category-attendance-4-start: #a7f3d0;
+  --category-attendance-4-stop: #d1fae5;
+  --category-attendance-5-start: #34d399;
+  --category-attendance-5-stop: #6ee7b7;
+
+  --category-leave-1-start: #ffb74d;
+  --category-leave-1-stop: #fff3e0;
+  --category-leave-2-start: #ffb300;
+  --category-leave-2-stop: #ffe082;
+  --category-leave-3-start: #fbbf24;
+  --category-leave-3-stop: #fde68a;
+  --category-leave-4-start: #f59e0b;
+  --category-leave-4-stop: #fef3c7;
+  --category-leave-5-start: #f57c00;
+  --category-leave-5-stop: #ffcc80;
+
+  --category-workload-1-start: #64b5f6;
+  --category-workload-1-stop: #e3f2fd;
+  --category-workload-2-start: #4fc3f7;
+  --category-workload-2-stop: #e0f7fa;
+  --category-workload-3-start: #80deea;
+  --category-workload-3-stop: #e0f7fa;
+  --category-workload-4-start: #90caf9;
+  --category-workload-4-stop: #bbdefb;
+  --category-workload-5-start: #38bdf8;
+  --category-workload-5-stop: #7dd3fc;
+
+  --category-team-1-start: #7986cb;
+  --category-team-1-stop: #e8eaf6;
+  --category-team-2-start: #9fa8da;
+  --category-team-2-stop: #c5cae9;
+  --category-team-3-start: #818cf8;
+  --category-team-3-stop: #c7d2fe;
+  --category-team-4-start: #6366f1;
+  --category-team-4-stop: #a5b4fc;
+  --category-team-5-start: #5c6bc0;
+  --category-team-5-stop: #9fa8da;
+
+  --category-project-1-start: #4dd0e1;
+  --category-project-1-stop: #e0f7fa;
+  --category-project-2-start: #80deea;
+  --category-project-2-stop: #e0f7fa;
+  --category-project-3-start: #26c6da;
+  --category-project-3-stop: #80deea;
+  --category-project-4-start: #22d3ee;
+  --category-project-4-stop: #67e8f9;
+  --category-project-5-start: #06b6d4;
+  --category-project-5-stop: #22d3ee;
+
+  --category-success-1-start: #34d399;
+  --category-success-1-stop: #6ee7b7;
+  --category-success-2-start: #10b981;
+  --category-success-2-stop: #34d399;
+  --category-success-3-start: #059669;
+  --category-success-3-stop: #10b981;
+  --category-success-4-start: #a7f3d0;
+  --category-success-4-stop: #d1fae5;
+  --category-success-5-start: #14b8a6;
+  --category-success-5-stop: #2dd4bf;
+
+  --category-speed-1-start: #60a5fa;
+  --category-speed-1-stop: #93c5fd;
+  --category-speed-2-start: #3b82f6;
+  --category-speed-2-stop: #60a5fa;
+  --category-speed-3-start: #2563eb;
+  --category-speed-3-stop: #3b82f6;
+  --category-speed-4-start: #90caf9;
+  --category-speed-4-stop: #bbdefb;
+  --category-speed-5-start: #38bdf8;
+  --category-speed-5-stop: #7dd3fc;
+
+  --category-risk-1-start: #f87171;
+  --category-risk-1-stop: #fca5a5;
+  --category-risk-2-start: #ef4444;
+  --category-risk-2-stop: #f87171;
+  --category-risk-3-start: #dc2626;
+  --category-risk-3-stop: #ef4444;
+  --category-risk-4-start: #fca5a5;
+  --category-risk-4-stop: #fee2e2;
+  --category-risk-5-start: #fb7185;
+  --category-risk-5-stop: #fecdd3;
+
+  --category-default-1-start: #90a4ae;
+  --category-default-1-stop: #eceff1;
+  --category-default-2-start: #78909c;
+  --category-default-2-stop: #cfd8dc;
+  --category-default-3-start: #b0bec5;
+  --category-default-3-stop: #cfd8dc;
+  --category-default-4-start: #64748b;
+  --category-default-4-stop: #94a3b8;
+  --category-default-5-start: #94a3b8;
+  --category-default-5-stop: #cbd5e1;
+
+  /* Dark Glass Effects */
+
+  --glass-bg: rgba(11, 9, 16, 0.72);
+
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+
+  /* --- Primary Segmented Control / Tabs Custom Default Stylings (Dark Mode) --- */
+
+  --tabs-list-bg-default: color-mix(in srgb, var(--text) 3.5%, transparent);
+
+  --tabs-list-border-default: color-mix(in srgb, var(--text) 6%, transparent);
+
+  --tabs-active-bg-default: color-mix(in srgb, var(--text) 8%, var(--surface));
+
+  --tabs-active-text-default: var(--text);
+
+  --tabs-muted-text-default: var(--text-muted);
+
+  --tabs-hover-bg-default: color-mix(in srgb, var(--text) 4.5%, transparent);
+
+  --tabs-hover-text-default: var(--text);
+
+  --tabs-active-border-default: color-mix(in srgb, var(--text) 8%, transparent);
+
+  --tabs-active-shadow-default: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --border-strong: #3a3245;
+  --text-disabled: #5f5868;
+  --hover: rgba(255, 240, 245, 0.06);
+  --selected: rgba(255, 240, 245, 0.09);
+  --accent-hover: #ff8090;
+  --accent-soft-ink: #ffb3bd;
+  --link: #ff8494;
+  --link-hover: #ffb3bd;
+  --ring-soft: transparent;
+  --control-on: #ff5c70;
+  --control-on-ink: #1a0509;
+  --selection: rgba(255, 92, 112, 0.14);
+  --selection-border: rgba(255, 92, 112, 0.45);
+  --success-bg: #123523;
+  --warning-bg: #3b2c10;
+  --danger: #f87171;
+  --destructive-fill: #dc2626;
+  --danger-bg: #421c1f;
+  --danger-border: #b83c42;
+  --info-bg: #152e50;
+  --neutral-bg: rgba(255, 255, 255, 0.06);
+  --neutral-text: #b9b1bd;
+  --surface-1: 20 17 26;
+  --surface-2-rgb: 32 27 40;
+  --surface-3: 11 9 16;
+  --focus-ring: 255 92 112;
+  --elevation-1: 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --elevation-2:
+    0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.5);
+  --elevation-3:
+    0 0 0 1px rgba(255, 255, 255, 0.1), 0 8px 24px rgba(0, 0, 0, 0.6);
+  --elevation-dialog:
+    0 0 0 1px rgba(255, 255, 255, 0.1), 0 16px 48px rgba(0, 0, 0, 0.7);
+  --ink: #16121c;
+  --paper: #fffdfa;
+  --slate: #9d95a6;
+  --brand-primary: var(--accent);
+  --brand-secondary: var(--surface-2);
+  --brand-accent: var(--accent);
+  --brand-accent-hover: var(--accent-hover);
+  --label-default-bg: rgba(255, 255, 255, 0.08);
+  --label-default-text: #d4d4d4;
+  --label-gray-bg: rgba(255, 255, 255, 0.12);
+  --label-gray-text: #b4b4b4;
+  --label-brown-bg: rgba(184, 141, 110, 0.18);
+  --label-brown-text: #d3b49b;
+  --label-orange-bg: rgba(251, 146, 60, 0.16);
+  --label-orange-text: #fdba74;
+  --label-yellow-bg: rgba(250, 204, 21, 0.14);
+  --label-yellow-text: #fde68a;
+  --label-green-bg: rgba(74, 222, 128, 0.14);
+  --label-green-text: #86efac;
+  --label-blue-bg: rgba(96, 165, 250, 0.16);
+  --label-blue-text: #93c5fd;
+  --label-purple-bg: rgba(192, 132, 252, 0.16);
+  --label-purple-text: #d8b4fe;
+  --label-pink-bg: rgba(244, 114, 182, 0.16);
+  --label-pink-text: #f9a8d4;
+  --label-red-bg: rgba(248, 113, 113, 0.16);
+  --label-red-text: #fca5a5;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+
+    --duration-fast: 0ms;
+
+    --duration-normal: 0ms;
+
+    --duration-base: 0ms;
+
+    --duration-slow: 0ms;
+
+    --duration-slower: 0ms;
+
+    --duration-slowest: 0ms;
+  }
+}

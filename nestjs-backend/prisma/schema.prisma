@@ -8,7 +8,7 @@ datasource db {
   extensions = [citext, pg_trgm]
 }
 
-// Conventions (docs/BACKEND_ARCHITECTURE.md §3.1):
+// Schema conventions:
 // - New models are PascalCase mapped to snake_case tables/columns.
 // - Ids are UUIDv7; append-only high-volume tables use bigint identity.
 // - Money is integer paise (BigInt); all new timestamps are timestamptz.
@@ -604,7 +604,7 @@ model TalentProfile {
   memberId             String                @unique @map("member_id") @db.Uuid
   displayName          String                @default("") @map("display_name") @db.VarChar(80)
   stageName            String?               @map("stage_name") @db.VarChar(80)
-  /// Public @handle (context/plans/public-handles.md); mirrors the current profile_handles row.
+  /// Public @handle; mirrors the current profile_handles row.
   handle               String                @unique @db.Citext
   handleChangedAt      DateTime?             @map("handle_changed_at") @db.Timestamptz(3)
   gender               Gender?
@@ -866,7 +866,7 @@ model CompanyProfile {
   id                     String                    @id @default(uuid(7)) @db.Uuid
   memberId               String                    @unique @map("member_id") @db.Uuid
   companyName            String                    @default("") @map("company_name") @db.VarChar(120)
-  /// Public /c/<handle> (context/plans/public-handles.md); mirrors the current profile_handles row.
+  /// Public /c/<handle>; mirrors the current profile_handles row.
   handle                 String                    @unique @db.Citext
   handleChangedAt        DateTime?                 @map("handle_changed_at") @db.Timestamptz(3)
   representativeName     String?                   @map("representative_name") @db.VarChar(120)

@@ -19,6 +19,7 @@ const tsJest = (jsx) => [
 const moduleNameMapper = {
   "^@/(.*)$": "<rootDir>/src/$1",
   "^@truecasting/validation$": "<rootDir>/packages/validation/src/index.ts",
+  "^@truecasting/shared/(.*)$": "<rootDir>/packages/shared/src/$1",
 };
 
 module.exports = {

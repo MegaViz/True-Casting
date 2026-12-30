@@ -18,8 +18,8 @@ import {
   SelectField,
 } from '@/components/ui';
 import { BUDGET_RANGES, companyInput } from '@/lib/companyInput';
-import { resolveIndiaCities } from '@/lib/indiaDistricts';
-import { resolveIndiaLanguages } from '@/lib/indiaLanguages';
+import { resolveIndiaCities } from '@truecasting/shared/india-districts';
+import { resolveIndiaLanguages } from '@truecasting/shared/india-languages';
 import { toast } from '@/store/toast';
 
 /** Company sign-up step 3 of 4: hiring cities, budget, languages, verified-first (web "Preferences"). */

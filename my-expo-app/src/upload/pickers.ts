@@ -1,6 +1,6 @@
 /**
- * Camera, photo library and document pickers with permission rationale
- * (docs/plans/PHASE_3_MOBILE.md §5.5). Android 13+ uses the system photo
+ * Camera, photo library and document pickers with permission rationale.
+ * Android 13+ uses the system photo
  * picker, which needs no storage permission. Images are re-encoded to JPEG
  * at reduced quality so uploads stay small on mobile data.
  */

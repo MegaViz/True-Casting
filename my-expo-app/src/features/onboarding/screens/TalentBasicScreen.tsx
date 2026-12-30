@@ -30,7 +30,7 @@ import { GENDERS } from '@/lib/listingPresent';
 import { useTalentStep } from '@/lib/talentSteps';
 import { HandleEditor } from '@/components/common/HandleEditor';
 import { ageFromDob } from '@/lib/format';
-import { resolveIndiaLanguages } from '@/lib/indiaLanguages';
+import { resolveIndiaLanguages } from '@truecasting/shared/india-languages';
 import { toast } from '@/store/toast';
 import { colors, fonts, radius } from '@/theme';
 import { chooseSource, pickImage } from '@/upload/pickers';

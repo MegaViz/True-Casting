@@ -1,4 +1,4 @@
-// k6 load script for the hottest flows (docs/plans/PERFORMANCE_OPTIMIZATION.md, Phase 0.2).
+// k6 load script for the hottest flows.
 //
 //   k6 run -e BASE_URL=https://api-staging.truecasting.in \
 //          -e TALENT_TOKEN=... -e COMPANY_TOKEN=... -e LISTING_ID=... -e THREAD_ID=... \

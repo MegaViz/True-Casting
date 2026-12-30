@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Spotlight Marketing Navbar (MARKETING_BLUEPRINT §3.1):
+ * Spotlight Marketing Navbar:
  * - 6 flat top-level links: For talent, For companies, Brand Collabs, Casting Calls, Safety, Pricing
  * - Dynamic primary CTA: "Post free" on /companies and /pricing; "Create free profile" elsewhere
  * - Transparent over dark-hero routes, solid --bg with hairline border after 24px scroll

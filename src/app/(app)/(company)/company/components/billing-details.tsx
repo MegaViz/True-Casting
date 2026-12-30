@@ -12,7 +12,7 @@ import { Field } from "@/components/common/page-parts";
 import { Combobox } from "@/components/ui/combobox";
 import { Input } from "@/components/ui/input";
 import type { BillingDetailsInput, Checkout } from "@/lib/api/types";
-import { resolveIndiaCities } from "@/lib/india-districts";
+import { resolveIndiaCities } from "@truecasting/shared/india-districts";
 import {
   GSTIN_MESSAGES,
   gstinProblem,

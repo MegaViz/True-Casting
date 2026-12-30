@@ -1,5 +1,5 @@
 /**
- * Pricing & Credits page (/pricing, MARKETING_BLUEPRINT §0.8, §3.3, §4.2, §4.3, §4.5):
+ * Pricing & Credits page (/pricing):
  * - All dynamic values read from GET /api/v1/public/pricing (never hardcoded)
  * - Credit packs/plans rendered only when payments are enabled (purchasesEnabled)
  * - Featured listings card hidden when admin hasn't enabled them

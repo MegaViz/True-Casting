@@ -53,7 +53,7 @@ import {
   paiseToRupees,
   rupeesToPaise,
 } from "@/lib/format";
-import { resolveIndiaLanguages } from "@/lib/india-languages";
+import { resolveIndiaLanguages } from "@truecasting/shared/india-languages";
 import { mergeRateCard, RATE_CARD_FORM, rateCardToForm } from "@/lib/rate-card";
 import { isSocialPostUrl } from "@/lib/social-links";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";

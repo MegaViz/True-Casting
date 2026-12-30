@@ -1,5 +1,5 @@
 /**
- * Get the App page (/download, MARKETING_BLUEPRINT §0.1, §0.6, §3.3):
+ * Get the App page (/download):
  * While store links are empty: H1 "The casting and brand collab app is coming soon."
  * CTA "Create your free profile" -> /auth/signup.
  * Once live: store badges, QR smart link, MobileApplication schema.
